@@ -54,8 +54,8 @@ Want the tour first? Open the **[showcase](https://m0-ar.github.io/creaseos/prev
 **Three-step quick start:**
 
 1. Open the [live app](https://m0-ar.github.io/creaseos/app/).
-2. Pick **Dielines → Reverse Tuck End → Use this structure → Open in generator**. Set dimensions and board, then download SVG, DXF or PDF.
-3. Open **Studio → Sample project** to load a real artwork layout, print checks, 3D view and proof pack.
+2. Pick **Dielines → Reverse Tuck End → Customize in generator** (the generator opens with that structure selected). Set dimensions and board, then download SVG, DXF or PDF — or choose **Design in Studio** on any structure page.
+3. Open **Studio** and use the new project it creates for you: add layers with **+ Image / + Text**, run **Print checks**, open the 3D view, then download the proof pack from **Outputs**.
 
 Play the demo film: [Showcase → Video](https://m0-ar.github.io/creaseos/preview.html#video) or download [demo.mp4](docs/assets/demo.mp4).
 
@@ -105,10 +105,10 @@ The complete, verifiable list — every feature with its code location, exact on
 ## Real user stories
 
 **1. A brand owner needs a first sample fast.**
-Nadia has a new skincare carton. She opens **Dielines**, filters to *Tuck boxes*, picks **Reverse Tuck End**, sets 60 × 40 × 140 mm on 350 gsm SBS in **Dieline generator**, and emails the SVG and PDF to her printer the same afternoon. *Result: a dimensionally consistent blank without a CAD licence.*
+Nadia has a new skincare carton. She opens **Dielines**, filters to *Tuck boxes*, picks **Reverse Tuck End**, opens it in **Dieline generator** at 60 × 40 × 140 mm on 350 gsm SBS, and emails the SVG and PDF to her printer the same afternoon. *Result: a dimensionally consistent blank without a CAD licence.*
 
 **2. A designer needs to see artwork on the box before a meeting.**
-Omar opens **Studio**, loads the sample project, swaps in his image, places it per panel, works through **Print checks**, records a revision, spins the 3D fold, and downloads a **proof pack ZIP** with the print SVG, proof PDF and handoff report. *Result: one folder the printer can act on.*
+Omar opens **Studio**, adds his image to the new project, places it per panel, works through **Print checks**, records a revision, spins the 3D fold, and downloads a **proof pack ZIP** with the print SVG, proof PDF and handoff report. *Result: one folder the printer can act on.*
 
 **3. A production planner needs a quick cost sanity check.**
 A 2,500-piece run on a B2 sheet with 3-up nesting and tooling: **Cost calculator** shows sheets needed, per-sheet cost with spoilage, run estimate and cost per pack. He changes the board once and sees the effect immediately. *Result: a defensible planning range before quotes arrive.*
