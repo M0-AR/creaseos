@@ -24,7 +24,7 @@ Never include real customer data, private drawings or live credentials. If you n
 CreaseOS is a static, client-side browser application. There is no CreaseOS account system, server database or upload service. The main security areas are:
 
 - exported static site assets and the showcase page;
-- browser-side imports (`.foldline`, DXF/SVG/CF2, images, CSV);
+- browser-side imports (`.creaseos.json`, DXF/SVG/CF2, images, CSV);
 - share links that store project data in the URL fragment;
 - third-party libraries used by the application.
 

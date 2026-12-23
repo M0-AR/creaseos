@@ -95,7 +95,7 @@ The complete, verifiable list — every feature with its code location, exact on
 | **Background maker** | Transparent product cutout on gradient backdrops, product scale and position, PNG export |
 | **Packaging mockup tool** | Lit 3D folded pack, studio or custom backdrop, board, pose, turntable, 1200 px PNG |
 | **Dieline-to-3D** | Import DXF / SVG / CF2, map layers to cut / crease / perforation / glue, run geometry checks and fold |
-| **Artwork Studio** | Local projects, five layer types, panel placement, print checks, 3D scene, renders, GLB, sheet layout, SKU batch, revisions, approvals, team, share links, handoff TXT/PDF, proof pack ZIP, `.foldline` import/export |
+| **Artwork Studio** | Local projects, five layer types, panel placement, print checks, 3D scene, renders, GLB, sheet layout, SKU batch, revisions, approvals, team, share links, handoff TXT/PDF, proof pack ZIP, `.creaseos.json` import/export |
 | **Learn** | Practical guides on structures, boards, exports, prepress checks, nesting, SKU batches and compliance |
 | **Showcase** | 15 sections, live embedded demos, 3D hero, 8-mission folding game, 4-level quiz, video, screenshots, pages index |
 | **Languages** | Complete English + Arabic with RTL and remembered choice |
@@ -266,7 +266,6 @@ docs/                  GitHub Pages site
   FEATURES.md          feature → code → live URL map
 scripts/               data snapshot generator
 .github/               CI, issue templates, PR template
-assets/                source images kept outside the published site
 ```
 
 ---

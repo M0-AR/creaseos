@@ -72,7 +72,7 @@ Open the Studio at <https://m0-ar.github.io/creaseos/app/studio/>. The **Design*
 
 | # | Feature | Code location | Online click path | Status |
 | --- | --- | --- | --- | --- |
-| 45 | Project workspace: new, duplicate, rename, delete, list, autosave, import/export `.foldline` | `src/components/studio/StudioApp.tsx`, `src/lib/tools/project.ts` | App → **Studio** → project toolbar | Live (local) |
+| 45 | Project workspace: new, duplicate, rename, delete, list, autosave, import/export `.creaseos.json` | `src/components/studio/StudioApp.tsx`, `src/lib/tools/project.ts` | App → **Studio** → project toolbar | Live (local) |
 | 46 | Structure, dimension and board controls for the project | `src/components/studio/StudioApp.tsx` | Studio → **Design** → **Structure** card | Live (local) |
 | 47 | Artwork layers: text, colour block, image upload, barcode and QR | `src/components/studio/StudioApp.tsx`, `src/lib/tools/layers.ts` | Studio → **Design** → **Layers** → **+ Text / + Block / + Image / + Barcode / + QR** | Live (local) |
 | 48 | Per-panel or whole-blank placement, fit modes, position, size, rotation, opacity, bleed fill | `src/components/studio/LayerInspector.tsx`, `src/lib/tools/layers.ts` | Studio → select a layer → **Inspector** | Live (local) |
