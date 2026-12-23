@@ -1,0 +1,296 @@
+// 4 levels x 8 questions. Explanations are drawn from the project's own docs/learn guides.
+export const QUIZ_LEVELS = [
+  {
+    id: "foundations",
+    title: { en: "Level 1 · Dieline foundations", ar: "المستوى 1 · أساسيات القالب" },
+    questions: [
+      {
+        q: { en: "In CreaseOS, which line style marks a crease?", ar: "في CreaseOS، أي نمط خطوط يمثّل التجعيد؟" },
+        options: {
+          en: ["Red solid line", "Blue dashed line", "Green dotted line", "Black dash-dot line"],
+          ar: ["خط أحمر متصل", "خط أزرق متقطع", "خط أخضر منقّط", "خط أسود شرطة-نقطة"],
+        },
+        answer: 1,
+        explain: {
+          en: "Cut lines are red and solid; crease lines are blue and dashed. Units are millimetres.",
+          ar: "خطوط القص حمراء متصلة، وخطوط التجعيد زرقاء متقطعة. الوحدات بالمليمترات.",
+        },
+        source: "README / app footer",
+      },
+      {
+        q: { en: "What unit does the geometry engine use internally?", ar: "ما الوحدة التي يستخدمها محرّك الهندسة داخليًا؟" },
+        options: { en: ["Millimetres", "Centimetres", "Inches", "Pixels"], ar: ["المليمترات", "السنتيمترات", "البوصات", "البكسلات"] },
+        answer: 0,
+        explain: {
+          en: "Every export uses millimetres as the base unit, so a tool should never silently convert the document.",
+          ar: "كل تصدير يستخدم المليمترات وحدةً أساسية، لذا لا ينبغي لأي أداة أن تحوّل المستند بصمت.",
+        },
+        source: "docs/learn — Export formats",
+      },
+      {
+        q: { en: "A manufacturing (mfg) dimension is…", ar: "المقاس التصنيعي (mfg) هو…" },
+        options: {
+          en: ["The inside size plus one board caliper, measured to board centre", "The inside size only", "The outside size plus two calipers", "The flat blank width"],
+          ar: ["المقاس الداخلي زائد سماكة كرتون واحدة، ويُقاس حتى منتصف الكرتون", "المقاس الداخلي فقط", "المقاس الخارجي زائد سماكتين", "عرض الفرخ المسطح"],
+        },
+        answer: 0,
+        explain: {
+          en: "Manufacturing dimensions are the inside dimension plus one board caliper, measured to the centre of the board.",
+          ar: "المقاسات التصنيعية هي المقاس الداخلي زائد سماكة كرتون واحدة، وتُقاس حتى منتصف الكرتون.",
+        },
+        source: "docs/learn — Dimensions",
+      },
+      {
+        q: { en: "Which convention describes the space available for the product?", ar: "أي اصطلاح يصف المساحة المتاحة للمنتج؟" },
+        options: { en: ["Inside", "Outside", "Manufacturing", "Flat blank"], ar: ["الداخلي", "الخارجي", "التصنيعي", "الفرخ المسطح"] },
+        answer: 0,
+        explain: {
+          en: "Inside dimensions describe the usable space. A 60 mm inside E-flute box is not the same as a 60 mm outside box.",
+          ar: "المقاسات الداخلية تصف المساحة الصالحة. علبة 60 mm داخلية من E-flute لا تساوي علبة 60 mm خارجية.",
+        },
+        source: "docs/learn — Dimensions",
+      },
+      {
+        q: { en: "Which structure is the standard shipper with four top and four bottom flaps meeting at the centre?", ar: "أي هيكل هو علبة الشحن القياسية بأربعة ألسنة علوية وأربعة سفلية تلتقي في الوسط؟" },
+        options: { en: ["Regular slotted container (RSC)", "Mailer box", "Pizza box", "Gable box"], ar: ["الحاوية العادية المشقوقة (RSC)", "علبة بريد", "علبة بيتزا", "علبة بجملون"] },
+        answer: 0,
+        explain: {
+          en: "The RSC (shipping box) has four top flaps and four bottom flaps meeting at the centre.",
+          ar: "الحاوية العادية المشقوقة (علبة الشحن) لها أربعة ألسنة علوية وأربعة سفلية تلتقي في الوسط.",
+        },
+        source: "docs/learn — Structures",
+      },
+      {
+        q: { en: "In a reverse tuck end carton, where are the tuck lids?", ar: "في علبة الطرف المطوي المعكوس، أين يقع غطاءا الطرف المطوي؟" },
+        options: { en: ["On opposite walls", "Both on the front wall", "Only on the top", "There are no tuck lids"], ar: ["على جدارين متقابلين", "كلاهما على الجدار الأمامي", "على الأعلى فقط", "لا توجد أغطية طرف مطوي"] },
+        answer: 0,
+        explain: {
+          en: "A reverse tuck end carton has tuck lids on opposite walls; a straight tuck end hinges both from the front wall.",
+          ar: "علبة الطرف المطوي المعكوس لها غطاءان على جدارين متقابلين، أما المستقيم فيتصل غطاءاه بالجدار الأمامي.",
+        },
+        source: "docs/learn — Structures",
+      },
+      {
+        q: { en: "What is the glue flap on a folding carton for?", ar: "ما وظيفة لسان اللصق في العلبة المطوية؟" },
+        options: { en: ["Joining the body into a tube", "Decoration only", "Hanging on a peg", "Cushioning the product"], ar: ["ضم الجسم إلى أنبوب", "الزينة فقط", "التعليق على خطاف", "توسيد المنتج"] },
+        answer: 0,
+        explain: {
+          en: "The glue flap closes the body of the carton into a tube; the engine sizes it from the board caliper.",
+          ar: "يلصق لسان اللصق جسم العلبة ليصبح أنبوبًا، ويحدد المحرّك مقاسه من سماكة الكرتون.",
+        },
+        source: "docs/learn — Structures",
+      },
+      {
+        q: { en: "Why does CreaseOS put cut and crease lines on separate DXF layers?", ar: "لماذا يضع CreaseOS خطوط القص والتجعيد في طبقتين منفصلتين في DXF؟" },
+        options: {
+          en: ["So cutting tables apply the right tool to each line", "To make the file smaller", "To hide the creases", "Because DXF cannot store colours"],
+          ar: ["لتطبّق طاولات القص الأداة المناسبة لكل خط", "لتصغير حجم الملف", "لإخفاء خطوط التجعيد", "لأن DXF لا يدعم الألوان"],
+        },
+        answer: 0,
+        explain: {
+          en: "DXF separates cut and crease onto layers so the cutting table applies the correct tool to each.",
+          ar: "يفصل DXF القص عن التجعيد في طبقات لتطبّق طاولة القص الأداة الصحيحة على كل منهما.",
+        },
+        source: "docs/learn — Export formats",
+      },
+    ],
+  },
+  {
+    id: "materials",
+    title: { en: "Level 2 · Materials & structures", ar: "المستوى 2 · الخامات والهياكل" },
+    questions: [
+      {
+        q: { en: "What is the nominal caliper of E-flute?", ar: "ما السماكة الاسمية لـ E-flute؟" },
+        options: { en: ["0.8 mm", "1.6 mm", "3 mm", "4 mm"], ar: ["0.8 mm", "1.6 mm", "3 mm", "4 mm"] },
+        answer: 1,
+        explain: { en: "E-flute is 1.6 mm, used for mailers and small shippers.", ar: "E-flute سماكتها 1.6 mm وتُستخدم لعلب البريد والشحن الصغير." },
+        source: "docs/learn — Boards",
+      },
+      {
+        q: { en: "Which board is described as 3 mm single wall for shipper boxes?", ar: "أي كرتون يوصف بجدار واحد 3 mm لعلب الشحن؟" },
+        options: { en: ["B-flute", "E-flute", "C-flute", "F-flute"], ar: ["B-flute", "E-flute", "C-flute", "F-flute"] },
+        answer: 0,
+        explain: { en: "B-flute is 3 mm single wall, a common shipper board.", ar: "B-flute جدار واحد 3 mm وهو كرتون شحن شائع." },
+        source: "docs/learn — Boards",
+      },
+      {
+        q: { en: "Which flute is 4 mm single wall for shipping cartons?", ar: "أي فلوت بجدار واحد 4 mm لكراتين الشحن؟" },
+        options: { en: ["A-flute", "B-flute", "C-flute", "D-flute"], ar: ["A-flute", "B-flute", "C-flute", "D-flute"] },
+        answer: 2,
+        explain: { en: "C-flute is 4 mm single wall for shipping cartons.", ar: "C-flute جدار واحد 4 mm لكراتين الشحن." },
+        source: "docs/learn — Boards",
+      },
+      {
+        q: { en: "Which board is used for luxury rigid boxes?", ar: "أي كرتون يُستخدم للعلب الصلبة الفاخرة؟" },
+        options: { en: ["Rigid greyboard (1200–2000 micron)", "F-flute micro-flute", "SBS 250 gsm", "Recycled 400 gsm"], ar: ["الكرتون الرمادي الصلب (1200–2000 ميكرون)", "F-flute الدقيق", "SBS 250 gsm", "معاد التدوير 400 gsm"] },
+        answer: 0,
+        explain: { en: "Rigid greyboard at 1.2–2.0 mm gives rigid boxes their structure.", ar: "الكرتون الرمادي الصلب بسماكة 1.2–2.0 mm يمنح العلب الصلبة بنيتها." },
+        source: "docs/learn — Boards",
+      },
+      {
+        q: { en: "Which structure is popular for e-commerce kits and subscription boxes?", ar: "أي هيكل شائع لأطقم التجارة الإلكترونية وعلب الاشتراك؟" },
+        options: { en: ["Mailer box", "Belly band", "Postcard", "Cup sleeve"], ar: ["علبة بريد", "شريط وسطي", "بطاقة بريدية", "غلاف كوب"] },
+        answer: 0,
+        explain: { en: "The mailer box is a roll-end tuck-top box with a hinged lid and dust wings.", ar: "علبة البريد علبة بغطاء مفصلي وطرف علوي مطوي وأجنحة غبار." },
+        source: "docs/learn — Structures",
+      },
+      {
+        q: { en: "Which closure does the classic pizza box use?", ar: "أي إغلاق تستخدمه علبة البيتزا الكلاسيكية؟" },
+        options: { en: ["Front tuck and side dust flaps", "Magnetic flap", "Glued top seam", "Drawer tray"], ar: ["طرف أمامي مطوي وألسنة غبار جانبية", "لسان مغناطيسي", "درز علوي ملصوق", "صينية درج"] },
+        answer: 0,
+        explain: { en: "The pizza box is a one-piece blank with a hinged lid, front tuck and side dust flaps.", ar: "علبة البيتزا فرخ واحد بغطاء مفصلي وطرف أمامي مطوي وألسنة غبار جانبية." },
+        source: "docs/learn — Structures",
+      },
+      {
+        q: { en: "Which box has a pitched roof and twin handle flaps?", ar: "أي علبة لها سقف مائل ولسانا مقبض؟" },
+        options: { en: ["Gable box", "Telescope box", "Slipcase", "Envelope"], ar: ["علبة بجملون", "علبة تلسكوبية", "علبة منزلقة", "ظرف"] },
+        answer: 0,
+        explain: { en: "The gable box forms its roof from two tapered panels and locks them with twin handle flaps.", ar: "تشكّل علبة الجملون سقفها من لوحين مستدقّين وتقفلهما بلسانَي مقبض." },
+        source: "docs/learn — Structures",
+      },
+      {
+        q: { en: "What does board caliper drive in the engine?", ar: "ما الذي تحدده سماكة الكرتون في المحرّك؟" },
+        options: {
+          en: ["Dimension conventions, glue flaps and lid clearance", "Only the colour", "Only the price", "Nothing — caliper is ignored"],
+          ar: ["اصطلاحات المقاسات وألسنة اللصق وخلوص الغطاء", "اللون فقط", "السعر فقط", "لا شيء — السماكة مهملة"],
+        },
+        answer: 0,
+        explain: { en: "Caliper drives dimension conventions, glue flaps and lid clearance.", ar: "تحدد السماكة اصطلاحات المقاسات وألسنة اللصق وخلوص الغطاء." },
+        source: "docs/learn — Boards",
+      },
+    ],
+  },
+  {
+    id: "tools",
+    title: { en: "Level 3 · Tools & exports", ar: "المستوى 3 · الأدوات والتصدير" },
+    questions: [
+      {
+        q: { en: "Which three dieline export formats does CreaseOS offer?", ar: "ما صيغ تصدير القالب الثلاث التي يقدمها CreaseOS؟" },
+        options: { en: ["SVG, DXF and PDF", "PNG, JPG and GIF", "DOCX, XLSX and PPTX", "STEP, OBJ and STL"], ar: ["SVG وDXF وPDF", "PNG وJPG وGIF", "DOCX وXLSX وPPTX", "STEP وOBJ وSTL"] },
+        answer: 0,
+        explain: { en: "Dielines export as SVG, DXF and PDF at true scale.", ar: "تُصدَّر القوالب بصيغ SVG وDXF وPDF بالمقياس الحقيقي." },
+        source: "docs/learn — Export formats",
+      },
+      {
+        q: { en: "Which export is best for editing in Illustrator or Inkscape?", ar: "أي تصدير أفضل للتحرير في Illustrator أو Inkscape؟" },
+        options: { en: ["SVG", "DXF", "PDF", "PNG"], ar: ["SVG", "DXF", "PDF", "PNG"] },
+        answer: 0,
+        explain: { en: "SVG keeps cut and crease as editable vector paths with separate stroke colours.", ar: "يحفظ SVG القص والتجعيد مسارات متجهية قابلة للتحرير بألوان حدود منفصلة." },
+        source: "docs/learn — Export formats",
+      },
+      {
+        q: { en: "When printing a PDF dieline, what scale should you use?", ar: "عند طباعة قالب PDF، أي مقياس تستخدم؟" },
+        options: { en: ["100% / actual size", "Fit to page", "50%", "Any scale"], ar: ["100% / الحجم الفعلي", "ملاءمة الصفحة", "50%", "أي مقياس"] },
+        answer: 0,
+        explain: { en: "Print at 100% / actual size and check a known distance with a ruler.", ar: "اطبع بمقياس 100% / الحجم الفعلي وتحقّق بمسطرة من بُعد معروف." },
+        source: "docs/learn — Export formats",
+      },
+      {
+        q: { en: "How many digits does EAN-13 carry?", ar: "كم رقمًا يحمل EAN-13؟" },
+        options: { en: ["11", "12", "13", "14"], ar: ["11", "12", "13", "14"] },
+        answer: 2,
+        explain: { en: "EAN-13 has 13 digits: enter 12 and the check digit is added, or 13 and it is verified.", ar: "يحمل EAN-13 ثلاثة عشر رقمًا: أدخل 12 فيُضاف رقم التحقق، أو 13 فيُتحقَّق منه." },
+        source: "docs/learn — Barcodes",
+      },
+      {
+        q: { en: "What is the quiet zone on a barcode?", ar: "ما المنطقة الصامتة في الباركود؟" },
+        options: { en: ["A blank margin around the symbol", "The tallest bar", "The check digit", "The human-readable text"], ar: ["هامش فارغ حول الرمز", "أطول شريط", "رقم التحقق", "النص المقروء"] },
+        answer: 0,
+        explain: { en: "The quiet zone is the clear margin around the bars that scanners need to read the symbol.", ar: "المنطقة الصامتة هامش فارغ حول الأشرطة يحتاجه الماسح لقراءة الرمز." },
+        source: "docs/learn — Barcodes",
+      },
+      {
+        q: { en: "Which QR error-correction level tolerates the most damage?", ar: "أي مستوى لتصحيح أخطاء QR يتحمل أكبر قدر من التلف؟" },
+        options: { en: ["L", "M", "Q", "H"], ar: ["L", "M", "Q", "H"] },
+        answer: 3,
+        explain: { en: "H tolerates the most damage, but it makes the code denser and harder to scan.", ar: "المستوى H يتحمل أكبر تلف، لكنه يجعل الرمز أكثر كثافة وأصعب في المسح." },
+        source: "docs/learn — QR codes",
+      },
+      {
+        q: { en: "What minimum module size does the QR tool recommend for reliable scanning?", ar: "ما الحد الأدنى لمقاس الوحدة الذي يوصي به مولّد QR للمسح الموثوق؟" },
+        options: { en: ["0.1 mm", "0.25 mm", "0.5 mm", "2 mm"], ar: ["0.1 mm", "0.25 mm", "0.5 mm", "2 mm"] },
+        answer: 2,
+        explain: { en: "Keep at least 0.5 mm per module with a 4-module quiet zone.", ar: "حافظ على 0.5 mm على الأقل لكل وحدة مع منطقة صامتة من 4 وحدات." },
+        source: "docs/learn — QR codes",
+      },
+      {
+        q: { en: "Which formats can the Dieline to 3D importer read?", ar: "أي صيغ يقرأها مستورد «من قالب القص إلى 3D»؟" },
+        options: { en: ["DXF, SVG and CF2", "PDF, DOCX and XLSX", "STL, OBJ and GLB", "GIF, MP4 and WebP"], ar: ["DXF وSVG وCF2", "PDF وDOCX وXLSX", "STL وOBJ وGLB", "GIF وMP4 وWebP"] },
+        answer: 0,
+        explain: { en: "It reads DXF, SVG and CF2 drawings in the browser and lets you map layers to cut, crease, perforation, glue or ignore.", ar: "يقرأ رسومات DXF وSVG وCF2 في المتصفح ويتيح ربط الطبقات بقص أو تجعيد أو تخريم أو لصق أو تجاهل." },
+        source: "docs/learn — Dieline to 3D",
+      },
+    ],
+  },
+  {
+    id: "production",
+    title: { en: "Level 4 · Production & compliance", ar: "المستوى 4 · الإنتاج والامتثال" },
+    questions: [
+      {
+        q: { en: "Which image resolution does the Studio recommend for print?", ar: "أي دقة صور يوصي بها الاستوديو للطباعة؟" },
+        options: { en: ["72 dpi", "150 dpi", "300 dpi", "1200 dpi"], ar: ["72 dpi", "150 dpi", "300 dpi", "1200 dpi"] },
+        answer: 2,
+        explain: { en: "300 dpi is recommended; 150 dpi is flagged as an error in print checks.", ar: "يُوصى بـ 300 dpi، و150 dpi تُعلَّم خطأً في فحوص الطباعة." },
+        source: "docs/learn — Studio",
+      },
+      {
+        q: { en: "How far inside the edge should live text and codes stay?", ar: "كم يجب أن يبقى النص الحي والرموز داخل الحافة؟" },
+        options: { en: ["At least 3 mm", "0 mm — touching the edge is fine", "At least 30 mm", "Only 1 mm"], ar: ["3 mm على الأقل", "0 mm — الملامسة مقبولة", "30 mm على الأقل", "1 mm فقط"] },
+        answer: 0,
+        explain: { en: "Keep live text and codes at least 3 mm inside the edge.", ar: "أبقِ النص الحي والرموز على بعد 3 mm على الأقل داخل الحد." },
+        source: "docs/learn — Studio",
+      },
+      {
+        q: { en: "What empty-space limit applies to grouped, transport or e-commerce packaging under PPWR?", ar: "ما حد الفراغ المطبق على تغليف التجميع أو النقل أو التجارة الإلكترونية بموجب PPWR؟" },
+        options: { en: ["10%", "25%", "50%", "No limit"], ar: ["10%", "25%", "50%", "بلا حد"] },
+        answer: 2,
+        explain: { en: "The PPWR void-space check tests the 50% limit for grouped, transport or e-commerce packaging.", ar: "يفحص PPWR حد الفراغ 50% لتغليف التجميع أو النقل أو التجارة الإلكترونية." },
+        source: "docs/learn — Compliance",
+      },
+      {
+        q: { en: "In the UK EPR RAM classification, how does the red rate compare with amber?", ar: "في تصنيف RAM البريطاني لـ EPR، كيف تقارن الفئة الحمراء بالكهرمانية؟" },
+        options: { en: ["Red is 20% higher than amber", "Red is 20% lower than amber", "They are equal", "Red is 50% higher"], ar: ["الحمراء أعلى من الكهرمانية بنسبة 20%", "الحمراء أقل بنسبة 20%", "متساويتان", "الحمراء أعلى بنسبة 50%"] },
+        answer: 0,
+        explain: { en: "Amber is the base rate and red is 20% higher; the green discount depends on recycled content.", ar: "الكهرماني هو السعر الأساسي والأحمر أعلى منه بنسبة 20%، ويعتمد خصم الأخضر على نسبة المحتوى المعاد تدويره." },
+        source: "docs/learn — Compliance",
+      },
+      {
+        q: { en: "What does the UK EPR estimator include?", ar: "ماذا يشمل مقدّر EPR البريطاني؟" },
+        options: { en: ["Material fee only", "Registration and PRN/PERN too", "VAT and shipping", "Printing costs"], ar: ["رسم المادة فقط", "التسجيل وPRN/PERN أيضًا", "ضريبة القيمة المضافة والشحن", "تكاليف الطباعة"] },
+        answer: 0,
+        explain: { en: "The estimate is the material fee only; registration and PRN/PERN costs are separate.", ar: "التقدير هو رسم المادة فقط، أما رسوم التسجيل وتكاليف PRN/PERN فمنفصلة." },
+        source: "docs/learn — Compliance",
+      },
+      {
+        q: { en: "What does the proof pack ZIP include?", ar: "ماذا تضم حزمة البروفة ZIP؟" },
+        options: {
+          en: ["Dieline, artwork PNG, PDF proof, sheet layout and handoff report", "Only the dieline", "Only a screenshot", "A video of the 3D fold"],
+          ar: ["القالب وتصميم PNG وبروفة PDF وتخطيط الورقة وتقرير التسليم", "القالب فقط", "لقطة شاشة فقط", "فيديو للطي ثلاثي الأبعاد"],
+        },
+        answer: 0,
+        explain: { en: "The proof pack bundles the dieline, artwork PNG, PDF proof, layout and handoff report.", ar: "تضم حزمة البروفة القالب وتصميم PNG وبروفة PDF وتخطيط الورقة وتقرير التسليم." },
+        source: "docs/learn — Studio",
+      },
+      {
+        q: { en: "What does a SKU batch produce?", ar: "ماذا تنتج دفعة SKU؟" },
+        options: {
+          en: ["A ZIP with a project folder per SKU and a summary report", "One merged PDF only", "A single PNG", "Nothing — batches are not supported"],
+          ar: ["ملف ZIP فيه مجلد مشروع لكل SKU وتقرير ملخص", "ملف PDF مدمج واحد فقط", "صورة PNG واحدة", "لا شيء — الدفعات غير مدعومة"],
+        },
+        answer: 0,
+        explain: { en: "Each CSV row becomes a project with copied studio layers and exports, packaged in a ZIP with a summary report.", ar: "يصبح كل صف CSV مشروعًا مستقلاً مع نسخ طبقات الاستوديو والتصدير، داخل ZIP مع تقرير ملخص." },
+        source: "docs/learn — SKU batches",
+      },
+      {
+        q: { en: "What does a green handoff badge mean?", ar: "ماذا تعني شارة التسليم الخضراء؟" },
+        options: {
+          en: ["The report is ready for printer review — not a press-ready guarantee", "The file is guaranteed press-ready", "The printer approved the file", "The project is paid for"],
+          ar: ["التقرير جاهز لمراجعة المطبعة — لا ضمان جاهزية للطباعة", "الملف مضمون للطباعة", "المطبعة وافقت على الملف", "المشروع مدفوع"],
+        },
+        answer: 0,
+        explain: { en: "A green badge means the report is ready for printer review, not that the file is guaranteed press-ready.", ar: "تعني الشارة الخضراء أن التقرير جاهز لمراجعة المطبعة، لا أن الملف مضمون للطباعة." },
+        source: "docs/learn — Studio",
+      },
+    ],
+  },
+];

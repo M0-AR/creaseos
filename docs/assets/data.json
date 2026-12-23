@@ -1,0 +1,5360 @@
+{
+  "product": "CreaseOS",
+  "generatedFrom": "packaging geometry engine",
+  "counts": {
+    "structures": 100,
+    "families": 13,
+    "boards": 30,
+    "tools": 9,
+    "exportFormats": 3,
+    "totalCategories": 14
+  },
+  "categories": [
+    {
+      "id": "tuck",
+      "label": "Tuck-end cartons",
+      "count": 6
+    },
+    {
+      "id": "sleeve",
+      "label": "Sleeves & wraps",
+      "count": 15
+    },
+    {
+      "id": "mailer",
+      "label": "Mailer boxes",
+      "count": 6
+    },
+    {
+      "id": "shipping",
+      "label": "Shipping boxes",
+      "count": 7
+    },
+    {
+      "id": "tray",
+      "label": "Trays & two-piece",
+      "count": 16
+    },
+    {
+      "id": "display",
+      "label": "Display & retail",
+      "count": 6
+    },
+    {
+      "id": "food",
+      "label": "Food & bakery",
+      "count": 10
+    },
+    {
+      "id": "bag",
+      "label": "Bags",
+      "count": 6
+    },
+    {
+      "id": "card",
+      "label": "Cards & flat print",
+      "count": 10
+    },
+    {
+      "id": "rigid",
+      "label": "Rigid-style boxes",
+      "count": 5
+    },
+    {
+      "id": "carrier",
+      "label": "Carriers",
+      "count": 4
+    },
+    {
+      "id": "merchandise",
+      "label": "Merchandise & hanging",
+      "count": 5
+    },
+    {
+      "id": "folder",
+      "label": "Folders & wallets",
+      "count": 4
+    }
+  ],
+  "structures": [
+    {
+      "id": "reverse-tuck-end",
+      "name": "Reverse tuck end",
+      "code": "ECMA A20.20.03.01",
+      "category": "tuck",
+      "blurb": "Folding carton with tuck lids on opposite walls. The workhorse for retail, pharma and cosmetic packaging.",
+      "defaults": {
+        "L": 90,
+        "W": 60,
+        "H": 150
+      },
+      "ranges": {
+        "L": [
+          20,
+          400
+        ],
+        "W": [
+          12,
+          300
+        ],
+        "H": [
+          20,
+          500
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "kraft-350",
+        "e-flute-white",
+        "e-flute-kraft"
+      ]
+    },
+    {
+      "id": "straight-tuck-end",
+      "name": "Straight tuck end",
+      "code": "ECMA A20.20.03.03",
+      "category": "tuck",
+      "blurb": "Folding carton whose top and bottom tuck lids both hinge from the front wall, so it opens from one side like a book.",
+      "defaults": {
+        "L": 90,
+        "W": 60,
+        "H": 150
+      },
+      "ranges": {
+        "L": [
+          20,
+          400
+        ],
+        "W": [
+          12,
+          300
+        ],
+        "H": [
+          20,
+          500
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "kraft-350",
+        "e-flute-white"
+      ]
+    },
+    {
+      "id": "paper-sleeve",
+      "name": "Paper sleeve",
+      "code": "DM-SLEEVE-01",
+      "category": "sleeve",
+      "blurb": "Open-ended tubular sleeve that wraps a product, a tray or a stack of cards. One glue joint, two visible faces, no closing flaps.",
+      "defaults": {
+        "L": 120,
+        "W": 80,
+        "H": 30
+      },
+      "ranges": {
+        "L": [
+          30,
+          600
+        ],
+        "W": [
+          20,
+          400
+        ],
+        "H": [
+          10,
+          200
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "kraft-350",
+        "e-flute-white"
+      ]
+    },
+    {
+      "id": "belly-band",
+      "name": "Belly band",
+      "code": "DM-BAND-01",
+      "category": "sleeve",
+      "blurb": "Open band that wraps around a box or gift to carry a printed message. Uses a single glue overlap at the back and has no top or bottom.",
+      "defaults": {
+        "L": 140,
+        "W": 90,
+        "H": 35
+      },
+      "ranges": {
+        "L": [
+          30,
+          600
+        ],
+        "W": [
+          20,
+          400
+        ],
+        "H": [
+          10,
+          200
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "kraft-350",
+        "e-flute-white"
+      ]
+    },
+    {
+      "id": "mailer-box",
+      "name": "Mailer box",
+      "code": "FEFCO 0427",
+      "category": "mailer",
+      "blurb": "Roll-end tuck-top mailer with a hinged lid and dust wings. Popular for e-commerce kits and subscription boxes.",
+      "defaults": {
+        "L": 200,
+        "W": 140,
+        "H": 80
+      },
+      "ranges": {
+        "L": [
+          40,
+          600
+        ],
+        "W": [
+          30,
+          400
+        ],
+        "H": [
+          20,
+          400
+        ]
+      },
+      "boards": [
+        "e-flute-white",
+        "e-flute-kraft",
+        "kraft-350",
+        "f-flute",
+        "b-flute",
+        "c-flute"
+      ]
+    },
+    {
+      "id": "shipping-box",
+      "name": "Shipping box (RSC)",
+      "code": "FEFCO 0201",
+      "category": "shipping",
+      "blurb": "Regular slotted container with four top flaps and four bottom flaps meeting at the centre. The standard shipper.",
+      "defaults": {
+        "L": 300,
+        "W": 200,
+        "H": 150
+      },
+      "ranges": {
+        "L": [
+          100,
+          1200
+        ],
+        "W": [
+          80,
+          900
+        ],
+        "H": [
+          40,
+          900
+        ]
+      },
+      "boards": [
+        "b-flute",
+        "c-flute",
+        "e-flute-white",
+        "e-flute-kraft",
+        "bc-flute",
+        "triple-wall"
+      ]
+    },
+    {
+      "id": "auto-lock-bottom",
+      "name": "Auto-lock bottom carton",
+      "code": "DM-AUTO-LOCK-01",
+      "category": "tuck",
+      "blurb": "Tuck-top carton with a four-flap interlocking base that snaps open when the blank is squared up.",
+      "defaults": {
+        "L": 80,
+        "W": 50,
+        "H": 120
+      },
+      "ranges": {
+        "L": [
+          30,
+          500
+        ],
+        "W": [
+          20,
+          400
+        ],
+        "H": [
+          40,
+          500
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "kraft-350",
+        "e-flute-white"
+      ]
+    },
+    {
+      "id": "telescope-box",
+      "name": "Telescope box",
+      "code": "FEFCO 0415",
+      "category": "tray",
+      "blurb": "Two-piece tray-and-lid set: a shallow base tray and a separate slightly larger lid that slides over it.",
+      "defaults": {
+        "L": 200,
+        "W": 150,
+        "H": 80
+      },
+      "ranges": {
+        "L": [
+          40,
+          600
+        ],
+        "W": [
+          30,
+          500
+        ],
+        "H": [
+          30,
+          300
+        ]
+      },
+      "boards": [
+        "e-flute-white",
+        "e-flute-kraft",
+        "f-flute",
+        "sbs-350",
+        "kraft-350",
+        "b-flute"
+      ]
+    },
+    {
+      "id": "drawer-box",
+      "name": "Drawer box",
+      "code": "DM-DRAWER-01",
+      "category": "tray",
+      "blurb": "Sleeve-and-tray set. The open-ended sleeve is folded flat; the telescoping tray slides in along the length.",
+      "defaults": {
+        "L": 180,
+        "W": 120,
+        "H": 60
+      },
+      "ranges": {
+        "L": [
+          40,
+          600
+        ],
+        "W": [
+          30,
+          400
+        ],
+        "H": [
+          20,
+          250
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "kraft-350",
+        "e-flute-white",
+        "f-flute"
+      ]
+    },
+    {
+      "id": "counter-display",
+      "name": "Counter display unit",
+      "code": "DM-CDISP-01",
+      "category": "display",
+      "blurb": "Open-front counter display that folds up from one flat blank: a low front lip, tall back with a fold-down header, and full-height sides.",
+      "defaults": {
+        "L": 180,
+        "W": 120,
+        "H": 180
+      },
+      "ranges": {
+        "L": [
+          60,
+          600
+        ],
+        "W": [
+          60,
+          500
+        ],
+        "H": [
+          80,
+          600
+        ]
+      },
+      "boards": [
+        "e-flute-white",
+        "e-flute-kraft",
+        "f-flute",
+        "sbs-350",
+        "b-flute",
+        "kraft-350"
+      ]
+    },
+    {
+      "id": "shelf-tray",
+      "name": "Shelf display tray",
+      "code": "DM-SHELF-01",
+      "category": "display",
+      "blurb": "Wide shelf-ready tray with a tall back riser, low front lip and tapered side walls so products sit angled toward the shopper.",
+      "defaults": {
+        "L": 240,
+        "W": 150,
+        "H": 110
+      },
+      "ranges": {
+        "L": [
+          100,
+          800
+        ],
+        "W": [
+          80,
+          600
+        ],
+        "H": [
+          40,
+          400
+        ]
+      },
+      "boards": [
+        "e-flute-white",
+        "e-flute-kraft",
+        "f-flute",
+        "b-flute",
+        "kraft-350"
+      ]
+    },
+    {
+      "id": "cake-box",
+      "name": "Cake box",
+      "code": "DM-CAKE-01",
+      "category": "food",
+      "blurb": "One-piece bakery box with a hinged lid and three fold-down skirts. Rear-hinged so the lid opens away from the customer.",
+      "defaults": {
+        "L": 250,
+        "W": 200,
+        "H": 120
+      },
+      "ranges": {
+        "L": [
+          80,
+          600
+        ],
+        "W": [
+          80,
+          500
+        ],
+        "H": [
+          40,
+          400
+        ]
+      },
+      "boards": [
+        "e-flute-white",
+        "e-flute-kraft",
+        "f-flute",
+        "kraft-350",
+        "b-flute"
+      ]
+    },
+    {
+      "id": "pizza-box",
+      "name": "Pizza box",
+      "code": "DM-PIZZA-01",
+      "category": "food",
+      "blurb": "Classic square-corner pizza box: one-piece blank with a hinged lid, front tuck and side dust flaps.",
+      "defaults": {
+        "L": 330,
+        "W": 330,
+        "H": 40
+      },
+      "ranges": {
+        "L": [
+          150,
+          700
+        ],
+        "W": [
+          150,
+          700
+        ],
+        "H": [
+          20,
+          150
+        ]
+      },
+      "boards": [
+        "e-flute-kraft",
+        "e-flute-white",
+        "f-flute",
+        "b-flute"
+      ]
+    },
+    {
+      "id": "paper-bag",
+      "name": "Paper bag",
+      "code": "DM-BAG-01",
+      "category": "bag",
+      "blurb": "Open-top carrier bag with a square bottom and two side gussets that fold flat for storage and open out to hold the contents.",
+      "defaults": {
+        "L": 200,
+        "W": 100,
+        "H": 280
+      },
+      "ranges": {
+        "L": [
+          60,
+          600
+        ],
+        "W": [
+          30,
+          400
+        ],
+        "H": [
+          80,
+          700
+        ]
+      },
+      "boards": [
+        "kraft-350",
+        "sbs-350",
+        "fbb-400",
+        "e-flute-kraft",
+        "e-flute-white"
+      ]
+    },
+    {
+      "id": "fold-top-bag",
+      "name": "Fold-over top bag",
+      "code": "DM-BAG-02",
+      "category": "bag",
+      "blurb": "Gusseted paper bag with an attached fold-over flap that closes the top and doubles as a print panel for bakery and gift items.",
+      "defaults": {
+        "L": 180,
+        "W": 90,
+        "H": 240
+      },
+      "ranges": {
+        "L": [
+          60,
+          600
+        ],
+        "W": [
+          30,
+          400
+        ],
+        "H": [
+          80,
+          700
+        ]
+      },
+      "boards": [
+        "kraft-350",
+        "sbs-350",
+        "fbb-400",
+        "e-flute-kraft",
+        "e-flute-white"
+      ]
+    },
+    {
+      "id": "greeting-card",
+      "name": "Greeting card",
+      "code": "DM-CARD-01",
+      "category": "card",
+      "blurb": "Bi-fold card blank with one scored spine. Print the outside pair on one face, the inside pair on the other, and fold once.",
+      "defaults": {
+        "L": 148,
+        "W": 105,
+        "H": 148
+      },
+      "ranges": {
+        "L": [
+          40,
+          400
+        ],
+        "W": [
+          40,
+          400
+        ],
+        "H": [
+          40,
+          400
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "kraft-350"
+      ]
+    },
+    {
+      "id": "postcard",
+      "name": "Postcard",
+      "code": "DM-POST-01",
+      "category": "card",
+      "blurb": "Single flat card blank for postcards, inserts and backing cards. Artwork is trimmed straight from the panel edge.",
+      "defaults": {
+        "L": 148,
+        "W": 105,
+        "H": 0.4
+      },
+      "ranges": {
+        "L": [
+          40,
+          500
+        ],
+        "W": [
+          40,
+          500
+        ],
+        "H": [
+          0.2,
+          4
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "kraft-350"
+      ]
+    },
+    {
+      "id": "rigid-tray",
+      "name": "Rigid-style tray",
+      "code": "DM-RIGID-01",
+      "category": "rigid",
+      "blurb": "Single-wall tray with four corner flaps that fold in and lock the walls square, giving the crisp look of a rigid box base.",
+      "defaults": {
+        "L": 180,
+        "W": 130,
+        "H": 40
+      },
+      "ranges": {
+        "L": [
+          40,
+          600
+        ],
+        "W": [
+          40,
+          500
+        ],
+        "H": [
+          15,
+          200
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "kraft-350"
+      ]
+    },
+    {
+      "id": "bottle-carrier",
+      "name": "Bottle carrier",
+      "code": "DM-CARRIER-01",
+      "category": "carrier",
+      "blurb": "Open-top tote with tall front and back panels that act as built-in handles and low side walls that keep bottles from sliding out.",
+      "defaults": {
+        "L": 160,
+        "W": 110,
+        "H": 200
+      },
+      "ranges": {
+        "L": [
+          60,
+          500
+        ],
+        "W": [
+          40,
+          300
+        ],
+        "H": [
+          80,
+          500
+        ]
+      },
+      "boards": [
+        "e-flute-white",
+        "e-flute-kraft",
+        "f-flute",
+        "kraft-350",
+        "sbs-350"
+      ]
+    },
+    {
+      "id": "gable-box",
+      "name": "Gable box",
+      "code": "DM-GABLE-01",
+      "category": "carrier",
+      "blurb": "Carry box with a pitched roof formed by two tapered panels that meet at the centre, plus twin handle flaps that fold up to lock them together.",
+      "defaults": {
+        "L": 140,
+        "W": 100,
+        "H": 110
+      },
+      "ranges": {
+        "L": [
+          60,
+          500
+        ],
+        "W": [
+          50,
+          400
+        ],
+        "H": [
+          50,
+          400
+        ]
+      },
+      "boards": [
+        "e-flute-white",
+        "e-flute-kraft",
+        "sbs-350",
+        "fbb-400",
+        "kraft-350",
+        "f-flute"
+      ]
+    },
+    {
+      "id": "hanging-box",
+      "name": "Hanging box",
+      "code": "DM-HANG-01",
+      "category": "merchandise",
+      "blurb": "Tuck-lid retail carton with a long front header flap that folds down from the lid, giving shelf-peg and counter displays a wider print face.",
+      "defaults": {
+        "L": 100,
+        "W": 40,
+        "H": 140
+      },
+      "ranges": {
+        "L": [
+          30,
+          300
+        ],
+        "W": [
+          20,
+          200
+        ],
+        "H": [
+          50,
+          400
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "kraft-350"
+      ]
+    },
+    {
+      "id": "document-folder",
+      "name": "Document folder",
+      "code": "DM-FOLDER-01",
+      "category": "folder",
+      "blurb": "Gusseted wallet folder: back and front covers joined by three gusset walls so paperwork, samples and booklets slide in from the open top edge.",
+      "defaults": {
+        "L": 230,
+        "W": 310,
+        "H": 12
+      },
+      "ranges": {
+        "L": [
+          100,
+          600
+        ],
+        "W": [
+          100,
+          600
+        ],
+        "H": [
+          3,
+          40
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "kraft-350"
+      ]
+    },
+    {
+      "id": "full-tuck-end",
+      "name": "Full Tuck End Carton",
+      "code": "DM-TUCK-01",
+      "category": "tuck",
+      "blurb": "Reverse tuck carton with top and bottom tuck flaps plus dust flaps for a secure retail closure.",
+      "defaults": {
+        "L": 90,
+        "W": 60,
+        "H": 120
+      },
+      "ranges": {
+        "L": [
+          20,
+          400
+        ],
+        "W": [
+          12,
+          300
+        ],
+        "H": [
+          20,
+          500
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "kraft-350",
+        "e-flute-white"
+      ]
+    },
+    {
+      "id": "seal-end",
+      "name": "Seal End Carton",
+      "code": "DM-TUCK-02",
+      "category": "tuck",
+      "blurb": "Seal end carton with glued top and bottom seams and dust flaps, suited to high-speed filling lines.",
+      "defaults": {
+        "L": 100,
+        "W": 70,
+        "H": 130
+      },
+      "ranges": {
+        "L": [
+          20,
+          400
+        ],
+        "W": [
+          15,
+          300
+        ],
+        "H": [
+          20,
+          500
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "kraft-350",
+        "e-flute-white"
+      ]
+    },
+    {
+      "id": "tuck-top-carton",
+      "name": "Tuck Top Carton",
+      "code": "DM-TUCK-03",
+      "category": "tuck",
+      "blurb": "Tuck top carton with a hinged top tuck and glued bottom seam for fast hand packing.",
+      "defaults": {
+        "L": 100,
+        "W": 50,
+        "H": 140
+      },
+      "ranges": {
+        "L": [
+          25,
+          400
+        ],
+        "W": [
+          15,
+          300
+        ],
+        "H": [
+          20,
+          500
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "kraft-350",
+        "e-flute-white"
+      ]
+    },
+    {
+      "id": "straight-tuck-mailer",
+      "name": "Straight Tuck Mailer",
+      "code": "DM-TUCK-04",
+      "category": "mailer",
+      "blurb": "Straight tuck end mailer carton with tuck closures at both ends for e-commerce despatch.",
+      "defaults": {
+        "L": 220,
+        "W": 120,
+        "H": 75
+      },
+      "ranges": {
+        "L": [
+          40,
+          600
+        ],
+        "W": [
+          20,
+          400
+        ],
+        "H": [
+          30,
+          400
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "kraft-350",
+        "e-flute-white"
+      ]
+    },
+    {
+      "id": "ecommerce-mailer",
+      "name": "E-commerce Mailer Box",
+      "code": "DM-TUCK-05",
+      "category": "mailer",
+      "blurb": "E-commerce mailer box with a hinged tuck lid, bottom tuck and dust flaps for protective shipping.",
+      "defaults": {
+        "L": 240,
+        "W": 150,
+        "H": 90
+      },
+      "ranges": {
+        "L": [
+          40,
+          600
+        ],
+        "W": [
+          25,
+          400
+        ],
+        "H": [
+          30,
+          400
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "kraft-350",
+        "e-flute-white"
+      ]
+    },
+    {
+      "id": "document-mailer",
+      "name": "Document Mailer",
+      "code": "DM-TUCK-06",
+      "category": "mailer",
+      "blurb": "Slim document mailer with a tuck top, tucked base and side dust flaps for paper despatch.",
+      "defaults": {
+        "L": 230,
+        "W": 60,
+        "H": 45
+      },
+      "ranges": {
+        "L": [
+          40,
+          500
+        ],
+        "W": [
+          20,
+          300
+        ],
+        "H": [
+          30,
+          350
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "kraft-350",
+        "e-flute-white"
+      ]
+    },
+    {
+      "id": "one-piece-shipper",
+      "name": "One Piece Shipper",
+      "code": "DM-TUCK-07",
+      "category": "shipping",
+      "blurb": "One piece shipper carton with a hinged top tuck and double dust flaps for transit protection.",
+      "defaults": {
+        "L": 300,
+        "W": 200,
+        "H": 160
+      },
+      "ranges": {
+        "L": [
+          60,
+          800
+        ],
+        "W": [
+          40,
+          500
+        ],
+        "H": [
+          40,
+          500
+        ]
+      },
+      "boards": [
+        "e-flute-white",
+        "e-flute-kraft",
+        "f-flute",
+        "b-flute",
+        "kraft-350"
+      ]
+    },
+    {
+      "id": "donut-box",
+      "name": "Donut Box",
+      "code": "DM-HINGE-01",
+      "category": "food",
+      "blurb": "Square hinged-lid donut box with a tuck closure and dust side flaps to keep pastries secure.",
+      "defaults": {
+        "L": 220,
+        "W": 220,
+        "H": 55
+      },
+      "ranges": {
+        "L": [
+          120,
+          400
+        ],
+        "W": [
+          120,
+          400
+        ],
+        "H": [
+          25,
+          200
+        ]
+      },
+      "boards": [
+        "e-flute-white",
+        "e-flute-kraft",
+        "kraft-350",
+        "f-flute",
+        "sbs-350"
+      ]
+    },
+    {
+      "id": "takeaway-box",
+      "name": "Takeaway Box",
+      "code": "DM-HINGE-02",
+      "category": "food",
+      "blurb": "Hinged takeaway food box with a tuck front closure and dust side flaps for hot meals.",
+      "defaults": {
+        "L": 200,
+        "W": 150,
+        "H": 110
+      },
+      "ranges": {
+        "L": [
+          100,
+          400
+        ],
+        "W": [
+          80,
+          320
+        ],
+        "H": [
+          40,
+          400
+        ]
+      },
+      "boards": [
+        "e-flute-white",
+        "e-flute-kraft",
+        "kraft-350",
+        "f-flute",
+        "sbs-350"
+      ]
+    },
+    {
+      "id": "burger-clamshell",
+      "name": "Burger Clamshell",
+      "code": "DM-HINGE-03",
+      "category": "food",
+      "blurb": "Hinged burger clamshell with a tuck front lock and plain sides for quick one-hand opening.",
+      "defaults": {
+        "L": 180,
+        "W": 140,
+        "H": 80
+      },
+      "ranges": {
+        "L": [
+          100,
+          400
+        ],
+        "W": [
+          80,
+          300
+        ],
+        "H": [
+          30,
+          250
+        ]
+      },
+      "boards": [
+        "e-flute-white",
+        "e-flute-kraft",
+        "kraft-350",
+        "f-flute",
+        "sbs-350"
+      ]
+    },
+    {
+      "id": "bakery-box",
+      "name": "Bakery Box",
+      "code": "DM-HINGE-04",
+      "category": "food",
+      "blurb": "Hinged bakery box with a deep front skirt and dust side flaps for cakes and pastries.",
+      "defaults": {
+        "L": 260,
+        "W": 180,
+        "H": 120
+      },
+      "ranges": {
+        "L": [
+          140,
+          500
+        ],
+        "W": [
+          100,
+          400
+        ],
+        "H": [
+          45,
+          350
+        ]
+      },
+      "boards": [
+        "e-flute-white",
+        "e-flute-kraft",
+        "kraft-350",
+        "f-flute",
+        "sbs-350"
+      ]
+    },
+    {
+      "id": "cookie-box",
+      "name": "Cookie Box",
+      "code": "DM-HINGE-05",
+      "category": "food",
+      "blurb": "Hinged cookie box with a tuck front closure and dust side flaps for stackable retail packs.",
+      "defaults": {
+        "L": 200,
+        "W": 140,
+        "H": 65
+      },
+      "ranges": {
+        "L": [
+          100,
+          400
+        ],
+        "W": [
+          70,
+          300
+        ],
+        "H": [
+          30,
+          250
+        ]
+      },
+      "boards": [
+        "e-flute-white",
+        "e-flute-kraft",
+        "kraft-350",
+        "f-flute",
+        "sbs-350"
+      ]
+    },
+    {
+      "id": "pastry-box",
+      "name": "Pastry Box",
+      "code": "DM-HINGE-06",
+      "category": "food",
+      "blurb": "Hinged pastry box with a full front skirt and side skirts that fold over the base.",
+      "defaults": {
+        "L": 240,
+        "W": 160,
+        "H": 90
+      },
+      "ranges": {
+        "L": [
+          120,
+          500
+        ],
+        "W": [
+          90,
+          400
+        ],
+        "H": [
+          40,
+          300
+        ]
+      },
+      "boards": [
+        "e-flute-white",
+        "e-flute-kraft",
+        "kraft-350",
+        "f-flute",
+        "sbs-350"
+      ]
+    },
+    {
+      "id": "wing-mailer",
+      "name": "Wing Mailer",
+      "code": "DM-HINGE-07",
+      "category": "mailer",
+      "blurb": "Wing mailer with a hinged lid, front tuck and dust wings for flat product despatch.",
+      "defaults": {
+        "L": 220,
+        "W": 140,
+        "H": 90
+      },
+      "ranges": {
+        "L": [
+          100,
+          500
+        ],
+        "W": [
+          80,
+          350
+        ],
+        "H": [
+          40,
+          300
+        ]
+      },
+      "boards": [
+        "e-flute-white",
+        "e-flute-kraft",
+        "f-flute",
+        "b-flute",
+        "kraft-350"
+      ]
+    },
+    {
+      "id": "hinged-lid-shipper",
+      "name": "Hinged Lid Shipper",
+      "code": "DM-HINGE-08",
+      "category": "shipping",
+      "blurb": "Heavy duty hinged lid shipper with front and side skirts for repeated transit handling.",
+      "defaults": {
+        "L": 360,
+        "W": 280,
+        "H": 240
+      },
+      "ranges": {
+        "L": [
+          180,
+          800
+        ],
+        "W": [
+          120,
+          600
+        ],
+        "H": [
+          80,
+          600
+        ]
+      },
+      "boards": [
+        "e-flute-white",
+        "e-flute-kraft",
+        "f-flute",
+        "b-flute",
+        "kraft-350"
+      ]
+    },
+    {
+      "id": "magnetic-book-box",
+      "name": "Magnetic Book Box",
+      "code": "DM-HINGE-09",
+      "category": "rigid",
+      "blurb": "Rigid magnetic book box with a hinged lid, front skirt and side skirts in rigid board.",
+      "defaults": {
+        "L": 230,
+        "W": 170,
+        "H": 45
+      },
+      "ranges": {
+        "L": [
+          130,
+          500
+        ],
+        "W": [
+          90,
+          400
+        ],
+        "H": [
+          25,
+          200
+        ]
+      },
+      "boards": [
+        "rigid-1200",
+        "rigid-1500",
+        "rigid-2000",
+        "sbs-350",
+        "fbb-400"
+      ]
+    },
+    {
+      "id": "open-tray",
+      "name": "Open Top Tray",
+      "code": "DM-TRAY-01",
+      "category": "tray",
+      "blurb": "Open top tray with dust flaps on all four walls for quick packing and product presentation.",
+      "defaults": {
+        "L": 200,
+        "W": 140,
+        "H": 60
+      },
+      "ranges": {
+        "L": [
+          60,
+          600
+        ],
+        "W": [
+          40,
+          400
+        ],
+        "H": [
+          15,
+          300
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "kraft-350",
+        "e-flute-white"
+      ]
+    },
+    {
+      "id": "lipped-tray",
+      "name": "Lipped Tray",
+      "code": "DM-TRAY-02",
+      "category": "tray",
+      "blurb": "Lipped tray with deeper full flaps on every wall for a stronger rim and easy stacking.",
+      "defaults": {
+        "L": 180,
+        "W": 120,
+        "H": 50
+      },
+      "ranges": {
+        "L": [
+          60,
+          600
+        ],
+        "W": [
+          40,
+          400
+        ],
+        "H": [
+          15,
+          250
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "kraft-350",
+        "e-flute-white"
+      ]
+    },
+    {
+      "id": "nesting-tray",
+      "name": "Nesting Tray",
+      "code": "DM-TRAY-03",
+      "category": "tray",
+      "blurb": "Nesting tray with shallow top flaps sized to the wall height so empty trays stack flat.",
+      "defaults": {
+        "L": 220,
+        "W": 150,
+        "H": 55
+      },
+      "ranges": {
+        "L": [
+          60,
+          600
+        ],
+        "W": [
+          40,
+          400
+        ],
+        "H": [
+          20,
+          200
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "kraft-350",
+        "e-flute-white"
+      ]
+    },
+    {
+      "id": "shelf-ready-tray",
+      "name": "Shelf Ready Tray",
+      "code": "DM-DISP-01",
+      "category": "display",
+      "blurb": "Shelf ready retail tray with a low front lip and tall sides for high visibility on shelf.",
+      "defaults": {
+        "L": 300,
+        "W": 200,
+        "H": 160
+      },
+      "ranges": {
+        "L": [
+          120,
+          600
+        ],
+        "W": [
+          80,
+          400
+        ],
+        "H": [
+          60,
+          400
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "kraft-350",
+        "e-flute-white"
+      ]
+    },
+    {
+      "id": "header-display",
+      "name": "Header Display",
+      "code": "DM-DISP-02",
+      "category": "display",
+      "blurb": "Counter display tray with a low front, mid side walls and a folded header canopy.",
+      "defaults": {
+        "L": 240,
+        "W": 160,
+        "H": 180
+      },
+      "ranges": {
+        "L": [
+          100,
+          500
+        ],
+        "W": [
+          80,
+          400
+        ],
+        "H": [
+          80,
+          400
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "kraft-350",
+        "e-flute-white"
+      ]
+    },
+    {
+      "id": "floor-display",
+      "name": "Floor Display",
+      "code": "DM-DISP-03",
+      "category": "display",
+      "blurb": "Floor standing display tray with a low front lip, deep sides and a tall header canopy.",
+      "defaults": {
+        "L": 360,
+        "W": 260,
+        "H": 320
+      },
+      "ranges": {
+        "L": [
+          150,
+          700
+        ],
+        "W": [
+          120,
+          500
+        ],
+        "H": [
+          150,
+          600
+        ]
+      },
+      "boards": [
+        "e-flute-white",
+        "e-flute-kraft",
+        "f-flute",
+        "b-flute",
+        "kraft-350"
+      ]
+    },
+    {
+      "id": "tent-card",
+      "name": "Tent Card",
+      "code": "DM-DISP-04",
+      "category": "display",
+      "blurb": "Self standing tent card with a base and two angled panels that meet at the top.",
+      "defaults": {
+        "L": 140,
+        "W": 100,
+        "H": 140
+      },
+      "ranges": {
+        "L": [
+          60,
+          400
+        ],
+        "W": [
+          40,
+          300
+        ],
+        "H": [
+          50,
+          400
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "kraft-350"
+      ]
+    },
+    {
+      "id": "triangle-tray",
+      "name": "Triangle Tray",
+      "code": "DM-POLY-01",
+      "category": "tray",
+      "blurb": "Three sided tray with a triangular base and upright walls for gift sets and sampler packs.",
+      "defaults": {
+        "L": 120,
+        "W": 120,
+        "H": 45
+      },
+      "ranges": {
+        "L": [
+          40,
+          400
+        ],
+        "W": [
+          40,
+          400
+        ],
+        "H": [
+          15,
+          250
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "kraft-350",
+        "e-flute-white"
+      ]
+    },
+    {
+      "id": "pentagon-tray",
+      "name": "Pentagon Tray",
+      "code": "DM-POLY-02",
+      "category": "tray",
+      "blurb": "Five sided tray with a pentagonal base and walls that fold up around the perimeter.",
+      "defaults": {
+        "L": 140,
+        "W": 140,
+        "H": 45
+      },
+      "ranges": {
+        "L": [
+          60,
+          500
+        ],
+        "W": [
+          60,
+          500
+        ],
+        "H": [
+          15,
+          250
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "kraft-350",
+        "e-flute-white"
+      ]
+    },
+    {
+      "id": "hexagon-tray",
+      "name": "Hexagon Tray",
+      "code": "DM-POLY-03",
+      "category": "tray",
+      "blurb": "Six sided tray with a hexagonal base and fold-up walls for premium confectionery and gifts.",
+      "defaults": {
+        "L": 160,
+        "W": 140,
+        "H": 45
+      },
+      "ranges": {
+        "L": [
+          80,
+          500
+        ],
+        "W": [
+          80,
+          500
+        ],
+        "H": [
+          15,
+          250
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "kraft-350",
+        "e-flute-white"
+      ]
+    },
+    {
+      "id": "heptagon-tray",
+      "name": "Heptagon Tray",
+      "code": "DM-POLY-04",
+      "category": "tray",
+      "blurb": "Seven sided tray with a heptagonal base and upright walls for distinctive retail sets.",
+      "defaults": {
+        "L": 160,
+        "W": 150,
+        "H": 45
+      },
+      "ranges": {
+        "L": [
+          90,
+          500
+        ],
+        "W": [
+          90,
+          500
+        ],
+        "H": [
+          15,
+          250
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "kraft-350",
+        "e-flute-white"
+      ]
+    },
+    {
+      "id": "octagon-tray",
+      "name": "Octagon Tray",
+      "code": "DM-POLY-05",
+      "category": "tray",
+      "blurb": "Eight sided tray with an octagonal base and fold-up walls for gift and presentation packs.",
+      "defaults": {
+        "L": 170,
+        "W": 170,
+        "H": 45
+      },
+      "ranges": {
+        "L": [
+          100,
+          500
+        ],
+        "W": [
+          100,
+          500
+        ],
+        "H": [
+          15,
+          250
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "kraft-350",
+        "e-flute-white"
+      ]
+    },
+    {
+      "id": "nonagon-tray",
+      "name": "Nonagon Tray",
+      "code": "DM-POLY-06",
+      "category": "tray",
+      "blurb": "Nine sided tray with a nonagonal base and short walls for multi-piece presentation packs.",
+      "defaults": {
+        "L": 170,
+        "W": 170,
+        "H": 45
+      },
+      "ranges": {
+        "L": [
+          100,
+          500
+        ],
+        "W": [
+          100,
+          500
+        ],
+        "H": [
+          15,
+          250
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "kraft-350",
+        "e-flute-white"
+      ]
+    },
+    {
+      "id": "decagon-tray",
+      "name": "Decagon Tray",
+      "code": "DM-POLY-07",
+      "category": "tray",
+      "blurb": "Ten sided tray with a decagonal base and upright walls for round gift and sampler packs.",
+      "defaults": {
+        "L": 180,
+        "W": 180,
+        "H": 45
+      },
+      "ranges": {
+        "L": [
+          100,
+          500
+        ],
+        "W": [
+          100,
+          500
+        ],
+        "H": [
+          15,
+          250
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "kraft-350",
+        "e-flute-white"
+      ]
+    },
+    {
+      "id": "dodecagon-tray",
+      "name": "Dodecagon Tray",
+      "code": "DM-POLY-08",
+      "category": "tray",
+      "blurb": "Twelve sided tray with a dodecagonal base and upright walls for smooth circular presentation.",
+      "defaults": {
+        "L": 180,
+        "W": 180,
+        "H": 45
+      },
+      "ranges": {
+        "L": [
+          100,
+          500
+        ],
+        "W": [
+          100,
+          500
+        ],
+        "H": [
+          15,
+          250
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "kraft-350",
+        "e-flute-white"
+      ]
+    },
+    {
+      "id": "round-tray",
+      "name": "Round Tray",
+      "code": "DM-POLY-09",
+      "category": "tray",
+      "blurb": "Round tray approximated with twenty four sides for cakes, candles and circular gift sets.",
+      "defaults": {
+        "L": 180,
+        "W": 180,
+        "H": 50
+      },
+      "ranges": {
+        "L": [
+          80,
+          500
+        ],
+        "W": [
+          80,
+          500
+        ],
+        "H": [
+          15,
+          250
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "kraft-350",
+        "e-flute-white"
+      ]
+    },
+    {
+      "id": "pyramid-box",
+      "name": "Pyramid Box",
+      "code": "DM-POLY-10",
+      "category": "tray",
+      "blurb": "Four sided pyramid box with triangular faces that fold up from a rectangular base to an apex.",
+      "defaults": {
+        "L": 160,
+        "W": 160,
+        "H": 110
+      },
+      "ranges": {
+        "L": [
+          60,
+          500
+        ],
+        "W": [
+          60,
+          500
+        ],
+        "H": [
+          30,
+          400
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "kraft-350",
+        "e-flute-white"
+      ]
+    },
+    {
+      "id": "tri-sleeve",
+      "name": "Triangle Sleeve",
+      "code": "DM-SLV-01",
+      "category": "sleeve",
+      "blurb": "Three panel wrap sleeve that folds around a triangular product and closes with a glue tab.",
+      "defaults": {
+        "L": 90,
+        "W": 90,
+        "H": 45
+      },
+      "ranges": {
+        "L": [
+          30,
+          300
+        ],
+        "W": [
+          30,
+          300
+        ],
+        "H": [
+          20,
+          250
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "kraft-350",
+        "e-flute-white"
+      ]
+    },
+    {
+      "id": "square-sleeve",
+      "name": "Square Sleeve",
+      "code": "DM-SLV-02",
+      "category": "sleeve",
+      "blurb": "Four panel square wrap sleeve with a glue tab for boxed confectionery and small gifts.",
+      "defaults": {
+        "L": 100,
+        "W": 100,
+        "H": 45
+      },
+      "ranges": {
+        "L": [
+          40,
+          300
+        ],
+        "W": [
+          40,
+          300
+        ],
+        "H": [
+          20,
+          250
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "kraft-350",
+        "e-flute-white"
+      ]
+    },
+    {
+      "id": "pent-sleeve",
+      "name": "Pentagon Sleeve",
+      "code": "DM-SLV-03",
+      "category": "sleeve",
+      "blurb": "Five panel pentagonal wrap sleeve that folds around a prism shaped product with one glue joint.",
+      "defaults": {
+        "L": 110,
+        "W": 105,
+        "H": 45
+      },
+      "ranges": {
+        "L": [
+          50,
+          320
+        ],
+        "W": [
+          40,
+          300
+        ],
+        "H": [
+          20,
+          250
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "kraft-350",
+        "e-flute-white"
+      ]
+    },
+    {
+      "id": "hex-sleeve",
+      "name": "Hexagon Sleeve",
+      "code": "DM-SLV-04",
+      "category": "sleeve",
+      "blurb": "Six panel hexagonal wrap sleeve for jars, bottles and gift packs with a single glue tab.",
+      "defaults": {
+        "L": 120,
+        "W": 105,
+        "H": 45
+      },
+      "ranges": {
+        "L": [
+          50,
+          320
+        ],
+        "W": [
+          40,
+          300
+        ],
+        "H": [
+          20,
+          250
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "kraft-350",
+        "e-flute-white"
+      ]
+    },
+    {
+      "id": "hept-sleeve",
+      "name": "Heptagon Sleeve",
+      "code": "DM-SLV-05",
+      "category": "sleeve",
+      "blurb": "Seven panel heptagonal wrap sleeve with a continuous scored band and one glue joint.",
+      "defaults": {
+        "L": 120,
+        "W": 115,
+        "H": 45
+      },
+      "ranges": {
+        "L": [
+          50,
+          320
+        ],
+        "W": [
+          50,
+          320
+        ],
+        "H": [
+          20,
+          250
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "kraft-350",
+        "e-flute-white"
+      ]
+    },
+    {
+      "id": "oct-sleeve",
+      "name": "Octagon Sleeve",
+      "code": "DM-SLV-06",
+      "category": "sleeve",
+      "blurb": "Eight panel octagonal wrap sleeve for round and multi-sided packs with a glued closure.",
+      "defaults": {
+        "L": 120,
+        "W": 120,
+        "H": 45
+      },
+      "ranges": {
+        "L": [
+          50,
+          320
+        ],
+        "W": [
+          50,
+          320
+        ],
+        "H": [
+          20,
+          250
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "kraft-350",
+        "e-flute-white"
+      ]
+    },
+    {
+      "id": "nonagon-sleeve",
+      "name": "Nonagon Sleeve",
+      "code": "DM-SLV-07",
+      "category": "sleeve",
+      "blurb": "Nine panel wrap sleeve with narrow scored faces for smooth curved presentation.",
+      "defaults": {
+        "L": 120,
+        "W": 120,
+        "H": 45
+      },
+      "ranges": {
+        "L": [
+          50,
+          320
+        ],
+        "W": [
+          50,
+          320
+        ],
+        "H": [
+          20,
+          250
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "kraft-350",
+        "e-flute-white"
+      ]
+    },
+    {
+      "id": "dec-sleeve",
+      "name": "Decagon Sleeve",
+      "code": "DM-SLV-08",
+      "category": "sleeve",
+      "blurb": "Ten panel decagonal wrap sleeve with a fine faceted look and a single glue tab.",
+      "defaults": {
+        "L": 130,
+        "W": 130,
+        "H": 45
+      },
+      "ranges": {
+        "L": [
+          50,
+          320
+        ],
+        "W": [
+          50,
+          320
+        ],
+        "H": [
+          20,
+          250
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "kraft-350",
+        "e-flute-white"
+      ]
+    },
+    {
+      "id": "cup-sleeve",
+      "name": "Cup Sleeve",
+      "code": "DM-SLV-09",
+      "category": "sleeve",
+      "blurb": "Twelve sided cup sleeve that wraps a takeaway cup and glues at the back seam.",
+      "defaults": {
+        "L": 80,
+        "W": 80,
+        "H": 40
+      },
+      "ranges": {
+        "L": [
+          50,
+          160
+        ],
+        "W": [
+          50,
+          160
+        ],
+        "H": [
+          20,
+          120
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "kraft-350",
+        "e-flute-white"
+      ]
+    },
+    {
+      "id": "jar-sleeve",
+      "name": "Jar Sleeve",
+      "code": "DM-SLV-10",
+      "category": "sleeve",
+      "blurb": "Fourteen sided jar sleeve for candles, preserves and cosmetics with a clean glued seam.",
+      "defaults": {
+        "L": 75,
+        "W": 75,
+        "H": 50
+      },
+      "ranges": {
+        "L": [
+          40,
+          180
+        ],
+        "W": [
+          40,
+          180
+        ],
+        "H": [
+          20,
+          150
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "kraft-350",
+        "e-flute-white"
+      ]
+    },
+    {
+      "id": "bottle-band",
+      "name": "Bottle Band",
+      "code": "DM-SLV-11",
+      "category": "sleeve",
+      "blurb": "Sixteen sided bottle band that wraps a bottle neck or body with a neat glued back seam.",
+      "defaults": {
+        "L": 75,
+        "W": 75,
+        "H": 35
+      },
+      "ranges": {
+        "L": [
+          40,
+          180
+        ],
+        "W": [
+          40,
+          180
+        ],
+        "H": [
+          15,
+          100
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "kraft-350",
+        "e-flute-white"
+      ]
+    },
+    {
+      "id": "drum-band",
+      "name": "Drum Band",
+      "code": "DM-SLV-12",
+      "category": "sleeve",
+      "blurb": "Twenty sided drum band for large round tubs and drums with a smooth curved wrap.",
+      "defaults": {
+        "L": 180,
+        "W": 180,
+        "H": 50
+      },
+      "ranges": {
+        "L": [
+          80,
+          400
+        ],
+        "W": [
+          80,
+          400
+        ],
+        "H": [
+          20,
+          150
+        ]
+      },
+      "boards": [
+        "e-flute-white",
+        "e-flute-kraft",
+        "f-flute",
+        "b-flute",
+        "kraft-350"
+      ]
+    },
+    {
+      "id": "slipcase",
+      "name": "Slipcase",
+      "code": "DM-SLV-13",
+      "category": "sleeve",
+      "blurb": "Three panel slipcase with a spine and two covers, open on one edge for books and rigid boxes.",
+      "defaults": {
+        "L": 210,
+        "W": 285,
+        "H": 35
+      },
+      "ranges": {
+        "L": [
+          80,
+          400
+        ],
+        "W": [
+          120,
+          400
+        ],
+        "H": [
+          15,
+          120
+        ]
+      },
+      "boards": [
+        "rigid-1200",
+        "rigid-1500",
+        "rigid-2000",
+        "sbs-350",
+        "fbb-400"
+      ]
+    },
+    {
+      "id": "tri-fold-card",
+      "name": "Tri-fold Card",
+      "code": "DM-CRD-01",
+      "category": "card",
+      "blurb": "Three panel roll-fold card with two parallel scores for invitations, leaflets and menus.",
+      "defaults": {
+        "L": 99,
+        "W": 210,
+        "H": 99
+      },
+      "ranges": {
+        "L": [
+          40,
+          300
+        ],
+        "W": [
+          40,
+          350
+        ],
+        "H": [
+          40,
+          300
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "kraft-350"
+      ]
+    },
+    {
+      "id": "gate-fold-card",
+      "name": "Gate-fold Card",
+      "code": "DM-CRD-02",
+      "category": "card",
+      "blurb": "Gate-fold card with two side panels that meet over a centre panel for invitations and menus.",
+      "defaults": {
+        "L": 100,
+        "W": 210,
+        "H": 60
+      },
+      "ranges": {
+        "L": [
+          40,
+          300
+        ],
+        "W": [
+          40,
+          350
+        ],
+        "H": [
+          30,
+          220
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "kraft-350"
+      ]
+    },
+    {
+      "id": "concertina-card",
+      "name": "Concertina Card",
+      "code": "DM-CRD-03",
+      "category": "card",
+      "blurb": "Four panel accordion fold card with three scores for timelines, leaflets and mini guides.",
+      "defaults": {
+        "L": 85,
+        "W": 170,
+        "H": 0.4
+      },
+      "ranges": {
+        "L": [
+          30,
+          250
+        ],
+        "W": [
+          40,
+          300
+        ],
+        "H": [
+          0.2,
+          4
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "kraft-350"
+      ]
+    },
+    {
+      "id": "book-jacket",
+      "name": "Book Jacket",
+      "code": "DM-CRD-04",
+      "category": "card",
+      "blurb": "Five panel book jacket with two cover panels, a spine panel and fold-in flaps.",
+      "defaults": {
+        "L": 220,
+        "W": 30,
+        "H": 280
+      },
+      "ranges": {
+        "L": [
+          100,
+          400
+        ],
+        "W": [
+          15,
+          120
+        ],
+        "H": [
+          150,
+          450
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "kraft-350"
+      ]
+    },
+    {
+      "id": "swing-tag",
+      "name": "Swing Tag",
+      "code": "DM-CRD-05",
+      "category": "card",
+      "blurb": "Flat swing tag with clipped top corners for apparel, gifts and retail labelling.",
+      "defaults": {
+        "L": 70,
+        "W": 120,
+        "H": 0.4
+      },
+      "ranges": {
+        "L": [
+          25,
+          200
+        ],
+        "W": [
+          40,
+          300
+        ],
+        "H": [
+          0.2,
+          4
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "kraft-350"
+      ]
+    },
+    {
+      "id": "bookmark",
+      "name": "Bookmark",
+      "code": "DM-CRD-06",
+      "category": "card",
+      "blurb": "Slim flat bookmark with chamfered corners for books, inserts and printed giveaways.",
+      "defaults": {
+        "L": 50,
+        "W": 180,
+        "H": 0.4
+      },
+      "ranges": {
+        "L": [
+          15,
+          120
+        ],
+        "W": [
+          80,
+          350
+        ],
+        "H": [
+          0.2,
+          4
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "kraft-350"
+      ]
+    },
+    {
+      "id": "coaster",
+      "name": "Coaster",
+      "code": "DM-CRD-07",
+      "category": "card",
+      "blurb": "Single piece coaster with chamfered corners for promotions, bars and table settings.",
+      "defaults": {
+        "L": 95,
+        "W": 95,
+        "H": 0.4
+      },
+      "ranges": {
+        "L": [
+          50,
+          200
+        ],
+        "W": [
+          50,
+          200
+        ],
+        "H": [
+          0.2,
+          4
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "kraft-350"
+      ]
+    },
+    {
+      "id": "envelope",
+      "name": "Envelope",
+      "code": "DM-CRD-08",
+      "category": "card",
+      "blurb": "Flat envelope blank with a top flap, bottom flap and side flaps that fold in around the contents.",
+      "defaults": {
+        "L": 220,
+        "W": 110,
+        "H": 45
+      },
+      "ranges": {
+        "L": [
+          80,
+          400
+        ],
+        "W": [
+          60,
+          350
+        ],
+        "H": [
+          20,
+          150
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "kraft-350"
+      ]
+    },
+    {
+      "id": "two-piece-mailer",
+      "name": "Two Piece Mailer",
+      "code": "DM-2PC-01",
+      "category": "mailer",
+      "blurb": "Two piece mailer with a separate tray base and telescoping lid for premium e-commerce despatch.",
+      "defaults": {
+        "L": 220,
+        "W": 140,
+        "H": 160
+      },
+      "ranges": {
+        "L": [
+          80,
+          600
+        ],
+        "W": [
+          60,
+          400
+        ],
+        "H": [
+          60,
+          400
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "kraft-350",
+        "e-flute-white"
+      ]
+    },
+    {
+      "id": "two-piece-shipper",
+      "name": "Two Piece Shipper",
+      "code": "DM-2PC-02",
+      "category": "shipping",
+      "blurb": "Two piece telescope shipper with a deep base and a separate lid for heavy or fragile goods.",
+      "defaults": {
+        "L": 320,
+        "W": 220,
+        "H": 240
+      },
+      "ranges": {
+        "L": [
+          100,
+          800
+        ],
+        "W": [
+          80,
+          600
+        ],
+        "H": [
+          80,
+          500
+        ]
+      },
+      "boards": [
+        "e-flute-white",
+        "e-flute-kraft",
+        "f-flute",
+        "b-flute",
+        "kraft-350"
+      ]
+    },
+    {
+      "id": "two-piece-tray",
+      "name": "Two Piece Tray",
+      "code": "DM-2PC-03",
+      "category": "tray",
+      "blurb": "Two piece tray with a shallow base and a matching lid that lifts off to present the contents.",
+      "defaults": {
+        "L": 200,
+        "W": 140,
+        "H": 100
+      },
+      "ranges": {
+        "L": [
+          80,
+          600
+        ],
+        "W": [
+          60,
+          400
+        ],
+        "H": [
+          50,
+          300
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "kraft-350",
+        "e-flute-white"
+      ]
+    },
+    {
+      "id": "rigid-lid",
+      "name": "Rigid Lid Box",
+      "code": "DM-2PC-04",
+      "category": "rigid",
+      "blurb": "Rigid style lid and base box with a separate telescoping lid in wrapped rigid board.",
+      "defaults": {
+        "L": 240,
+        "W": 160,
+        "H": 120
+      },
+      "ranges": {
+        "L": [
+          100,
+          600
+        ],
+        "W": [
+          80,
+          400
+        ],
+        "H": [
+          60,
+          350
+        ]
+      },
+      "boards": [
+        "rigid-1200",
+        "rigid-1500",
+        "rigid-2000",
+        "sbs-350",
+        "fbb-400"
+      ]
+    },
+    {
+      "id": "rigid-shoulder-box",
+      "name": "Rigid Shoulder Box",
+      "code": "DM-2PC-05",
+      "category": "rigid",
+      "blurb": "Rigid shoulder neck box with a tall base tray and a separate lid that sits on the shoulder.",
+      "defaults": {
+        "L": 240,
+        "W": 160,
+        "H": 130
+      },
+      "ranges": {
+        "L": [
+          100,
+          600
+        ],
+        "W": [
+          80,
+          400
+        ],
+        "H": [
+          60,
+          350
+        ]
+      },
+      "boards": [
+        "rigid-1200",
+        "rigid-1500",
+        "rigid-2000",
+        "sbs-350",
+        "fbb-400"
+      ]
+    },
+    {
+      "id": "rigid-collar-box",
+      "name": "Rigid Collar Box",
+      "code": "DM-2PC-06",
+      "category": "rigid",
+      "blurb": "Rigid collar box with a base tray and a deep separate lid that covers the base walls.",
+      "defaults": {
+        "L": 220,
+        "W": 160,
+        "H": 100
+      },
+      "ranges": {
+        "L": [
+          100,
+          600
+        ],
+        "W": [
+          80,
+          400
+        ],
+        "H": [
+          50,
+          300
+        ]
+      },
+      "boards": [
+        "rigid-1200",
+        "rigid-1500",
+        "rigid-2000",
+        "sbs-350",
+        "fbb-400"
+      ]
+    },
+    {
+      "id": "document-wallet",
+      "name": "Document Wallet",
+      "code": "DM-FOLD-02",
+      "category": "folder",
+      "blurb": "Document wallet with a gusseted pocket, a fold-over front cover and a side closure tab.",
+      "defaults": {
+        "L": 240,
+        "W": 180,
+        "H": 25
+      },
+      "ranges": {
+        "L": [
+          120,
+          500
+        ],
+        "W": [
+          100,
+          450
+        ],
+        "H": [
+          15,
+          120
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "kraft-350"
+      ]
+    },
+    {
+      "id": "presentation-folder",
+      "name": "Presentation Folder",
+      "code": "DM-FOLD-03",
+      "category": "folder",
+      "blurb": "Presentation folder with a deeper gusset, fold-over cover and a wider closure tab for proposals.",
+      "defaults": {
+        "L": 310,
+        "W": 220,
+        "H": 30
+      },
+      "ranges": {
+        "L": [
+          150,
+          500
+        ],
+        "W": [
+          120,
+          450
+        ],
+        "H": [
+          15,
+          100
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "kraft-350"
+      ]
+    },
+    {
+      "id": "ring-binder",
+      "name": "Ring Binder",
+      "code": "DM-FOLD-04",
+      "category": "folder",
+      "blurb": "Ring binder outer cover with back and front covers, a spine panel and a closing tab.",
+      "defaults": {
+        "L": 220,
+        "W": 280,
+        "H": 30
+      },
+      "ranges": {
+        "L": [
+          100,
+          400
+        ],
+        "W": [
+          150,
+          400
+        ],
+        "H": [
+          15,
+          80
+        ]
+      },
+      "boards": [
+        "rigid-1200",
+        "rigid-1500",
+        "rigid-2000",
+        "sbs-350",
+        "fbb-400"
+      ]
+    },
+    {
+      "id": "cup-carrier",
+      "name": "Cup Carrier",
+      "code": "DM-CARR-01",
+      "category": "carrier",
+      "blurb": "Open cup carrier box with four low walls and tall front and back carry panels.",
+      "defaults": {
+        "L": 220,
+        "W": 160,
+        "H": 110
+      },
+      "ranges": {
+        "L": [
+          100,
+          500
+        ],
+        "W": [
+          80,
+          400
+        ],
+        "H": [
+          60,
+          300
+        ]
+      },
+      "boards": [
+        "e-flute-white",
+        "e-flute-kraft",
+        "f-flute",
+        "b-flute",
+        "kraft-350"
+      ]
+    },
+    {
+      "id": "basket-carrier",
+      "name": "Basket Carrier",
+      "code": "DM-CARR-02",
+      "category": "carrier",
+      "blurb": "Basket style carrier with tall carry panels and fold-over handle flaps for bottles and picnics.",
+      "defaults": {
+        "L": 300,
+        "W": 220,
+        "H": 180
+      },
+      "ranges": {
+        "L": [
+          150,
+          600
+        ],
+        "W": [
+          120,
+          450
+        ],
+        "H": [
+          100,
+          400
+        ]
+      },
+      "boards": [
+        "e-flute-white",
+        "e-flute-kraft",
+        "f-flute",
+        "b-flute",
+        "kraft-350"
+      ]
+    },
+    {
+      "id": "sock-hanger",
+      "name": "Sock Hanger",
+      "code": "DM-MERCH-01",
+      "category": "merchandise",
+      "blurb": "Two panel folded sock hanger card with a rear panel that folds flat behind the front.",
+      "defaults": {
+        "L": 70,
+        "W": 190,
+        "H": 65
+      },
+      "ranges": {
+        "L": [
+          40,
+          250
+        ],
+        "W": [
+          60,
+          400
+        ],
+        "H": [
+          40,
+          250
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "kraft-350"
+      ]
+    },
+    {
+      "id": "earring-card",
+      "name": "Earring Card",
+      "code": "DM-MERCH-02",
+      "category": "merchandise",
+      "blurb": "Flat earring display card with chamfered corners for jewellery and small accessory packs.",
+      "defaults": {
+        "L": 90,
+        "W": 120,
+        "H": 0.4
+      },
+      "ranges": {
+        "L": [
+          40,
+          300
+        ],
+        "W": [
+          50,
+          350
+        ],
+        "H": [
+          0.2,
+          4
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "kraft-350"
+      ]
+    },
+    {
+      "id": "neck-tag",
+      "name": "Neck Tag",
+      "code": "DM-MERCH-03",
+      "category": "merchandise",
+      "blurb": "Flat neck tag with clipped top corners for bottles, apparel and gift labelling.",
+      "defaults": {
+        "L": 60,
+        "W": 110,
+        "H": 0.4
+      },
+      "ranges": {
+        "L": [
+          25,
+          200
+        ],
+        "W": [
+          40,
+          300
+        ],
+        "H": [
+          0.2,
+          4
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "kraft-350"
+      ]
+    },
+    {
+      "id": "round-tag",
+      "name": "Round Tag",
+      "code": "DM-MERCH-04",
+      "category": "merchandise",
+      "blurb": "Round multi-sided tag for bottles, jars and gift packs with a clean circular outline.",
+      "defaults": {
+        "L": 70,
+        "W": 70,
+        "H": 0.4
+      },
+      "ranges": {
+        "L": [
+          30,
+          200
+        ],
+        "W": [
+          30,
+          200
+        ],
+        "H": [
+          0.2,
+          4
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "kraft-350"
+      ]
+    },
+    {
+      "id": "half-slotted-container",
+      "name": "Half Slotted Container",
+      "code": "DM-SHIP-01",
+      "category": "shipping",
+      "blurb": "Half slotted corrugated container with an open top and half-depth flaps on all four walls.",
+      "defaults": {
+        "L": 400,
+        "W": 300,
+        "H": 250
+      },
+      "ranges": {
+        "L": [
+          150,
+          900
+        ],
+        "W": [
+          100,
+          700
+        ],
+        "H": [
+          100,
+          600
+        ]
+      },
+      "boards": [
+        "e-flute-white",
+        "e-flute-kraft",
+        "f-flute",
+        "b-flute",
+        "kraft-350"
+      ]
+    },
+    {
+      "id": "full-overlap-container",
+      "name": "Full Overlap Container",
+      "code": "DM-SHIP-02",
+      "category": "shipping",
+      "blurb": "Full overlap corrugated container with wide outer flaps that meet and overlap across the top.",
+      "defaults": {
+        "L": 400,
+        "W": 300,
+        "H": 250
+      },
+      "ranges": {
+        "L": [
+          150,
+          900
+        ],
+        "W": [
+          100,
+          700
+        ],
+        "H": [
+          100,
+          600
+        ]
+      },
+      "boards": [
+        "e-flute-white",
+        "e-flute-kraft",
+        "f-flute",
+        "b-flute",
+        "kraft-350"
+      ]
+    },
+    {
+      "id": "edge-protector",
+      "name": "Edge Protector",
+      "code": "DM-SHIP-03",
+      "category": "shipping",
+      "blurb": "Corner edge protector with two flanges and a locking tab that wraps over pallet and carton edges.",
+      "defaults": {
+        "L": 400,
+        "W": 220,
+        "H": 80
+      },
+      "ranges": {
+        "L": [
+          100,
+          900
+        ],
+        "W": [
+          80,
+          500
+        ],
+        "H": [
+          30,
+          200
+        ]
+      },
+      "boards": [
+        "e-flute-white",
+        "e-flute-kraft",
+        "f-flute",
+        "b-flute",
+        "kraft-350"
+      ]
+    },
+    {
+      "id": "food-boat",
+      "name": "Food Boat",
+      "code": "DM-FOOD-01",
+      "category": "food",
+      "blurb": "Open food boat tray with a low front lip and taller back and sides for takeaway snacks.",
+      "defaults": {
+        "L": 180,
+        "W": 110,
+        "H": 70
+      },
+      "ranges": {
+        "L": [
+          80,
+          400
+        ],
+        "W": [
+          60,
+          300
+        ],
+        "H": [
+          20,
+          200
+        ]
+      },
+      "boards": [
+        "e-flute-white",
+        "e-flute-kraft",
+        "kraft-350",
+        "f-flute",
+        "sbs-350"
+      ]
+    },
+    {
+      "id": "tea-sachet",
+      "name": "Tea Sachet",
+      "code": "DM-FOOD-02",
+      "category": "food",
+      "blurb": "Three panel folded tea sachet with a centre pocket and two side panels that fold flat.",
+      "defaults": {
+        "L": 50,
+        "W": 70,
+        "H": 50
+      },
+      "ranges": {
+        "L": [
+          35,
+          120
+        ],
+        "W": [
+          40,
+          150
+        ],
+        "H": [
+          35,
+          120
+        ]
+      },
+      "boards": [
+        "e-flute-white",
+        "e-flute-kraft",
+        "kraft-350",
+        "f-flute",
+        "sbs-350"
+      ]
+    },
+    {
+      "id": "boutique-bag",
+      "name": "Boutique Bag",
+      "code": "DM-BAG-03",
+      "category": "bag",
+      "blurb": "Boutique paper bag with side gussets and fold-over top panels for premium retail carry.",
+      "defaults": {
+        "L": 220,
+        "W": 90,
+        "H": 260
+      },
+      "ranges": {
+        "L": [
+          80,
+          500
+        ],
+        "W": [
+          30,
+          250
+        ],
+        "H": [
+          80,
+          500
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "kraft-350",
+        "e-flute-white"
+      ]
+    },
+    {
+      "id": "gift-bag",
+      "name": "Gift Bag",
+      "code": "DM-BAG-04",
+      "category": "bag",
+      "blurb": "Compact gift bag with side gussets and folding top edges for small presents and favours.",
+      "defaults": {
+        "L": 160,
+        "W": 70,
+        "H": 210
+      },
+      "ranges": {
+        "L": [
+          60,
+          400
+        ],
+        "W": [
+          30,
+          220
+        ],
+        "H": [
+          80,
+          450
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "kraft-350",
+        "e-flute-white"
+      ]
+    },
+    {
+      "id": "flat-bag",
+      "name": "Flat Bag",
+      "code": "DM-BAG-05",
+      "category": "bag",
+      "blurb": "Flat paper bag with a front panel folded over a back panel and a fold-over closure flap.",
+      "defaults": {
+        "L": 200,
+        "W": 280,
+        "H": 0.4
+      },
+      "ranges": {
+        "L": [
+          60,
+          500
+        ],
+        "W": [
+          80,
+          600
+        ],
+        "H": [
+          0.2,
+          4
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "kraft-350",
+        "e-flute-white"
+      ]
+    },
+    {
+      "id": "wine-bag",
+      "name": "Wine Bag",
+      "code": "DM-BAG-06",
+      "category": "bag",
+      "blurb": "Tall wine carrier bag with a wide gusset and fold-over top for single bottles.",
+      "defaults": {
+        "L": 110,
+        "W": 80,
+        "H": 330
+      },
+      "ranges": {
+        "L": [
+          70,
+          250
+        ],
+        "W": [
+          40,
+          180
+        ],
+        "H": [
+          150,
+          500
+        ]
+      },
+      "boards": [
+        "e-flute-white",
+        "e-flute-kraft",
+        "f-flute",
+        "b-flute",
+        "kraft-350"
+      ]
+    }
+  ],
+  "boards": [
+    {
+      "id": "sbs-300",
+      "name": "SBS 300 gsm",
+      "kind": "carton",
+      "caliper": 0.36,
+      "note": "White solid bleached sulphate carton"
+    },
+    {
+      "id": "sbs-350",
+      "name": "SBS 350 gsm",
+      "kind": "carton",
+      "caliper": 0.42,
+      "note": "Retail folding carton board"
+    },
+    {
+      "id": "fbb-400",
+      "name": "FBB 400 gsm",
+      "kind": "carton",
+      "caliper": 0.48,
+      "note": "Folding boxboard, GC1"
+    },
+    {
+      "id": "kraft-350",
+      "name": "Kraft 350 gsm",
+      "kind": "carton",
+      "caliper": 0.44,
+      "note": "Natural brown kraft carton"
+    },
+    {
+      "id": "sbs-250",
+      "name": "SBS 250 gsm",
+      "kind": "carton",
+      "caliper": 0.3,
+      "note": "Lightweight bleached carton for small boxes"
+    },
+    {
+      "id": "sbs-400",
+      "name": "SBS 400 gsm",
+      "kind": "carton",
+      "caliper": 0.48,
+      "note": "Heavy bleached carton for premium folding boxes"
+    },
+    {
+      "id": "fbb-350",
+      "name": "FBB 350 gsm",
+      "kind": "carton",
+      "caliper": 0.42,
+      "note": "Folding boxboard, GC2"
+    },
+    {
+      "id": "fbb-450",
+      "name": "FBB 450 gsm",
+      "kind": "carton",
+      "caliper": 0.54,
+      "note": "Stiff folding boxboard for luxury cartons"
+    },
+    {
+      "id": "cub-400",
+      "name": "CUB 400 gsm",
+      "kind": "carton",
+      "caliper": 0.46,
+      "note": "Coated unbleached board"
+    },
+    {
+      "id": "ckb-350",
+      "name": "CKB 350 gsm",
+      "kind": "carton",
+      "caliper": 0.44,
+      "note": "Coated kraft back board"
+    },
+    {
+      "id": "kraft-450",
+      "name": "Kraft 450 gsm",
+      "kind": "carton",
+      "caliper": 0.56,
+      "note": "Heavy natural kraft carton"
+    },
+    {
+      "id": "recycled-400",
+      "name": "Recycled 400 gsm",
+      "kind": "carton",
+      "caliper": 0.5,
+      "note": "Post-consumer recycled carton board"
+    },
+    {
+      "id": "metallized-350",
+      "name": "Metallized 350 gsm",
+      "kind": "carton",
+      "caliper": 0.38,
+      "note": "Metallized carton for foil-look packaging"
+    },
+    {
+      "id": "c1s-350",
+      "name": "C1S 350 gsm",
+      "kind": "carton",
+      "caliper": 0.46,
+      "note": "Coated one side SBS"
+    },
+    {
+      "id": "c2s-300",
+      "name": "C2S 300 gsm",
+      "kind": "carton",
+      "caliper": 0.38,
+      "note": "Coated two side SBS"
+    },
+    {
+      "id": "f-flute",
+      "name": "F-flute (micro)",
+      "kind": "corrugated",
+      "caliper": 0.8,
+      "note": "Micro-flute, small retail boxes"
+    },
+    {
+      "id": "f-flute-kraft",
+      "name": "F-flute kraft",
+      "kind": "corrugated",
+      "caliper": 0.8,
+      "note": "0.8 mm micro-flute, kraft liner"
+    },
+    {
+      "id": "e-flute-white",
+      "name": "E-flute white",
+      "kind": "corrugated",
+      "caliper": 1.6,
+      "note": "1.6 mm E-flute, white liner"
+    },
+    {
+      "id": "e-flute-kraft",
+      "name": "E-flute kraft",
+      "kind": "corrugated",
+      "caliper": 1.6,
+      "note": "1.6 mm E-flute, kraft liner"
+    },
+    {
+      "id": "d-flute",
+      "name": "D-flute",
+      "kind": "corrugated",
+      "caliper": 2.4,
+      "note": "2.4 mm D-flute, double-face"
+    },
+    {
+      "id": "b-flute",
+      "name": "B-flute",
+      "kind": "corrugated",
+      "caliper": 3,
+      "note": "3 mm single wall, shipper boxes"
+    },
+    {
+      "id": "c-flute",
+      "name": "C-flute",
+      "kind": "corrugated",
+      "caliper": 4,
+      "note": "4 mm single wall, shipping cartons"
+    },
+    {
+      "id": "eb-flute",
+      "name": "EB-flute",
+      "kind": "corrugated",
+      "caliper": 4.6,
+      "note": "4.6 mm E/B double wall"
+    },
+    {
+      "id": "a-flute",
+      "name": "A-flute",
+      "kind": "corrugated",
+      "caliper": 4.8,
+      "note": "4.8 mm A-flute, cushioned shipping"
+    },
+    {
+      "id": "ab-flute",
+      "name": "AB-flute",
+      "kind": "corrugated",
+      "caliper": 6.6,
+      "note": "6.6 mm A/B double wall"
+    },
+    {
+      "id": "bc-flute",
+      "name": "BC double wall",
+      "kind": "corrugated",
+      "caliper": 7,
+      "note": "7 mm double wall"
+    },
+    {
+      "id": "triple-wall",
+      "name": "Triple wall",
+      "kind": "corrugated",
+      "caliper": 15,
+      "note": "15 mm heavy-duty export board"
+    },
+    {
+      "id": "rigid-1200",
+      "name": "Rigid board 1200 micron",
+      "kind": "rigid",
+      "caliper": 1.2,
+      "note": "1.2 mm rigid greyboard for luxury boxes"
+    },
+    {
+      "id": "rigid-1500",
+      "name": "Rigid board 1500 micron",
+      "kind": "rigid",
+      "caliper": 1.5,
+      "note": "1.5 mm rigid greyboard"
+    },
+    {
+      "id": "rigid-2000",
+      "name": "Rigid board 2000 micron",
+      "kind": "rigid",
+      "caliper": 2,
+      "note": "2.0 mm rigid greyboard for premium sets"
+    }
+  ],
+  "sampleDielines": [
+    {
+      "id": "reverse-tuck-end",
+      "name": "Reverse tuck end",
+      "code": "ECMA A20.20.03.01",
+      "category": "tuck",
+      "dims": {
+        "L": 90,
+        "W": 60,
+        "H": 150
+      },
+      "board": {
+        "name": "SBS 350 gsm",
+        "caliper": 0.42,
+        "kind": "carton"
+      },
+      "bbox": {
+        "minX": 0,
+        "minY": -81,
+        "maxX": 315,
+        "maxY": 231,
+        "width": 315,
+        "height": 312
+      },
+      "stats": {
+        "blankWidth": 315,
+        "blankHeight": 312,
+        "blankAreaMm2": 66891.6,
+        "boardAreaM2": 0.067,
+        "knifeMm": 1400.239,
+        "creaseMm": 1188
+      },
+      "panels": [
+        {
+          "id": "bottom",
+          "name": "Bottom lid",
+          "parent": null,
+          "hinge": null,
+          "polygon": [
+            [
+              165,
+              -60
+            ],
+            [
+              255,
+              -60
+            ],
+            [
+              255,
+              0
+            ],
+            [
+              165,
+              0
+            ]
+          ],
+          "foldDeg": 0,
+          "role": "bottom"
+        },
+        {
+          "id": "bottom-tuck",
+          "name": "Bottom tuck",
+          "parent": "bottom",
+          "hinge": [
+            [
+              168,
+              -60
+            ],
+            [
+              252,
+              -60
+            ]
+          ],
+          "polygon": [
+            [
+              168,
+              -81
+            ],
+            [
+              252,
+              -81
+            ],
+            [
+              252,
+              -60
+            ],
+            [
+              168,
+              -60
+            ]
+          ],
+          "foldDeg": 90,
+          "role": "tuck"
+        },
+        {
+          "id": "front",
+          "name": "Front wall",
+          "parent": "bottom",
+          "hinge": [
+            [
+              165,
+              0
+            ],
+            [
+              255,
+              0
+            ]
+          ],
+          "polygon": [
+            [
+              165,
+              0
+            ],
+            [
+              255,
+              0
+            ],
+            [
+              255,
+              150
+            ],
+            [
+              165,
+              150
+            ]
+          ],
+          "foldDeg": 90,
+          "role": "wall"
+        },
+        {
+          "id": "side-a",
+          "name": "Side wall A",
+          "parent": "front",
+          "hinge": [
+            [
+              165,
+              0
+            ],
+            [
+              165,
+              150
+            ]
+          ],
+          "polygon": [
+            [
+              105,
+              0
+            ],
+            [
+              165,
+              0
+            ],
+            [
+              165,
+              150
+            ],
+            [
+              105,
+              150
+            ]
+          ],
+          "foldDeg": 90,
+          "role": "wall"
+        },
+        {
+          "id": "back",
+          "name": "Back wall",
+          "parent": "side-a",
+          "hinge": [
+            [
+              105,
+              0
+            ],
+            [
+              105,
+              150
+            ]
+          ],
+          "polygon": [
+            [
+              15,
+              0
+            ],
+            [
+              105,
+              0
+            ],
+            [
+              105,
+              150
+            ],
+            [
+              15,
+              150
+            ]
+          ],
+          "foldDeg": 90,
+          "role": "wall"
+        },
+        {
+          "id": "glue",
+          "name": "Glue flap",
+          "parent": "back",
+          "hinge": [
+            [
+              15,
+              0
+            ],
+            [
+              15,
+              150
+            ]
+          ],
+          "polygon": [
+            [
+              0,
+              0
+            ],
+            [
+              15,
+              0
+            ],
+            [
+              15,
+              150
+            ],
+            [
+              0,
+              150
+            ]
+          ],
+          "foldDeg": 90,
+          "role": "glue"
+        },
+        {
+          "id": "side-b",
+          "name": "Side wall B",
+          "parent": "front",
+          "hinge": [
+            [
+              255,
+              0
+            ],
+            [
+              255,
+              150
+            ]
+          ],
+          "polygon": [
+            [
+              255,
+              0
+            ],
+            [
+              315,
+              0
+            ],
+            [
+              315,
+              150
+            ],
+            [
+              255,
+              150
+            ]
+          ],
+          "foldDeg": 90,
+          "role": "wall"
+        },
+        {
+          "id": "top",
+          "name": "Top lid",
+          "parent": "back",
+          "hinge": [
+            [
+              15,
+              150
+            ],
+            [
+              105,
+              150
+            ]
+          ],
+          "polygon": [
+            [
+              15,
+              150
+            ],
+            [
+              105,
+              150
+            ],
+            [
+              105,
+              210
+            ],
+            [
+              15,
+              210
+            ]
+          ],
+          "foldDeg": 90,
+          "role": "lid"
+        },
+        {
+          "id": "top-tuck",
+          "name": "Top tuck",
+          "parent": "top",
+          "hinge": [
+            [
+              18,
+              210
+            ],
+            [
+              102,
+              210
+            ]
+          ],
+          "polygon": [
+            [
+              18,
+              210
+            ],
+            [
+              102,
+              210
+            ],
+            [
+              102,
+              231
+            ],
+            [
+              18,
+              231
+            ]
+          ],
+          "foldDeg": 90,
+          "role": "tuck"
+        },
+        {
+          "id": "side-a-dust-top",
+          "name": "Top dust flap",
+          "parent": "side-a",
+          "hinge": [
+            [
+              105,
+              150
+            ],
+            [
+              165,
+              150
+            ]
+          ],
+          "polygon": [
+            [
+              105,
+              150
+            ],
+            [
+              165,
+              150
+            ],
+            [
+              154.2,
+              177
+            ],
+            [
+              115.8,
+              177
+            ]
+          ],
+          "foldDeg": 90,
+          "role": "dust"
+        },
+        {
+          "id": "side-a-dust-bottom",
+          "name": "Bottom dust flap",
+          "parent": "side-a",
+          "hinge": [
+            [
+              105,
+              0
+            ],
+            [
+              165,
+              0
+            ]
+          ],
+          "polygon": [
+            [
+              105,
+              0
+            ],
+            [
+              115.8,
+              -27
+            ],
+            [
+              154.2,
+              -27
+            ],
+            [
+              165,
+              0
+            ]
+          ],
+          "foldDeg": 90,
+          "role": "dust"
+        },
+        {
+          "id": "side-b-dust-top",
+          "name": "Top dust flap",
+          "parent": "side-b",
+          "hinge": [
+            [
+              255,
+              150
+            ],
+            [
+              315,
+              150
+            ]
+          ],
+          "polygon": [
+            [
+              255,
+              150
+            ],
+            [
+              315,
+              150
+            ],
+            [
+              304.2,
+              177
+            ],
+            [
+              265.8,
+              177
+            ]
+          ],
+          "foldDeg": 90,
+          "role": "dust"
+        },
+        {
+          "id": "side-b-dust-bottom",
+          "name": "Bottom dust flap",
+          "parent": "side-b",
+          "hinge": [
+            [
+              255,
+              0
+            ],
+            [
+              315,
+              0
+            ]
+          ],
+          "polygon": [
+            [
+              255,
+              0
+            ],
+            [
+              265.8,
+              -27
+            ],
+            [
+              304.2,
+              -27
+            ],
+            [
+              315,
+              0
+            ]
+          ],
+          "foldDeg": 90,
+          "role": "dust"
+        }
+      ],
+      "roots": [
+        {
+          "panelId": "bottom",
+          "target": null,
+          "flip": false
+        }
+      ],
+      "outline": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            105,
+            0
+          ],
+          [
+            115.8,
+            -27
+          ],
+          [
+            154.2,
+            -27
+          ],
+          [
+            165,
+            0
+          ],
+          [
+            165,
+            -60
+          ],
+          [
+            168,
+            -60
+          ],
+          [
+            168,
+            -81
+          ],
+          [
+            252,
+            -81
+          ],
+          [
+            252,
+            -60
+          ],
+          [
+            255,
+            -60
+          ],
+          [
+            255,
+            0
+          ],
+          [
+            265.8,
+            -27
+          ],
+          [
+            304.2,
+            -27
+          ],
+          [
+            315,
+            0
+          ],
+          [
+            315,
+            150
+          ],
+          [
+            304.2,
+            177
+          ],
+          [
+            265.8,
+            177
+          ],
+          [
+            255,
+            150
+          ],
+          [
+            165,
+            150
+          ],
+          [
+            154.2,
+            177
+          ],
+          [
+            115.8,
+            177
+          ],
+          [
+            105,
+            150
+          ],
+          [
+            105,
+            210
+          ],
+          [
+            102,
+            210
+          ],
+          [
+            102,
+            231
+          ],
+          [
+            18,
+            231
+          ],
+          [
+            18,
+            210
+          ],
+          [
+            15,
+            210
+          ],
+          [
+            15,
+            150
+          ],
+          [
+            0,
+            150
+          ]
+        ]
+      ],
+      "creases": [
+        [
+          [
+            168,
+            -60
+          ],
+          [
+            252,
+            -60
+          ]
+        ],
+        [
+          [
+            165,
+            0
+          ],
+          [
+            255,
+            0
+          ]
+        ],
+        [
+          [
+            165,
+            0
+          ],
+          [
+            165,
+            150
+          ]
+        ],
+        [
+          [
+            105,
+            0
+          ],
+          [
+            105,
+            150
+          ]
+        ],
+        [
+          [
+            15,
+            0
+          ],
+          [
+            15,
+            150
+          ]
+        ],
+        [
+          [
+            255,
+            0
+          ],
+          [
+            255,
+            150
+          ]
+        ],
+        [
+          [
+            15,
+            150
+          ],
+          [
+            105,
+            150
+          ]
+        ],
+        [
+          [
+            18,
+            210
+          ],
+          [
+            102,
+            210
+          ]
+        ],
+        [
+          [
+            105,
+            150
+          ],
+          [
+            165,
+            150
+          ]
+        ],
+        [
+          [
+            105,
+            0
+          ],
+          [
+            165,
+            0
+          ]
+        ],
+        [
+          [
+            255,
+            150
+          ],
+          [
+            315,
+            150
+          ]
+        ],
+        [
+          [
+            255,
+            0
+          ],
+          [
+            315,
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "mailer-box",
+      "name": "Mailer box",
+      "code": "FEFCO 0427",
+      "category": "mailer",
+      "dims": {
+        "L": 200,
+        "W": 140,
+        "H": 80
+      },
+      "board": {
+        "name": "E-flute white",
+        "caliper": 1.6,
+        "kind": "corrugated"
+      },
+      "bbox": {
+        "minX": -80,
+        "minY": -80,
+        "maxX": 280,
+        "maxY": 408,
+        "width": 360,
+        "height": 488
+      },
+      "stats": {
+        "blankWidth": 360,
+        "blankHeight": 488,
+        "blankAreaMm2": 130457.6,
+        "boardAreaM2": 0.13,
+        "knifeMm": 1817.193,
+        "creaseMm": 1352
+      },
+      "panels": [
+        {
+          "id": "bottom",
+          "name": "Bottom",
+          "parent": null,
+          "hinge": null,
+          "polygon": [
+            [
+              0,
+              0
+            ],
+            [
+              200,
+              0
+            ],
+            [
+              200,
+              140
+            ],
+            [
+              0,
+              140
+            ]
+          ],
+          "foldDeg": 0,
+          "role": "bottom"
+        },
+        {
+          "id": "front",
+          "name": "Front wall",
+          "parent": "bottom",
+          "hinge": [
+            [
+              0,
+              0
+            ],
+            [
+              200,
+              0
+            ]
+          ],
+          "polygon": [
+            [
+              0,
+              -80
+            ],
+            [
+              200,
+              -80
+            ],
+            [
+              200,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "foldDeg": 90,
+          "role": "wall"
+        },
+        {
+          "id": "back",
+          "name": "Back wall",
+          "parent": "bottom",
+          "hinge": [
+            [
+              0,
+              140
+            ],
+            [
+              200,
+              140
+            ]
+          ],
+          "polygon": [
+            [
+              0,
+              140
+            ],
+            [
+              200,
+              140
+            ],
+            [
+              200,
+              220
+            ],
+            [
+              0,
+              220
+            ]
+          ],
+          "foldDeg": 90,
+          "role": "wall"
+        },
+        {
+          "id": "left",
+          "name": "Left wall",
+          "parent": "bottom",
+          "hinge": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              140
+            ]
+          ],
+          "polygon": [
+            [
+              -80,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              140
+            ],
+            [
+              -80,
+              140
+            ]
+          ],
+          "foldDeg": 90,
+          "role": "wall"
+        },
+        {
+          "id": "right",
+          "name": "Right wall",
+          "parent": "bottom",
+          "hinge": [
+            [
+              200,
+              0
+            ],
+            [
+              200,
+              140
+            ]
+          ],
+          "polygon": [
+            [
+              200,
+              0
+            ],
+            [
+              280,
+              0
+            ],
+            [
+              280,
+              140
+            ],
+            [
+              200,
+              140
+            ]
+          ],
+          "foldDeg": 90,
+          "role": "wall"
+        },
+        {
+          "id": "lid",
+          "name": "Lid",
+          "parent": "back",
+          "hinge": [
+            [
+              0,
+              220
+            ],
+            [
+              200,
+              220
+            ]
+          ],
+          "polygon": [
+            [
+              0,
+              220
+            ],
+            [
+              200,
+              220
+            ],
+            [
+              200,
+              360
+            ],
+            [
+              0,
+              360
+            ]
+          ],
+          "foldDeg": 90,
+          "role": "lid"
+        },
+        {
+          "id": "lid-tuck",
+          "name": "Lid tuck",
+          "parent": "lid",
+          "hinge": [
+            [
+              4,
+              360
+            ],
+            [
+              196,
+              360
+            ]
+          ],
+          "polygon": [
+            [
+              4,
+              360
+            ],
+            [
+              196,
+              360
+            ],
+            [
+              196,
+              408
+            ],
+            [
+              4,
+              408
+            ]
+          ],
+          "foldDeg": 90,
+          "role": "tuck"
+        },
+        {
+          "id": "lid-dust-left",
+          "name": "Lid dust flap (left)",
+          "parent": "lid",
+          "hinge": [
+            [
+              0,
+              220
+            ],
+            [
+              0,
+              360
+            ]
+          ],
+          "polygon": [
+            [
+              0,
+              220
+            ],
+            [
+              0,
+              360
+            ],
+            [
+              -44,
+              343.2
+            ],
+            [
+              -44,
+              236.8
+            ]
+          ],
+          "foldDeg": 90,
+          "role": "dust"
+        },
+        {
+          "id": "lid-dust-right",
+          "name": "Lid dust flap (right)",
+          "parent": "lid",
+          "hinge": [
+            [
+              200,
+              220
+            ],
+            [
+              200,
+              360
+            ]
+          ],
+          "polygon": [
+            [
+              200,
+              220
+            ],
+            [
+              244,
+              236.8
+            ],
+            [
+              244,
+              343.2
+            ],
+            [
+              200,
+              360
+            ]
+          ],
+          "foldDeg": 90,
+          "role": "dust"
+        }
+      ],
+      "roots": [
+        {
+          "panelId": "bottom",
+          "target": null,
+          "flip": false
+        }
+      ],
+      "outline": [
+        [
+          [
+            -80,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            -80
+          ],
+          [
+            200,
+            -80
+          ],
+          [
+            200,
+            0
+          ],
+          [
+            280,
+            0
+          ],
+          [
+            280,
+            140
+          ],
+          [
+            200,
+            140
+          ],
+          [
+            200,
+            220
+          ],
+          [
+            244,
+            236.8
+          ],
+          [
+            244,
+            343.2
+          ],
+          [
+            200,
+            360
+          ],
+          [
+            196,
+            360
+          ],
+          [
+            196,
+            408
+          ],
+          [
+            4,
+            408
+          ],
+          [
+            4,
+            360
+          ],
+          [
+            0,
+            360
+          ],
+          [
+            -44,
+            343.2
+          ],
+          [
+            -44,
+            236.8
+          ],
+          [
+            0,
+            220
+          ],
+          [
+            0,
+            140
+          ],
+          [
+            -80,
+            140
+          ]
+        ]
+      ],
+      "creases": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            200,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            140
+          ],
+          [
+            200,
+            140
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            140
+          ]
+        ],
+        [
+          [
+            200,
+            0
+          ],
+          [
+            200,
+            140
+          ]
+        ],
+        [
+          [
+            0,
+            220
+          ],
+          [
+            200,
+            220
+          ]
+        ],
+        [
+          [
+            4,
+            360
+          ],
+          [
+            196,
+            360
+          ]
+        ],
+        [
+          [
+            0,
+            220
+          ],
+          [
+            0,
+            360
+          ]
+        ],
+        [
+          [
+            200,
+            220
+          ],
+          [
+            200,
+            360
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "pizza-box",
+      "name": "Pizza box",
+      "code": "DM-PIZZA-01",
+      "category": "food",
+      "dims": {
+        "L": 330,
+        "W": 330,
+        "H": 40
+      },
+      "board": {
+        "name": "E-flute kraft",
+        "caliper": 1.6,
+        "kind": "corrugated"
+      },
+      "bbox": {
+        "minX": -40,
+        "minY": -40,
+        "maxX": 370,
+        "maxY": 736,
+        "width": 410,
+        "height": 776
+      },
+      "stats": {
+        "blankWidth": 410,
+        "blankHeight": 776,
+        "blankAreaMm2": 305232,
+        "boardAreaM2": 0.305,
+        "knifeMm": 2487.513,
+        "creaseMm": 2628
+      },
+      "panels": [
+        {
+          "id": "bottom",
+          "name": "Bottom",
+          "parent": null,
+          "hinge": null,
+          "polygon": [
+            [
+              0,
+              0
+            ],
+            [
+              330,
+              0
+            ],
+            [
+              330,
+              330
+            ],
+            [
+              0,
+              330
+            ]
+          ],
+          "foldDeg": 0,
+          "role": "bottom"
+        },
+        {
+          "id": "front",
+          "name": "Front wall",
+          "parent": "bottom",
+          "hinge": [
+            [
+              0,
+              0
+            ],
+            [
+              330,
+              0
+            ]
+          ],
+          "polygon": [
+            [
+              0,
+              -40
+            ],
+            [
+              330,
+              -40
+            ],
+            [
+              330,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "foldDeg": 90,
+          "role": "wall"
+        },
+        {
+          "id": "back",
+          "name": "Back wall",
+          "parent": "bottom",
+          "hinge": [
+            [
+              0,
+              330
+            ],
+            [
+              330,
+              330
+            ]
+          ],
+          "polygon": [
+            [
+              0,
+              330
+            ],
+            [
+              330,
+              330
+            ],
+            [
+              330,
+              370
+            ],
+            [
+              0,
+              370
+            ]
+          ],
+          "foldDeg": 90,
+          "role": "wall"
+        },
+        {
+          "id": "left",
+          "name": "Left wall",
+          "parent": "bottom",
+          "hinge": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              330
+            ]
+          ],
+          "polygon": [
+            [
+              -40,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              330
+            ],
+            [
+              -40,
+              330
+            ]
+          ],
+          "foldDeg": 90,
+          "role": "wall"
+        },
+        {
+          "id": "right",
+          "name": "Right wall",
+          "parent": "bottom",
+          "hinge": [
+            [
+              330,
+              0
+            ],
+            [
+              330,
+              330
+            ]
+          ],
+          "polygon": [
+            [
+              330,
+              0
+            ],
+            [
+              370,
+              0
+            ],
+            [
+              370,
+              330
+            ],
+            [
+              330,
+              330
+            ]
+          ],
+          "foldDeg": 90,
+          "role": "wall"
+        },
+        {
+          "id": "lid",
+          "name": "Lid",
+          "parent": "back",
+          "hinge": [
+            [
+              0,
+              370
+            ],
+            [
+              330,
+              370
+            ]
+          ],
+          "polygon": [
+            [
+              0,
+              370
+            ],
+            [
+              330,
+              370
+            ],
+            [
+              330,
+              700
+            ],
+            [
+              0,
+              700
+            ]
+          ],
+          "foldDeg": 90,
+          "role": "lid"
+        },
+        {
+          "id": "lid-tuck",
+          "name": "Front tuck",
+          "parent": "lid",
+          "hinge": [
+            [
+              6,
+              700
+            ],
+            [
+              324,
+              700
+            ]
+          ],
+          "polygon": [
+            [
+              6,
+              700
+            ],
+            [
+              324,
+              700
+            ],
+            [
+              324,
+              736
+            ],
+            [
+              6,
+              736
+            ]
+          ],
+          "foldDeg": 90,
+          "role": "tuck"
+        },
+        {
+          "id": "lid-dust-left",
+          "name": "Lid dust flap (left)",
+          "parent": "lid",
+          "hinge": [
+            [
+              0,
+              370
+            ],
+            [
+              0,
+              700
+            ]
+          ],
+          "polygon": [
+            [
+              0,
+              370
+            ],
+            [
+              0,
+              700
+            ],
+            [
+              -36,
+              692
+            ],
+            [
+              -36,
+              378
+            ]
+          ],
+          "foldDeg": 90,
+          "role": "dust"
+        },
+        {
+          "id": "lid-dust-right",
+          "name": "Lid dust flap (right)",
+          "parent": "lid",
+          "hinge": [
+            [
+              330,
+              370
+            ],
+            [
+              330,
+              700
+            ]
+          ],
+          "polygon": [
+            [
+              330,
+              370
+            ],
+            [
+              366,
+              378
+            ],
+            [
+              366,
+              692
+            ],
+            [
+              330,
+              700
+            ]
+          ],
+          "foldDeg": 90,
+          "role": "dust"
+        }
+      ],
+      "roots": [
+        {
+          "panelId": "bottom",
+          "target": null,
+          "flip": false
+        }
+      ],
+      "outline": [
+        [
+          [
+            -40,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            -40
+          ],
+          [
+            330,
+            -40
+          ],
+          [
+            330,
+            0
+          ],
+          [
+            370,
+            0
+          ],
+          [
+            370,
+            330
+          ],
+          [
+            330,
+            330
+          ],
+          [
+            330,
+            370
+          ],
+          [
+            366,
+            378
+          ],
+          [
+            366,
+            692
+          ],
+          [
+            330,
+            700
+          ],
+          [
+            324,
+            700
+          ],
+          [
+            324,
+            736
+          ],
+          [
+            6,
+            736
+          ],
+          [
+            6,
+            700
+          ],
+          [
+            0,
+            700
+          ],
+          [
+            -36,
+            692
+          ],
+          [
+            -36,
+            378
+          ],
+          [
+            0,
+            370
+          ],
+          [
+            0,
+            330
+          ],
+          [
+            -40,
+            330
+          ]
+        ]
+      ],
+      "creases": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            330,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            330
+          ],
+          [
+            330,
+            330
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            330
+          ]
+        ],
+        [
+          [
+            330,
+            0
+          ],
+          [
+            330,
+            330
+          ]
+        ],
+        [
+          [
+            0,
+            370
+          ],
+          [
+            330,
+            370
+          ]
+        ],
+        [
+          [
+            6,
+            700
+          ],
+          [
+            324,
+            700
+          ]
+        ],
+        [
+          [
+            0,
+            370
+          ],
+          [
+            0,
+            700
+          ]
+        ],
+        [
+          [
+            330,
+            370
+          ],
+          [
+            330,
+            700
+          ]
+        ]
+      ]
+    }
+  ]
+}

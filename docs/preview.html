@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CreaseOS — packaging dielines, 3D folding and production handoff in your browser</title>
+  <meta name="description" content="CreaseOS is a local-first packaging studio: 100 real dielines across 13 families, parametric generator, 3D folding, artwork Studio, barcodes, QR, cost, compliance and production handoff. Free for noncommercial use; commercial licence available." />
+  <link rel="canonical" href="https://m0-ar.github.io/creaseos/preview.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="CreaseOS" />
+  <meta property="og:title" content="CreaseOS — packaging dielines, 3D folding and production handoff" />
+  <meta property="og:description" content="Design, fold and check packaging in your browser. 100 real structures, 9 tools, bilingual English/Arabic, no account, files stay on your machine." />
+  <meta property="og:url" content="https://m0-ar.github.io/creaseos/preview.html" />
+  <meta property="og:image" content="https://m0-ar.github.io/creaseos/assets/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="CreaseOS — packaging dielines, 3D folding and production handoff" />
+  <meta name="twitter:description" content="100 real packaging structures, 9 tools, 3D folding, artwork Studio and production handoff — all local in your browser." />
+  <meta name="twitter:image" content="https://m0-ar.github.io/creaseos/assets/og.jpg" />
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./assets/creaseos.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "CreaseOS",
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "Web browser",
+    "url": "https://m0-ar.github.io/creaseos/",
+    "description": "Local-first packaging dieline studio with 100 parametric structures, 3D folding, artwork layers, prepress checks, barcodes, QR codes, cost and compliance tools, and production handoff.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Free for noncommercial use under PolyForm Noncommercial 1.0.0; paid commercial licence available." },
+    "license": "https://github.com/M0-AR/creaseos/blob/main/LICENSE",
+    "inLanguage": ["en", "ar"],
+    "featureList": ["100 packaging structures", "Parametric dieline generator", "3D folding preview", "Artwork Studio", "SVG, DXF and PDF export", "Barcode and QR generators", "Cost calculator", "Packaging compliance checks", "Production handoff report"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <!-- 1. Navigation -->
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="./" aria-label="CreaseOS home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M4 9h16M9 4v16" stroke-dasharray="3 3"/></svg>
+        </span>
+        <span>Crease<span class="os">OS</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#demo" data-i18n="nav.demo">Live demo</a>
+        <a href="#features" data-i18n="nav.features">Features</a>
+        <a href="#game" data-i18n="nav.game">Game</a>
+        <a href="#quiz" data-i18n="nav.quiz">Quiz</a>
+        <a href="#pages" data-i18n="nav.pages">All pages</a>
+        <a href="#licence" data-i18n="nav.licence">Licence</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="lang-btn" id="langToggle" type="button" aria-label="Switch language">العربية</button>
+        <a class="btn btn-ghost btn-sm gh" href="https://github.com/M0-AR/creaseos" rel="noopener">GitHub</a>
+        <a class="btn btn-primary btn-sm" href="./app/" data-i18n="nav.open">Open the app</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 2. Hero -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div>
+            <p class="eyebrow" data-i18n="hero.eyebrow">Local-first packaging studio</p>
+            <h1 id="heroTitle" data-i18n-html="hero.title">From flat dieline to folded box, <em>in your browser</em>.</h1>
+            <p class="lead" data-i18n="hero.lead">CreaseOS turns real packaging geometry into editable dielines, 3D fold previews, artwork layouts, prepress checks and a production handoff pack. No account, no upload — your files stay on your machine.</p>
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="./app/" data-i18n="hero.cta1">Open the live app</a>
+              <a class="btn btn-ghost" href="#demo" data-i18n="hero.cta2">Try the live demo</a>
+            </div>
+            <ul class="hero-points">
+              <li data-i18n="hero.p1">100 real structures</li>
+              <li data-i18n="hero.p2">9 tools, one engine</li>
+              <li data-i18n="hero.p3">English + العربية</li>
+              <li data-i18n="hero.p4">Works offline once loaded</li>
+            </ul>
+          </div>
+          <div class="hero-visual" id="heroVisual">
+            <span class="hero-badge" data-i18n="hero.badge">Real engine geometry · drag to orbit</span>
+            <canvas id="heroCanvas" aria-label="Interactive 3D folding preview of a reverse tuck end carton" role="img"></canvas>
+            <div class="hero-fallback" id="heroFallback" aria-hidden="true"></div>
+            <div class="hero-controls">
+              <button type="button" id="heroPause" aria-pressed="false" data-i18n="hero.pause">Pause motion</button>
+            </div>
+            <span class="hero-note" data-i18n="hero.note">Reverse tuck end · 90 × 60 × 150 mm · SBS 350 gsm</span>
+          </div>
+        </div>
+        <!-- 3. Real numbers -->
+        <div class="numbers" id="numbers" aria-label="Project numbers"></div>
+      </div>
+    </section>
+
+    <!-- 4. Abstract + disclaimer -->
+    <section class="section" aria-labelledby="abstractTitle">
+      <div class="wrap abstract">
+        <div>
+          <p class="eyebrow" data-i18n="abstract.eyebrow">Abstract</p>
+          <h2 id="abstractTitle" data-i18n="abstract.title">Packaging decisions deserve real geometry, not clip art.</h2>
+          <p class="lead" data-i18n="abstract.body">CreaseOS is a browser-based packaging workspace built around one parametric geometry engine. The same structure definitions drive the library, the generator, the 3D fold preview, the Studio, the cost calculator and the production handoff. Everything runs client-side: projects live in your browser storage and export as portable files.</p>
+        </div>
+        <aside class="disclaimer">
+          <strong data-i18n="abstract.discTitle">Honest scope</strong>
+          <span data-i18n="abstract.discBody">CreaseOS is a design and pre-production aid, not a substitute for your converter's structural engineering, dieline approval or legal review. Compliance and cost outputs are estimates; always confirm with your printer, testing lab and current regulations.</span>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 5. Live demo -->
+    <section class="section section-alt" id="demo" aria-labelledby="demoTitle">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="demo.eyebrow">Live demo</p>
+          <h2 id="demoTitle" data-i18n="demo.title">Click a tab. The real app loads inside this page.</h2>
+          <p class="lead" data-i18n="demo.lead">Each tab embeds the actual CreaseOS app page — no video, no mock. Demos load only when you launch them, and only the active tab stays loaded.</p>
+        </div>
+        <div class="demo-tabs" role="tablist" aria-label="Live demo pages" id="demoTabs"></div>
+        <div class="demo-shell">
+          <div class="browser-bar" aria-hidden="true">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="url-bar" id="demoUrl">https://m0-ar.github.io/creaseos/app/</span>
+          </div>
+          <div class="demo-stage" id="demoStage"></div>
+          <div class="demo-caption">
+            <span id="demoCaption"></span>
+            <a href="./app/" id="demoFull" data-i18n="demo.full">Open full screen</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Video -->
+    <section class="section" aria-labelledby="videoTitle">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="video.eyebrow">Video</p>
+          <h2 id="videoTitle" data-i18n="video.title">A real session, recorded from the app.</h2>
+          <p class="lead" data-i18n="video.lead">Silent screen capture of the live app: browse the library, open a structure, generate a dieline and inspect it in 3D.</p>
+        </div>
+        <div class="video-grid">
+          <div class="video-frame">
+            <video id="demoVideo" controls muted playsinline preload="none" poster="./assets/demo-poster.jpg" width="1280" height="720">
+              <source src="./assets/demo.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <figure class="card gif-card" style="margin:0">
+            <img src="./assets/demo.gif" alt="Animated preview of CreaseOS: library, generator and 3D fold" width="800" height="500" loading="lazy" decoding="async" />
+            <figcaption data-i18n="video.gif">GIF preview (800 px, 12 fps) — lightweight version for README and slow connections.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. How it works -->
+    <section class="section section-alt" aria-labelledby="howTitle">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="how.eyebrow">How it works</p>
+          <h2 id="howTitle" data-i18n="how.title">Four steps from idea to handoff.</h2>
+        </div>
+        <div class="grid grid-4 steps" id="steps"></div>
+      </div>
+    </section>
+
+    <!-- 8. Features -->
+    <section class="section" id="features" aria-labelledby="featuresTitle">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="features.eyebrow">Features</p>
+          <h2 id="featuresTitle" data-i18n="features.title">Everything the packaging workflow needs, in one place.</h2>
+          <p class="lead" data-i18n="features.lead">Every feature below is live in the app. The full row-by-row inventory with code locations and click paths is in docs/FEATURES.md.</p>
+        </div>
+        <div class="grid grid-3" id="featuresGrid"></div>
+      </div>
+    </section>
+
+    <!-- 9. User stories -->
+    <section class="section section-alt" aria-labelledby="storiesTitle">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="stories.eyebrow">User stories</p>
+          <h2 id="storiesTitle" data-i18n="stories.title">Built for the people who actually ship packaging.</h2>
+        </div>
+        <div class="grid grid-3" id="stories"></div>
+      </div>
+    </section>
+
+    <!-- 10. Game -->
+    <section class="section" id="game" aria-labelledby="gameTitle">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="game.eyebrow">3D game</p>
+          <h2 id="gameTitle" data-i18n="game.title">Fold the mailer box, one rule at a time.</h2>
+          <p class="lead" data-i18n="game.lead">Eight missions build a real mailer box from the engine's own fold data. Each mission adds one rule, your progress is saved locally, and the final table compares your answers with the engine's fold angles.</p>
+        </div>
+        <div class="game-layout">
+          <div class="game-stage" id="gameStage">
+            <canvas id="gameCanvas" aria-label="3D mailer box folding game" role="img"></canvas>
+            <div class="game-hud">
+              <span class="chip" id="gameMissionChip">Mission 1 / 8</span>
+              <span class="chip" id="gameScoreChip">0 correct</span>
+            </div>
+            <span class="game-hint" data-i18n="game.hint">Drag to orbit · keys 1–4 answer · U undoes</span>
+          </div>
+          <div class="card game-panel">
+            <h3 id="gamePanelTitle">Front wall</h3>
+            <div class="game-rule" id="gameRule"></div>
+            <p class="game-question" id="gameQuestion"></p>
+            <div class="game-options" id="gameOptions"></div>
+            <div class="game-feedback" id="gameFeedback" role="status" aria-live="polite"></div>
+            <div class="game-progress" aria-hidden="true"><i id="gameProgress"></i></div>
+            <div class="game-actions">
+              <button type="button" class="btn btn-ghost btn-sm" id="gameUndo" data-i18n="game.undo">Undo last fold</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="gameReset" data-i18n="game.reset">Reset game</button>
+            </div>
+            <div class="game-result" id="gameResult"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. Quiz -->
+    <section class="section section-alt" id="quiz" aria-labelledby="quizTitle">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="quiz.eyebrow">Quiz</p>
+          <h2 id="quizTitle" data-i18n="quiz.title">Test your packaging knowledge.</h2>
+          <p class="lead" data-i18n="quiz.lead">Four levels, eight questions each. Score 6 of 8 to unlock the next level. Explanations come from the project's own guides, options are shuffled, and missed questions return in a review deck.</p>
+        </div>
+        <div class="quiz-layout">
+          <div class="quiz-levels" id="quizLevels" role="list" aria-label="Quiz levels"></div>
+          <div class="card quiz-card">
+            <div class="quiz-top">
+              <span class="chip" id="quizProgressChip">Level 1 · Question 1 / 8</span>
+              <span class="small muted" id="quizScoreChip">Score 0 / 8</span>
+            </div>
+            <p class="quiz-q" id="quizQuestion"></p>
+            <div class="quiz-options" id="quizOptions"></div>
+            <div class="quiz-explain" id="quizExplain" role="status" aria-live="polite"></div>
+            <div class="quiz-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="quizNext" disabled data-i18n="quiz.next">Next question</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="quizRetry" data-i18n="quiz.retry">Retry level</button>
+            </div>
+            <div class="quiz-summary" id="quizSummary"></div>
+            <div class="review-deck" id="reviewDeck"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. All pages -->
+    <section class="section" id="pages" aria-labelledby="pagesTitle">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="pages.eyebrow">All pages</p>
+          <h2 id="pagesTitle" data-i18n="pages.title">Every screen in the app, one click away.</h2>
+          <p class="lead" data-i18n="pages.lead">These are the live routes of the deployed app. Each opens in the same tab; use your browser back button to return.</p>
+        </div>
+        <div class="pages-grid" id="pagesGrid"></div>
+      </div>
+    </section>
+
+    <!-- 13. Business / licence -->
+    <section class="section section-alt" id="licence" aria-labelledby="licenceTitle">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="licence.eyebrow">Business &amp; licence</p>
+          <h2 id="licenceTitle" data-i18n="licence.title">Free for noncommercial work. Licensed for business.</h2>
+          <p class="lead" data-i18n="licence.lead">The source, catalog and data are source-available under PolyForm Noncommercial 1.0.0. Companies and commercial projects need a commercial licence. This is not legal advice.</p>
+        </div>
+        <div class="grid grid-3" id="licenceGrid"></div>
+      </div>
+    </section>
+
+    <!-- 14. FAQ -->
+    <section class="section" id="faq" aria-labelledby="faqTitle">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="faq.eyebrow">FAQ</p>
+          <h2 id="faqTitle" data-i18n="faq.title">Questions people ask before trying it.</h2>
+        </div>
+        <div class="faq" id="faqList"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 15. Footer -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="./" style="color:#fff">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M4 9h16M9 4v16" stroke-dasharray="3 3"/></svg>
+            </span>
+            <span>Crease<span style="color:#c4b5fd">OS</span></span>
+          </a>
+          <p class="small" style="margin-top:0.6rem;max-width:38ch" data-i18n="footer.tagline">Packaging dielines, 3D folding and production handoff — local in your browser.</p>
+        </div>
+        <div>
+          <h4 data-i18n="footer.product">Product</h4>
+          <ul>
+            <li><a href="./app/" data-i18n="footer.app">Open the app</a></li>
+            <li><a href="#demo" data-i18n="nav.demo">Live demo</a></li>
+            <li><a href="#pages" data-i18n="nav.pages">All pages</a></li>
+            <li><a href="https://github.com/M0-AR/creaseos/blob/main/docs/FEATURES.md" rel="noopener" data-i18n="footer.features">Feature inventory</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 data-i18n="footer.project">Project</h4>
+          <ul>
+            <li><a href="https://github.com/M0-AR/creaseos" rel="noopener">GitHub</a></li>
+            <li><a href="https://github.com/M0-AR/creaseos/blob/main/README.md" rel="noopener">README</a></li>
+            <li><a href="https://github.com/M0-AR/creaseos/blob/main/LICENSE" rel="noopener" data-i18n="footer.licence">Licence</a></li>
+            <li><a href="https://github.com/M0-AR/creaseos/issues/new/choose" rel="noopener" data-i18n="footer.contact">Contact / commercial</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span data-i18n="footer.copy">© 2026 CreaseOS. Code, catalog and data under PolyForm Noncommercial 1.0.0; docs under CC BY-NC-SA 4.0.</span>
+        <span data-i18n="footer.note">Not affiliated with any packaging manufacturer. Estimates only — verify with your converter.</span>
+      </div>
+    </div>
+  </footer>
+
+  <noscript>
+    <div class="wrap" style="padding:1rem">
+      <p>JavaScript is needed for the interactive 3D preview, live demo, game and quiz. The app itself is available at <a href="./app/">./app/</a>.</p>
+    </div>
+  </noscript>
+
+  <script type="module" src="./assets/creaseos.js"></script>
+</body>
+</html>

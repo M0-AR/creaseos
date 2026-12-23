@@ -1,0 +1,68 @@
+name: Commercial enquiry
+description: Ask about a paid commercial licence to use CreaseOS in a business or client work.
+title: "[Commercial]: "
+labels: ["commercial"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        CreaseOS is free only for noncommercial use. Use this form to start a commercial licence enquiry.
+
+        Everything posted here is public. Do **not** include private contact details, customer names, confidential artwork, passwords or API keys. We will continue in the issue thread first.
+  - type: input
+    id: org
+    attributes:
+      label: Organisation or project
+      description: A public name or a short description if you prefer not to name it yet.
+    validations:
+      required: true
+  - type: textarea
+    id: use
+    attributes:
+      label: How do you plan to use CreaseOS?
+      description: For example packaging design for a brand, client work, print production, internal tooling or a product integration.
+    validations:
+      required: true
+  - type: input
+    id: seats
+    attributes:
+      label: Estimated users or seats
+      placeholder: "1–5"
+    validations:
+      required: true
+  - type: dropdown
+    id: scope
+    attributes:
+      label: What do you need?
+      multiple: true
+      options:
+        - Internal commercial use
+        - Client or agency work
+        - Production use with converters or printers
+        - White-label or redistribution rights
+        - Integration into another product or service
+        - Support or priority fixes
+        - Not sure yet
+    validations:
+      required: true
+  - type: input
+    id: timeline
+    attributes:
+      label: Timeline
+      placeholder: "This month / this quarter / exploring"
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else we should know
+      description: Keep it public-safe.
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: I understand that no commercial licence is granted until written terms are agreed.
+          required: true
+        - label: I have not included confidential information, personal contact details or secrets.
+          required: true

@@ -1,0 +1,240 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import * as THREE from "three";
+import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import { foldMatrices } from "@/lib/engine/fold";
+import type { Dieline } from "@/lib/engine/types";
+import type { ArtworkLayer } from "@/lib/tools/layers";
+import { rasterizeSvg } from "@/lib/client/dom";
+import { buildPrintSvg } from "@/lib/client/printSvg";
+
+interface SceneState {
+  apply: (t: number) => void;
+  materials: THREE.MeshStandardMaterial[];
+  maxAnisotropy: number;
+  texture: THREE.Texture | null;
+  dispose: () => void;
+}
+
+interface StudioPreview3DProps {
+  dieline: Dieline;
+  layers: ArtworkLayer[];
+  boardColor: string;
+  fold: number;
+  spin: boolean;
+  className?: string;
+}
+
+export default function StudioPreview3D({ dieline, layers, boardColor, fold, spin, className }: StudioPreview3DProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const stateRef = useRef<SceneState | null>(null);
+  const foldRef = useRef(fold);
+  const spinRef = useRef(spin);
+  useEffect(() => {
+    foldRef.current = fold;
+    spinRef.current = spin;
+  }, [fold, spin]);
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    } catch {
+      const msg = document.createElement("p");
+      msg.className = "grid h-full w-full place-items-center p-6 text-center text-sm text-muted";
+      msg.textContent =
+        "The 3D preview needs WebGL, which is unavailable in this browser. The 2D proof and exports still work.";
+      container.replaceChildren(msg);
+      return;
+    }
+
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.domElement.style.display = "block";
+    renderer.domElement.style.width = "100%";
+    renderer.domElement.style.height = "100%";
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+    container.replaceChildren(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(35, 1, 1, 20000);
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.08;
+    controls.autoRotateSpeed = 1.6;
+
+    const { bbox, dims } = dieline;
+    const cx = (bbox.minX + bbox.maxX) / 2;
+    const cy = (bbox.minY + bbox.maxY) / 2;
+    const size = Math.max(bbox.width, bbox.height, dims.H * 1.5, 60);
+    const target = new THREE.Vector3(cx, dims.H * 0.25, -cy);
+    controls.target.copy(target);
+    const dist = size * 1.7;
+    camera.near = size / 100;
+    camera.far = size * 40;
+    camera.position.set(cx + dist * 0.42, target.y + dist * 0.55, -cy + dist * 0.66);
+    camera.updateProjectionMatrix();
+    controls.minDistance = size * 0.25;
+    controls.maxDistance = size * 6;
+
+    scene.add(new THREE.HemisphereLight(0xffffff, 0xbdb6d8, 1.25));
+    const key = new THREE.DirectionalLight(0xffffff, 1.55);
+    key.position.set(size * 0.8, size * 1.6, size * 1.1);
+    scene.add(key);
+    const fill = new THREE.DirectionalLight(0xffffff, 0.45);
+    fill.position.set(-size, size * 0.6, -size);
+    scene.add(fill);
+
+    // Engine space is z-up; three.js is y-up. Map engine (x, y, z) → three (x, z, -y).
+    const group = new THREE.Group();
+    group.rotation.x = -Math.PI / 2;
+
+    const materials: THREE.MeshStandardMaterial[] = [];
+    const meshes: { id: string; mesh: THREE.Mesh }[] = [];
+    for (const p of dieline.panels) {
+      const shape = new THREE.Shape(p.polygon.map(([x, y]) => new THREE.Vector2(x, y)));
+      const geometry = new THREE.ShapeGeometry(shape);
+      geometry.translate(0, 0, p.lift);
+      const material = new THREE.MeshStandardMaterial({
+        color: new THREE.Color(boardColor),
+        roughness: 0.9,
+        metalness: 0,
+        side: THREE.DoubleSide,
+      });
+      materials.push(material);
+      const mesh = new THREE.Mesh(geometry, material);
+      mesh.matrixAutoUpdate = false;
+      group.add(mesh);
+      meshes.push({ id: p.id, mesh });
+    }
+    scene.add(group);
+
+    const apply = (value: number) => {
+      const clamped = Math.min(1, Math.max(0, value));
+      const matrices = foldMatrices(dieline, clamped);
+      for (const { id, mesh } of meshes) {
+        const m = matrices.get(id);
+        if (!m) continue;
+        mesh.matrix.fromArray(m);
+        mesh.matrixWorldNeedsUpdate = true;
+      }
+    };
+    apply(foldRef.current);
+
+    const resize = () => {
+      const w = container.clientWidth;
+      const h = container.clientHeight;
+      if (!w || !h) return;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    };
+    resize();
+    const observer = new ResizeObserver(resize);
+    observer.observe(container);
+
+    let raf = 0;
+    let disposed = false;
+    let last = performance.now();
+    const tick = (now: number) => {
+      if (disposed) return;
+      raf = requestAnimationFrame(tick);
+      const dt = Math.min(0.1, (now - last) / 1000);
+      last = now;
+      controls.autoRotate = spinRef.current;
+      controls.update(dt);
+      renderer.render(scene, camera);
+    };
+    raf = requestAnimationFrame(tick);
+
+    const state: SceneState = {
+      apply,
+      materials,
+      maxAnisotropy: renderer.capabilities.getMaxAnisotropy(),
+      texture: null,
+      dispose: () => {
+        disposed = true;
+        cancelAnimationFrame(raf);
+        observer.disconnect();
+        controls.dispose();
+        state.texture?.dispose();
+        scene.traverse((obj) => {
+          const mesh = obj as THREE.Mesh;
+          if (mesh.geometry) mesh.geometry.dispose();
+          const mat = mesh.material as THREE.Material | THREE.Material[] | undefined;
+          if (Array.isArray(mat)) mat.forEach((m) => m.dispose());
+          else mat?.dispose();
+        });
+        renderer.dispose();
+      },
+    };
+    stateRef.current = state;
+
+    return () => {
+      state.dispose();
+      if (stateRef.current === state) stateRef.current = null;
+      if (renderer.domElement.parentElement === container) {
+        container.removeChild(renderer.domElement);
+      }
+    };
+  }, [dieline, boardColor]);
+
+  useEffect(() => {
+    stateRef.current?.apply(fold);
+  }, [fold, dieline]);
+
+  useEffect(() => {
+    let cancelled = false;
+    const timer = window.setTimeout(async () => {
+      const state = stateRef.current;
+      if (!state || cancelled) return;
+      try {
+        const built = buildPrintSvg({
+          dieline,
+          layers,
+          showDieline: false,
+          background: boardColor,
+          marginMm: 0,
+        });
+        const { bbox } = dieline;
+        const scale = Math.min(2600 / Math.max(bbox.width, bbox.height), 12);
+        const pxW = Math.max(32, Math.round(bbox.width * scale));
+        const pxH = Math.max(32, Math.round(bbox.height * scale));
+        const dataUrl = await rasterizeSvg(built.svg, pxW, pxH);
+        if (cancelled || stateRef.current !== state) return;
+        const tex = await new THREE.TextureLoader().loadAsync(dataUrl);
+        if (cancelled || stateRef.current !== state) {
+          tex.dispose();
+          return;
+        }
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.wrapS = THREE.ClampToEdgeWrapping;
+        tex.wrapT = THREE.ClampToEdgeWrapping;
+        tex.repeat.set(1 / bbox.width, 1 / bbox.height);
+        tex.offset.set(-bbox.minX / bbox.width, -bbox.minY / bbox.height);
+        tex.anisotropy = Math.min(8, state.maxAnisotropy);
+        tex.needsUpdate = true;
+        const previous = state.texture;
+        state.texture = tex;
+        for (const mat of state.materials) {
+          mat.map = tex;
+          mat.color.set(0xffffff);
+          mat.needsUpdate = true;
+        }
+        previous?.dispose();
+      } catch {
+        /* keep the plain board tint if the artwork texture cannot be built */
+      }
+    }, 220);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [dieline, layers, boardColor]);
+
+  return <div ref={containerRef} className={className} aria-label="3D artwork preview" />;
+}

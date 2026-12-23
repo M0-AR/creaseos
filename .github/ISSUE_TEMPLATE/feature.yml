@@ -1,0 +1,53 @@
+name: Feature or improvement
+description: Suggest a new structure, tool improvement, translation fix or documentation idea.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you trying to solve?
+      description: Describe the packaging workflow or task, not only a UI preference.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like CreaseOS to do?
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      multiple: true
+      options:
+        - Structure catalog
+        - Dieline generator
+        - Box size calculator
+        - Barcode or QR
+        - Cost calculator
+        - Compliance check
+        - Background maker
+        - Mockup tool
+        - Dieline-to-3D
+        - Artwork Studio
+        - Learn guides
+        - Arabic or English wording
+        - Showcase or documentation
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: References or standards
+      description: Link official specs, style codes or examples if relevant. Do not paste copyrighted or confidential files.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and did not find the same suggestion.
+          required: true
+        - label: This suggestion contains no confidential data or secrets.
+          required: true

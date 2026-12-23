@@ -1,0 +1,42 @@
+1:"$Sreact.fragment"
+2:"/creaseos/app/_next/static/chunks/3m1ey3ae31zl2.js"
+3:"/creaseos/app/_next/static/chunks/30uyno8gqffz4.js"
+4:I[75933,["$2","$3"],"default"]
+5:I[22016,["$2","$3"],""]
+6:I[80157,["$2","$3"],"default"]
+7:I[39756,["$2","$3"],"default"]
+8:I[37457,["$2","$3"],"default"]
+13:"ViewportBoundary"
+14:I[97367,["$2","$3"],"$13"]
+15:"MetadataBoundary"
+16:I[97367,["$2","$3"],"$15"]
+17:"$Sreact.suspense"
+:HL["/creaseos/app/_next/static/chunks/42sml8143y4ab.css","style"]
+a:X
+d:X
+d:C
+10:[["children",{"s":"__PAGE__","h":160,"d":{"r":"$L11","p":"$@12","v":null,"s":"$a"}}]]
+e:[["children",{"s":"dieline-to-3d","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L7",null,{"parallelRouterKey":"children","template":["$","$L8",null,{}]}]]}],"p":"$@f","v":"$d","s":"$a"},"c":"$Q10"}]]
+b:[["children",{"s":"tools","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L7",null,{"parallelRouterKey":"children","template":["$","$L8",null,{}]}]]}],"p":"$@c","v":"$d","s":"$a"},"c":"$Qe"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/creaseos/app/_next/static/chunks/42sml8143y4ab.css","precedence":"next"}],["$","script","script-0",{"src":"/creaseos/app/_next/static/chunks/3m1ey3ae31zl2.js","async":true}],["$","script","script-1",{"src":"/creaseos/app/_next/static/chunks/30uyno8gqffz4.js","async":true}]],["$","html",null,{"lang":"en","className":"h-full antialiased","children":["$","body",null,{"className":"flex min-h-full flex-col","children":[["$","$L4",null,{}],["$","header",null,{"className":"sticky top-0 z-30 border-b border-line/80 bg-white/85 backdrop-blur","children":["$","div",null,{"className":"mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6","children":[["$","$L5",null,{"href":"/","data-no-i18n":"true","className":"flex items-center gap-2 font-semibold tracking-tight text-ink","children":[["$","span",null,{"className":"grid h-7 w-7 place-items-center rounded-lg bg-brand text-white","children":["$","svg",null,{"viewBox":"0 0 24 24","className":"h-4 w-4","aria-hidden":"true","children":["$","path",null,{"d":"M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z","fill":"none","stroke":"currentColor","strokeWidth":"2","strokeDasharray":"2.5 1.5"}]}]}],["$","span",null,{"children":["Crease",["$","span",null,{"className":"text-brand","children":"OS"}]]}]]}],["$","nav",null,{"className":"flex items-center gap-1 text-sm","children":[["$","$L5",null,{"href":"/dielines","className":"hidden rounded-full px-3 py-1.5 text-muted transition hover:bg-brand-soft hover:text-ink sm:inline-block","children":"Dielines"}],["$","$L5",null,{"href":"/tools","className":"hidden rounded-full px-3 py-1.5 text-muted transition hover:bg-brand-soft hover:text-ink md:inline-block","children":"Tools"}],["$","$L5",null,{"href":"/studio","className":"rounded-full px-2.5 py-1.5 text-muted transition hover:bg-brand-soft hover:text-ink sm:px-3","children":"Studio"}],["$","$L5",null,{"href":"/learn","className":"rounded-full px-2.5 py-1.5 text-muted transition hover:bg-brand-soft hover:text-ink sm:px-3","children":"Learn"}],["$","$L5",null,{"href":"/tools/dieline-generator","className":"ml-1 rounded-full bg-brand px-3.5 py-1.5 font-medium text-white transition hover:bg-brand-dark","children":"Generator"}],["$","$L6",null,{}]]}]]}]}],["$","div",null,{"className":"flex-1","children":["$","$L7",null,{"parallelRouterKey":"children","template":["$","$L8",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]}],["$","footer",null,{"className":"border-t border-line bg-white","children":["$","div",null,{"className":"mx-auto flex w-full max-w-6xl flex-col gap-2 px-4 py-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6","children":[["$","p",null,{"children":"CreaseOS — your machine, your files, no account."}],["$","p",null,{"className":"text-xs","children":"Cut lines are red & solid. Crease lines are blue & dashed. Units: mm."}]]}]}]]}]}]]}],"p":"$@9","v":null,"s":"$a"},"c":"$Qb"},"h":{"r":["$","$1","h",{"children":[null,["$","$L14",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$17",null,{"name":"Next.Metadata","children":"$L18"}]}],"$L19"]}],null]}],"p":"$@1a","v":null,"s":"$a"}},"u":"$@1b","b":"I44X8HFpAn4zuP-jM4McV"}
+1c:"/creaseos/app/_next/static/chunks/3kl-rqyq6answ.js"
+1d:"/creaseos/app/_next/static/chunks/3u_9nnghnoako.js"
+1e:"/creaseos/app/_next/static/chunks/442lzr2ydsgpq.js"
+1f:"/creaseos/app/_next/static/chunks/1wwdt9z6457y9.js"
+20:"/creaseos/app/_next/static/chunks/2s3lyoqez91lc.js"
+21:"/creaseos/app/_next/static/chunks/29u09mk529gg-.js"
+22:I[21884,["$2","$3","$1c","$1d","$1e","$1f","$20","$21"],"default"]
+23:I[97367,["$2","$3"],"OutletBoundary"]
+25:I[27201,["$2","$3"],"IconMark"]
+11:["$","$1","c",{"children":[["$","main",null,{"className":"mx-auto w-full max-w-6xl px-4 py-12 sm:px-6","children":[["$","p",null,{"className":"text-xs font-semibold uppercase tracking-[0.18em] text-brand","children":"Tools"}],["$","h1",null,{"className":"mt-2 text-3xl font-semibold tracking-tight text-ink sm:text-4xl","children":"Dieline to 3D"}],["$","p",null,{"className":"mt-3 max-w-2xl text-sm leading-relaxed text-muted","children":"Bring a die-cut file from any CAD tool. CreaseOS reads the layers, turns them into panels and folds, and lets you inspect the flat blank and fold it up in 3D — nothing leaves your browser."}],["$","div",null,{"className":"mt-8","children":["$","$L22",null,{}]}]]}],[["$","script","script-0",{"src":"/creaseos/app/_next/static/chunks/3kl-rqyq6answ.js","async":true}],["$","script","script-1",{"src":"/creaseos/app/_next/static/chunks/3u_9nnghnoako.js","async":true}],["$","script","script-2",{"src":"/creaseos/app/_next/static/chunks/442lzr2ydsgpq.js","async":true}],["$","script","script-3",{"src":"/creaseos/app/_next/static/chunks/1wwdt9z6457y9.js","async":true}],["$","script","script-4",{"src":"/creaseos/app/_next/static/chunks/2s3lyoqez91lc.js","async":true}],["$","script","script-5",{"src":"/creaseos/app/_next/static/chunks/29u09mk529gg-.js","async":true}]],["$","$L23",null,{"children":["$","$17",null,{"name":"Next.MetadataOutlet","children":"$@24"}]}]]}]
+18:[["$","title","0",{"children":"Dieline to 3D · CreaseOS"}],["$","meta","1",{"name":"description","content":"Import a DXF, SVG or CF2 dieline, map layers to cut and crease lines, and fold it into an interactive 3D preview in the browser."}],["$","link","2",{"rel":"icon","href":"/creaseos/app/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L25","3",{}]]
+19:null
+a:300
+24:null
+1b:true
+a:C
+f:"$undefined"
+c:"$undefined"
+9:"$undefined"
+1a:"$undefined"
+12:"$undefined"
