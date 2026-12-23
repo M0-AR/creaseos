@@ -211,6 +211,7 @@ export function FoldViewer({
           <button
             type="button"
             onClick={() => setT(0)}
+            aria-pressed={t === 0}
             className={`rounded-full px-2.5 py-1 transition ${
               t === 0 ? "bg-brand text-white" : "text-muted hover:text-ink"
             }`}
@@ -220,6 +221,7 @@ export function FoldViewer({
           <button
             type="button"
             onClick={() => setT(1)}
+            aria-pressed={t === 1}
             className={`rounded-full px-2.5 py-1 transition ${
               t === 1 ? "bg-brand text-white" : "text-muted hover:text-ink"
             }`}

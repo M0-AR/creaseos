@@ -1,12 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { buildBarcodeDrawing, defaultBarcodeOptions } from "../barcode";
 import { importDieline, importedToDieline } from "../import";
+import { STRUCTURES, defaultDieline, getStructure } from "../../engine";
 import {
   BLEED_MODES,
   BRAND_SWATCHES,
   FIT_MODES,
   PRINT_PROCESSES,
   clampLayerPosition,
+  defaultPanelId,
   effectiveDpi,
   estimateText,
   fitImage,
@@ -434,5 +436,34 @@ describe("print checks", () => {
       info: 1,
       pass: 1,
     });
+  });
+});
+
+describe("default target panel for new layers", () => {
+  it("picks the front wall of a reverse tuck end", () => {
+    const d = defaultDieline(getStructure("reverse-tuck-end")!);
+    const id = defaultPanelId(d);
+    const panel = d.panels.find((p) => p.id === id)!;
+    expect(panel.role).toBe("wall");
+    // The chosen panel is as large as any wall on the blank.
+    const box = targetBox(targetBoxes(d), id);
+    for (const p of d.panels.filter((q) => q.role === "wall")) {
+      const other = targetBox(targetBoxes(d), p.id);
+      expect(box.w * box.h).toBeGreaterThanOrEqual(other.w * other.h - 1e-6);
+    }
+  });
+
+  it("returns a real panel for every catalog structure", () => {
+    for (const s of STRUCTURES) {
+      const d = defaultDieline(s);
+      const id = defaultPanelId(d);
+      expect(id, s.id).not.toBeNull();
+      expect(d.panels.some((p) => p.id === id), s.id).toBe(true);
+    }
+  });
+
+  it("falls back to the largest panel on an imported blank without walls", () => {
+    const d = makeDieline();
+    expect(defaultPanelId(d)).not.toBeNull();
   });
 });

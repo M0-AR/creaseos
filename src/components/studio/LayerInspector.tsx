@@ -128,7 +128,7 @@ export default function LayerInspector({
         <Num label="Opacity (0–1)" value={layer.opacity} onChange={(v) => patch({ opacity: Math.min(1, Math.max(0, v)) })} step={0.05} min={0} max={1} />
       </div>
       <p className="text-[11px] leading-relaxed text-muted">
-        Positioned inside the {layer.panelId ? "panel" : "whole blank"} box ({Math.round(box.w)} × {Math.round(box.h)} mm).
+        {`Positioned inside the ${layer.panelId ? "panel" : "whole blank"} box (${Math.round(box.w)} × ${Math.round(box.h)} mm).`}
       </p>
 
       <Row label="Target area">
@@ -289,7 +289,7 @@ function ImageFields({
       </div>
       <Color label="Solid bleed colour" value={layer.solid} onChange={(v) => patch({ solid: v })} />
       <p className="text-[11px] text-muted">
-        Source: {layer.naturalW} × {layer.naturalH} px
+        Source: {`${layer.naturalW} × ${layer.naturalH} px`}
         {!layer.src ? " — no image loaded" : ""}
       </p>
       <label className={`${BTN} inline-block cursor-pointer`}>

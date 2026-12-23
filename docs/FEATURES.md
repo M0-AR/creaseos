@@ -98,9 +98,9 @@ Open the Studio at <https://m0-ar.github.io/creaseos/app/studio/>. The **Design*
 | # | Feature | Code location | Online click path | Status |
 | --- | --- | --- | --- | --- |
 | 65 | Learn hub with practical packaging, prepress, tool and compliance guides | `src/app/learn/page.tsx` | App → **Learn** | Live |
-| 66 | Complete Arabic interface with RTL layout and translated catalog, tools and Studio | `src/lib/i18n/*`, `src/components/Localizer.tsx`, `src/app/globals.css` | App header → **العربية**; or append `?lang=ar` | Live (local) |
+| 66 | Complete Arabic interface with RTL layout, sizes kept in written order, and translated catalog, panel names, tools and Studio | `src/lib/i18n/*`, `src/components/Localizer.tsx`, `src/app/globals.css` | App header → **العربية**; or append `?lang=ar` | Live (local) |
 | 67 | Static export with trailing slashes, `/creaseos/app` base path and offline reuse after load | `next.config.ts`, `docs/app/` | Open any app page; reload works from static files | Live |
-| 68 | Unit and component test suite (11 files, 799 tests at release) | `src/lib/**/__tests__`, `vitest.config.*` | Run `npm test` | Live |
+| 68 | Unit test suite (13 files, 825 tests) | `src/lib/**/__tests__` | Run `npm test` | Live |
 | 69 | Showcase game and quiz progress plus app language/projects in local storage | `docs/assets/creaseos.js`, `src/lib/i18n/language.ts`, `src/lib/tools/project.ts` | Use the features, then reload the page | Live (local) |
 
 ## Not available online (and why)
@@ -116,6 +116,6 @@ Open the Studio at <https://m0-ar.github.io/creaseos/app/studio/>. The **Design*
 ## Verification snapshot
 
 - Typecheck: `npm run typecheck` — passed.
-- Tests: `npm test` — 11 files, 799 tests passed.
+- Tests: `npm test` — 13 files, 825 tests passed.
 - Build: `NEXT_PUBLIC_BASE_PATH=/creaseos/app npm run build` — 117 static HTML pages exported.
-- Browser checks: every route opens in English and Arabic with no console errors; showcase tabs, game, quiz and language switching verified in a desktop browser.
+- Browser checks: every route opens in English and Arabic at 1920 × 1080 and 390 × 844 with no console errors and nothing wider than the screen; every export downloads a valid file in both languages; showcase tabs, game, quiz and language switching verified. Full results: [AUDIT-2026-12-23.md](AUDIT-2026-12-23.md).

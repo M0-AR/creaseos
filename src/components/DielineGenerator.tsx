@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import DielineSvg from "./DielineSvg";
 import FoldPreview from "./FoldPreview";
 import {
@@ -127,6 +127,19 @@ export default function DielineGenerator(props: GeneratorProps) {
   const [busy, setBusy] = useState(false);
 
   const structure = getStructure(styleId) ?? STRUCTURES[0];
+
+  // Keep the URL in step with the chosen structure and board so the page heading,
+  // the browser title and a copied link always describe what is on screen.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("style") === styleId && params.get("board") === boardId) return;
+    // Sizes in the link belong to the structure they came with.
+    if (params.get("style") !== styleId) for (const key of ["L", "W", "H"]) params.delete(key);
+    params.set("style", styleId);
+    params.set("board", boardId);
+    // Passing null (not Next.js's own state) lets the router see the change and update useSearchParams.
+    window.history.replaceState(null, "", `${window.location.pathname}?${params.toString()}`);
+  }, [styleId, boardId]);
   const board = getBoard(
     structure.materials.includes(boardId) ? boardId : structure.materials[0],
   );
@@ -246,7 +259,7 @@ export default function DielineGenerator(props: GeneratorProps) {
   };
 
   return (
-    <div className="grid items-start gap-6 lg:grid-cols-[340px_minmax(0,1fr)]">
+    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[340px_minmax(0,1fr)]">
       <aside className="rounded-2xl border border-line bg-white p-5 shadow-[0_1px_0_rgba(23,18,58,0.04)]">
         <div className="flex items-center justify-between">
           <h2 className="text-sm font-semibold tracking-tight">Specification</h2>
@@ -333,7 +346,7 @@ export default function DielineGenerator(props: GeneratorProps) {
                   <span className="pr-2 text-[11px] text-muted">{unit}</span>
                 </div>
                 <span className="mt-1 block text-[11px] text-muted">
-                  {displayValue(spec.min)}–{displayValue(spec.max)}
+                  {`${displayValue(spec.min)}–${displayValue(spec.max)}`}
                 </span>
               </label>
             );
@@ -351,7 +364,7 @@ export default function DielineGenerator(props: GeneratorProps) {
               const b = getBoard(id);
               return (
                 <option key={b.id} value={b.id}>
-                  {b.name} — {fmt(b.caliper, 2)} mm
+                  {`${b.name} — ${fmt(b.caliper, 2)} mm`}
                 </option>
               );
             })}
@@ -375,8 +388,7 @@ export default function DielineGenerator(props: GeneratorProps) {
                 <div key={label} className="flex items-baseline justify-between gap-2">
                   <dt className="text-muted">{label}</dt>
                   <dd className="tabular-nums text-ink">
-                    {fmt(fromMm(d.L, unit), 2)} × {fmt(fromMm(d.W, unit), 2)} ×{" "}
-                    {fmt(fromMm(d.H, unit), 2)} {unit}
+                    {`${fmt(fromMm(d.L, unit), 2)} × ${fmt(fromMm(d.W, unit), 2)} × ${fmt(fromMm(d.H, unit), 2)} ${unit}`}
                   </dd>
                 </div>
               ))}
@@ -396,6 +408,7 @@ export default function DielineGenerator(props: GeneratorProps) {
             <button
               type="button"
               onClick={() => setView("flat")}
+              aria-pressed={view === "flat"}
               className={`${TAB_CLASS} ${
                 view === "flat" ? "bg-white text-ink shadow-sm" : "text-muted hover:text-ink"
               }`}
@@ -405,6 +418,7 @@ export default function DielineGenerator(props: GeneratorProps) {
             <button
               type="button"
               onClick={() => setView("fold")}
+              aria-pressed={view === "fold"}
               className={`${TAB_CLASS} ${
                 view === "fold" ? "bg-white text-ink shadow-sm" : "text-muted hover:text-ink"
               }`}

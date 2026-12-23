@@ -91,13 +91,13 @@ export default function Home() {
             </div>
             <div className="flex flex-wrap gap-1.5 px-1 pt-3 text-[11px] text-muted">
               <span className="rounded-full border border-line bg-paper px-2.5 py-1">
-                Inside {fmt(L)} × {fmt(W)} × {fmt(H)} mm
+                Inside {`${fmt(L)} × ${fmt(W)} × ${fmt(H)} mm`}
               </span>
               <span className="rounded-full border border-line bg-paper px-2.5 py-1">
                 {dieline.board.name}
               </span>
               <span className="rounded-full border border-line bg-paper px-2.5 py-1">
-                Blank {fmt(dieline.bbox.width)} × {fmt(dieline.bbox.height)} mm
+                Blank {`${fmt(dieline.bbox.width)} × ${fmt(dieline.bbox.height)} mm`}
               </span>
             </div>
           </div>

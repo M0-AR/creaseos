@@ -29,6 +29,7 @@ import {
   newTextLayer,
   runPrintChecks,
   summarizeChecks,
+  defaultPanelId,
   targetBox,
   targetBoxes,
   type ArtworkLayer,
@@ -85,6 +86,8 @@ import { blankTint, buildPrintSvg, safeFileName } from "@/lib/client/printSvg";
 import { buildLayoutSvg, printSvgToPdf } from "@/lib/client/printOutputs";
 import { APP_BASE_PATH } from "@/lib/client/navigation";
 import { exportDielineGlb } from "@/lib/client/glb";
+import { defaultProjectName } from "@/lib/i18n/ar";
+import { readStoredLanguage } from "@/lib/i18n/language";
 import LayerInspector from "./LayerInspector";
 import StudioPreview3D from "./StudioPreview3D";
 
@@ -173,7 +176,7 @@ function bootStudio(queryString: string): BootState {
     const structure = sid ? getStructure(sid) : null;
     if (structure) {
       initial = createProject({
-        name: `${structure.name} project`,
+        name: defaultProjectName(readStoredLanguage(), structure.name),
         structureId: structure.id,
         dims: { L: structure.dims.L.default, W: structure.dims.W.default, H: structure.dims.H.default },
         boardId: structure.materials[0],
@@ -187,7 +190,7 @@ function bootStudio(queryString: string): BootState {
     }
   }
   if (!initial) {
-    initial = createProject({ name: "New packaging project" });
+    initial = createProject({ name: defaultProjectName(readStoredLanguage()) });
   }
   const loadedTeam = listTeam();
   return {
@@ -369,10 +372,12 @@ export default function StudioApp() {
     commit({ layers: next });
   }
 
+  // New layers go on the selected layer's target, or on the main front panel when nothing is selected.
+  const anchorPanelId: string | null = selected ? selected.panelId : dieline ? defaultPanelId(dieline) : null;
+
   function anchorBox(): PageBox | null {
     if (!boxes) return null;
-    const anchorPanel = selected?.panelId ?? null;
-    return targetBox(boxes, anchorPanel);
+    return targetBox(boxes, anchorPanelId);
   }
 
   function addText() {
@@ -383,7 +388,7 @@ export default function StudioApp() {
     const layer = newTextLayer({
       name: "Headline",
       text: "Your brand",
-      panelId: selected?.panelId ?? null,
+      panelId: anchorPanelId,
       w,
       h,
       ...centered(box, w, h),
@@ -399,7 +404,7 @@ export default function StudioApp() {
     const h = Math.min(Math.max(14, box.h * 0.45), 60);
     const layer = newRectLayer({
       name: "Colour block",
-      panelId: selected?.panelId ?? null,
+      panelId: anchorPanelId,
       w,
       h,
       fill: "#6d28d9",
@@ -416,7 +421,7 @@ export default function StudioApp() {
     const w = Math.min(48, Math.max(24, box.w * 0.6));
     const h = Math.min(26, Math.max(14, box.h * 0.4));
     const layer = newBarcodeLayer("ean13", "5901234123457", {
-      panelId: selected?.panelId ?? null,
+      panelId: anchorPanelId,
       w,
       h,
       ...centered(box, w, h),
@@ -430,7 +435,7 @@ export default function StudioApp() {
     if (!box) return;
     const size = Math.min(32, Math.max(16, Math.min(box.w, box.h) * 0.45));
     const layer = newQrLayer("https://creaseos.example/pack", {
-      panelId: selected?.panelId ?? null,
+      panelId: anchorPanelId,
       w: size,
       h: size,
       ...centered(box, size, size),
@@ -462,7 +467,7 @@ export default function StudioApp() {
       h = Math.max(6, Math.round(h * 10) / 10);
       const layer = newImageLayer(src, natW, natH, {
         name: file.name.replace(/\.[^.]+$/, "") || "Image",
-        panelId: selected?.panelId ?? null,
+        panelId: anchorPanelId,
         w,
         h,
         ...centered(box, w, h),
@@ -507,7 +512,7 @@ export default function StudioApp() {
 
   // --- Project actions -----------------------------------------------------
   function newProject() {
-    const p = createProject({ name: "New packaging project" });
+    const p = createProject({ name: defaultProjectName(readStoredLanguage()) });
     setProject(p);
     setSelectedId(null);
     setShareUrl(null);
@@ -541,7 +546,7 @@ export default function StudioApp() {
     if (!ok) return;
     setSavedList(listProjects());
     if (project?.id === id) {
-      setProject(createProject({ name: "New packaging project" }));
+      setProject(createProject({ name: defaultProjectName(readStoredLanguage()) }));
       setSelectedId(null);
     }
     setNotice("Project deleted from this browser.");
@@ -617,11 +622,11 @@ export default function StudioApp() {
 
   // --- Outputs -------------------------------------------------------------
   async function exportDielinePdf() {
-    if (!dieline) return;
+    if (!dieline || !project) return;
     setBusy("dieline-pdf");
     try {
       const bytes = await dielineToPdf(dieline);
-      downloadBytes(bytes, `${safeFileName(dieline.styleName)}-dieline.pdf`, "application/pdf");
+      downloadBytes(bytes, `${safeFileName(project.name)}-dieline.pdf`, "application/pdf");
     } finally {
       setBusy(null);
     }
@@ -880,16 +885,17 @@ export default function StudioApp() {
     <div className="space-y-5">
       {/* Header */}
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="min-w-0 flex-1">
+        <div className="min-w-0 grow basis-full sm:basis-0">
           <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand">Studio</p>
           <input
+            dir="auto"
             value={project.name}
             onChange={(e) => commit({ name: e.target.value })}
             aria-label="Project name"
             className="-ml-1 mt-0.5 w-full max-w-md rounded-lg border border-transparent bg-transparent px-1 py-0.5 text-2xl font-semibold tracking-tight text-ink outline-none transition hover:border-line focus:border-brand focus:bg-white"
           />
           <p className="mt-0.5 text-[11px] text-muted">
-            {structure.name} · {fmt(project.dims.L)} × {fmt(project.dims.W)} × {fmt(project.dims.H)} mm ·{" "}
+            {structure.name} · {`${fmt(project.dims.L)} × ${fmt(project.dims.W)} × ${fmt(project.dims.H)} mm`} ·{" "}
             {`${project.layers.length} ${project.layers.length === 1 ? "layer" : "layers"}`} ·{" "}
             <span className={summary.error > 0 ? "font-medium text-red-700" : "text-emerald-700"}>
               {`${summary.error} ${summary.error === 1 ? "error" : "errors"}`}
@@ -943,6 +949,7 @@ export default function StudioApp() {
           <button
             key={id}
             type="button"
+            aria-pressed={tab === id}
             onClick={() => {
               setTab(id);
               if (id === "project") setSavedList(listProjects());
@@ -957,7 +964,7 @@ export default function StudioApp() {
       </div>
 
       {tab === "design" ? (
-        <div className="grid items-start gap-5 xl:grid-cols-[320px_minmax(0,1fr)_300px]">
+        <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 xl:grid-cols-[320px_minmax(0,1fr)_300px]">
           {/* Left: structure + layers */}
           <div className="space-y-4">
             <div className={CARD}>
@@ -1002,7 +1009,7 @@ export default function StudioApp() {
                 <select value={boardId} onChange={(e) => commit({ boardId: e.target.value })} className={INPUT}>
                   {boardOptions.map((b) => (
                     <option key={b.id} value={b.id}>
-                      {b.name} · {fmt(b.caliper, 2)} mm
+                      {`${b.name} · ${fmt(b.caliper, 2)} mm`}
                     </option>
                   ))}
                 </select>
@@ -1034,6 +1041,7 @@ export default function StudioApp() {
                   ref={imageInputRef}
                   type="file"
                   accept="image/png,image/jpeg,image/webp,image/svg+xml"
+                  aria-label="Add an image layer"
                   className="sr-only"
                   onChange={(e) => {
                     onAddImageFile(e.target.files?.[0]);
@@ -1042,7 +1050,7 @@ export default function StudioApp() {
                 />
               </div>
               <p className="mt-2 text-[11px] leading-relaxed text-muted">
-                New layers are placed on {selected?.panelId ? "the selected layer’s panel" : "the whole blank"} and centered.
+                New layers are placed on {selected ? (selected.panelId ? "the selected layer’s panel" : "the whole blank") : "the front panel"} and centered.
               </p>
 
               {layers.length === 0 ? (
@@ -1111,6 +1119,7 @@ export default function StudioApp() {
                   <button
                     type="button"
                     onClick={() => setView("2d")}
+                    aria-pressed={view === "2d"}
                     className={`rounded-full px-3 py-1 transition ${view === "2d" ? "bg-white text-ink shadow-sm" : "text-muted"}`}
                   >
                     2D proof
@@ -1118,6 +1127,7 @@ export default function StudioApp() {
                   <button
                     type="button"
                     onClick={() => setView("3d")}
+                    aria-pressed={view === "3d"}
                     className={`rounded-full px-3 py-1 transition ${view === "3d" ? "bg-white text-ink shadow-sm" : "text-muted"}`}
                   >
                     3D fold
@@ -1267,7 +1277,7 @@ export default function StudioApp() {
               </div>
             ) : (
               <p className="mt-2 text-xs leading-relaxed text-muted">
-                Select a layer on the left to edit its content, placement and target panel. Every layer is clipped to the
+                Select a layer in the Layers list to edit its content, placement and target panel. Every layer is clipped to the
                 box it targets, so artwork touching a panel edge stops cleanly at the trim.
               </p>
             )}
@@ -1276,7 +1286,7 @@ export default function StudioApp() {
       ) : null}
 
       {tab === "project" ? (
-        <div className="grid items-start gap-5 lg:grid-cols-2">
+        <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
           <div className={CARD}>
             <h2 className="text-xs font-semibold uppercase tracking-wide text-muted">Project details</h2>
             <div className="mt-3 grid gap-3 sm:grid-cols-2">
@@ -1735,7 +1745,7 @@ export default function StudioApp() {
       ) : null}
 
       {tab === "outputs" ? (
-        <div className="grid items-start gap-5 lg:grid-cols-2">
+        <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
           <div className={`${CARD} lg:col-span-2`}>
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
@@ -1902,7 +1912,7 @@ export default function StudioApp() {
                   />
                 </div>
                 <p className="mt-2 text-[11px] text-muted">
-                  Blank {fmt(dieline.bbox.width, 0)} × {fmt(dieline.bbox.height, 0)} mm · {project.quantity} packs →{" "}
+                  Blank {`${fmt(dieline.bbox.width, 0)} × ${fmt(dieline.bbox.height, 0)} mm`} · {project.quantity} packs →{" "}
                   {sheetsForRun ?? "—"} sheets at {layout.perSheet} up (no spoilage added).
                 </p>
                 <div className="mt-3 flex flex-wrap gap-2">

@@ -92,7 +92,7 @@ export default async function DielineDetailPage({ params }: Props) {
           <div className="flex items-center justify-between pb-3">
             <h2 className="text-sm font-semibold tracking-tight">Flat blank</h2>
             <span className="text-xs tabular-nums text-muted">
-              {fmt(dieline.bbox.width)} × {fmt(dieline.bbox.height)} mm
+              {`${fmt(dieline.bbox.width)} × ${fmt(dieline.bbox.height)} mm`}
             </span>
           </div>
           <div className="grid h-[360px] place-items-center rounded-xl border border-line bg-[radial-gradient(120%_120%_at_50%_0%,#ffffff_0%,#f6f3ff_70%,#efe9ff_100%)] p-5 sm:h-[440px]">
@@ -108,7 +108,7 @@ export default async function DielineDetailPage({ params }: Props) {
           <div className="flex items-center justify-between pb-3">
             <h2 className="text-sm font-semibold tracking-tight">3D fold preview</h2>
             <span className="text-xs tabular-nums text-muted">
-              {fmt(L.default)} × {fmt(W.default)} × {fmt(H.default)} mm
+              {`${fmt(L.default)} × ${fmt(W.default)} × ${fmt(H.default)} mm`}
             </span>
           </div>
           <FoldViewer dieline={dieline} />
@@ -132,9 +132,9 @@ export default async function DielineDetailPage({ params }: Props) {
               <div key={label} className="flex items-baseline justify-between gap-3 border-b border-line/70 pb-2 last:border-0 last:pb-0">
                 <dt className="text-muted">{label}</dt>
                 <dd className="text-right tabular-nums">
-                  <span className="font-semibold text-ink">{fmt(spec.default)} mm</span>
+                  <span className="font-semibold text-ink">{`${fmt(spec.default)} mm`}</span>
                   <span className="block text-[11px] text-muted">
-                    {fmt(spec.min)}–{fmt(spec.max)} mm
+                    {`${fmt(spec.min)}–${fmt(spec.max)} mm`}
                   </span>
                 </dd>
               </div>
@@ -172,7 +172,7 @@ export default async function DielineDetailPage({ params }: Props) {
                 <li key={boardId} className="rounded-xl border border-line bg-paper px-3 py-2">
                   <div className="flex items-baseline justify-between gap-2 text-sm">
                     <span className="font-medium text-ink">{board.name}</span>
-                    <span className="text-xs tabular-nums text-muted">{fmt(board.caliper, 2)} mm</span>
+                    <span className="text-xs tabular-nums text-muted">{`${fmt(board.caliper, 2)} mm`}</span>
                   </div>
                   <p className="mt-0.5 text-[11px] text-muted">{board.note}</p>
                 </li>

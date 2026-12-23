@@ -1,5 +1,6 @@
 "use client";
 
+import FilePicker from "@/components/FilePicker";
 import { useMemo, useState } from "react";
 import DielineSvg from "@/components/DielineSvg";
 import { FoldViewer } from "@/components/FoldPreview";
@@ -118,16 +119,11 @@ export default function DielineTo3D() {
   }
 
   return (
-    <div className="grid items-start gap-6 lg:grid-cols-[380px_minmax(0,1fr)]">
+    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[380px_minmax(0,1fr)]">
       <aside className="space-y-5 rounded-2xl border border-line bg-white p-5">
         <div>
           <span className="block text-xs font-semibold uppercase tracking-wide text-muted">Dieline file</span>
-          <input
-            type="file"
-            accept=".dxf,.svg,.cf2,image/svg+xml,application/dxf"
-            onChange={(e) => onFile(e.target.files?.[0])}
-            className="mt-2 block w-full text-xs text-muted file:mr-3 file:rounded-full file:border-0 file:bg-brand-soft file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-brand-dark"
-          />
+          <FilePicker className="mt-2" label="Dieline file" accept=".dxf,.svg,.cf2,image/svg+xml,application/dxf" onFile={onFile} />
           <p className="mt-1.5 text-[11px] leading-relaxed text-muted">
             DXF (lines, polylines, arcs, splines), SVG or CF2 up to 8 MB. Files are parsed in your browser.
           </p>
@@ -248,7 +244,7 @@ export default function DielineTo3D() {
             <div className="max-w-sm">
               <p className="text-sm font-semibold text-ink">Drop in a die-cut file to start</p>
               <p className="mt-1 text-xs leading-relaxed text-muted">
-                Upload a DXF, SVG or CF2 file, or paste it on the left. The tool reads the layers, maps them to cut and
+                Upload a DXF, SVG or CF2 file, or paste its text into the box. The tool reads the layers, maps them to cut and
                 crease lines, finds panels and folds, and builds a foldable 3D preview.
               </p>
             </div>

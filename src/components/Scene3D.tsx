@@ -2,7 +2,7 @@
 
 import { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
 import * as THREE from "three";
-import { foldMatrices, transformPoint } from "@/lib/engine/fold";
+import { foldMatrices, foldedBounds, sceneFraming, shadowOpacity } from "@/lib/engine/fold";
 import type { Dieline, Panel } from "@/lib/engine/types";
 import { backdropCss, paintBackdrop, type Background } from "@/lib/client/backdrops";
 
@@ -14,6 +14,7 @@ export interface Scene3DProps {
   backgroundImage?: HTMLImageElement | null;
   material: SceneMaterial;
   exposure: number;
+  /** Ground shadow strength, 0–100 %. */
   shadow: number;
   rotationY: number;
   tiltX: number;
@@ -109,38 +110,16 @@ const Scene3D = forwardRef<Scene3DHandle, Scene3DProps>(function Scene3D(props, 
 
     // Folded bounds in engine coordinates (z-up) at t = 1.
     const matrices = foldMatrices(dieline, 1);
-    let minX = Infinity;
-    let maxX = -Infinity;
-    let minY = Infinity;
-    let maxY = -Infinity;
-    let minZ = Infinity;
-    let maxZ = -Infinity;
-    for (const p of dieline.panels) {
-      const m = matrices.get(p.id);
-      if (!m) continue;
-      for (const [x, y] of p.polygon) {
-        const [tx, ty, tz] = transformPoint(m, x, y, p.lift);
-        minX = Math.min(minX, tx);
-        maxX = Math.max(maxX, tx);
-        minY = Math.min(minY, ty);
-        maxY = Math.max(maxY, ty);
-        minZ = Math.min(minZ, tz);
-        maxZ = Math.max(maxZ, tz);
-      }
-    }
-    if (!Number.isFinite(minX)) {
-      minX = minY = minZ = 0;
-      maxX = maxY = maxZ = dieline.dims.H || 50;
-    }
-    const dx = maxX - minX;
-    const dy = maxY - minY;
-    const dz = maxZ - minZ;
-    const radius = Math.max(20, Math.hypot(dx, dy, dz) / 2);
+    const bounds = foldedBounds(dieline, 1);
+    const framing = sceneFraming(bounds, FOV, 1.3);
+    const radius = framing.radius;
+    const [minX, minY, minZ] = bounds.min;
+    const [maxX, maxY] = bounds.max;
     const cx = (minX + maxX) / 2;
     const cy = (minY + maxY) / 2;
 
     const camera = new THREE.PerspectiveCamera(FOV, 1, radius * 0.05, radius * 80);
-    const target = new THREE.Vector3(0, Math.max(dy * 0.42, radius * 0.14), 0);
+    const target = new THREE.Vector3(0, framing.targetY, 0);
 
     scene.add(new THREE.HemisphereLight(0xffffff, 0xb8b0d6, 1.25));
     const key = new THREE.DirectionalLight(0xffffff, 2.7);
@@ -214,14 +193,13 @@ const Scene3D = forwardRef<Scene3DHandle, Scene3DProps>(function Scene3D(props, 
       render: (aspectOverride?: number) => {
         const live = liveRef.current;
         renderer.toneMappingExposure = live.exposure;
-        floor.visible = live.shadow > 0.005;
-        floorMat.opacity = live.shadow * 0.55;
+        floorMat.opacity = shadowOpacity(live.shadow);
+        floor.visible = floorMat.opacity > 0.003;
 
         const az = (live.rotationY * Math.PI) / 180 + rig.spin;
         const el = (Math.min(80, Math.max(-10, live.tiltX)) * Math.PI) / 180;
         const zoom = Math.min(3, Math.max(0.5, live.zoom));
-        const base = (radius / Math.sin((FOV * Math.PI) / 360)) * 1.06;
-        const dist = base / zoom;
+        const dist = framing.distance / zoom;
         camera.position.set(
           Math.sin(az) * Math.cos(el) * dist,
           target.y + Math.sin(el) * dist,

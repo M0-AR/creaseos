@@ -11,6 +11,9 @@ import {
   dielineToSvg,
   flatPaths,
   foldMatrices,
+  foldedBounds,
+  sceneFraming,
+  shadowOpacity,
   fromMm,
   getBoard,
   getStructure,
@@ -469,5 +472,41 @@ describe("geometry helpers", () => {
     ]);
     expect(cx).toBeCloseTo(15, 9);
     expect(cy).toBeCloseTo(20, 9);
+  });
+});
+
+describe("3D framing helpers", () => {
+  it("foldedBounds of a folded reverse tuck end matches its outside size", () => {
+    const d = defaultDieline(getStructure("reverse-tuck-end")!);
+    const b = foldedBounds(d, 1);
+    const ext = [0, 1, 2].map((i) => b.max[i] - b.min[i]);
+    // Height is engine z; the folded pack is about L × W × H, never the flat blank.
+    expect(ext[2]).toBeGreaterThan(d.dims.H * 0.95);
+    expect(ext[2]).toBeLessThan(d.dims.H * 1.2);
+    expect(Math.max(ext[0], ext[1])).toBeLessThan(d.bbox.width);
+  });
+
+  it("foldedBounds at t = 0 is flat", () => {
+    const d = defaultDieline(getStructure("reverse-tuck-end")!);
+    const b = foldedBounds(d, 0);
+    expect(b.max[2] - b.min[2]).toBeLessThan(2);
+  });
+
+  it("sceneFraming aims at mid-height and fits the whole pack", () => {
+    const d = defaultDieline(getStructure("reverse-tuck-end")!);
+    const b = foldedBounds(d, 1);
+    const f = sceneFraming(b, 30);
+    expect(f.targetY).toBeCloseTo((b.max[2] - b.min[2]) / 2, 5);
+    // The bounding sphere fits inside the vertical field of view.
+    const halfView = f.distance * Math.tan((15 * Math.PI) / 180);
+    expect(halfView).toBeGreaterThan(f.radius);
+  });
+
+  it("shadowOpacity maps a percent slider to 0–0.55", () => {
+    expect(shadowOpacity(0)).toBe(0);
+    expect(shadowOpacity(60)).toBeCloseTo(0.33, 5);
+    expect(shadowOpacity(100)).toBeCloseTo(0.55, 5);
+    expect(shadowOpacity(250)).toBeCloseTo(0.55, 5);
+    expect(shadowOpacity(Number.NaN)).toBe(0);
   });
 });

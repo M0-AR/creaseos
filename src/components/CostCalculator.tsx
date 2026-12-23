@@ -271,7 +271,7 @@ export default function CostCalculator() {
 
   return (
     <div className="space-y-6">
-      <div className="grid items-start gap-6 lg:grid-cols-[360px_minmax(0,1fr)]">
+      <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[360px_minmax(0,1fr)]">
         <aside className="space-y-5 rounded-2xl border border-line bg-white p-5">
           <div>
             <label className={LABEL} htmlFor="cc-structure">
@@ -307,7 +307,7 @@ export default function CostCalculator() {
           <div className="rounded-xl border border-line bg-paper px-3 py-2 text-[11px] leading-relaxed text-muted">
             {blank ? (
               <>
-                Blank <strong className="text-ink">{fmt(blank.bbox.width)} × {fmt(blank.bbox.height)} mm</strong> · {blank.board.name}
+                Blank <strong className="text-ink">{`${fmt(blank.bbox.width)} × ${fmt(blank.bbox.height)} mm`}</strong> · {blank.board.name}
               </>
             ) : (
               "Enter valid dimensions in millimetres to preview the blank."
@@ -603,7 +603,7 @@ export default function CostCalculator() {
         </section>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
         <div className="rounded-2xl border border-line bg-white p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-sm font-semibold tracking-tight">Sheet layout</h2>
@@ -629,7 +629,7 @@ export default function CostCalculator() {
               </div>
               <p className="mt-3 text-xs text-muted">
                 <strong className="text-ink">
-                  {layout.cols} × {layout.rows} = {layout.perSheet} up
+                  {`${layout.cols} × ${layout.rows} = ${layout.perSheet} up`}
                 </strong>{" "}
                 {layout.mode === "reversed" ? "(reversed/alternating)" : "(straight)"}
                 {layout.rotated ? ", blanks rotated 90°" : ""} ·{" "}

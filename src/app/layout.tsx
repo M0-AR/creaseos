@@ -15,6 +15,13 @@ export const metadata: Metadata = {
     "Generate true-scale packaging dielines, lay out artwork, check it for print, preview the fold in 3D and export SVG, DXF, PDF and proof packs. Runs fully on your machine.",
 };
 
+const NAV_LINKS = [
+  { href: "/dielines", label: "Dielines" },
+  { href: "/tools", label: "Tools" },
+  { href: "/studio", label: "Studio" },
+  { href: "/learn", label: "Learn" },
+] as const;
+
 function LogoMark() {
   return (
     <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true">
@@ -48,40 +55,41 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                 Crease<span className="text-brand">OS</span>
               </span>
             </Link>
-            <nav className="flex items-center gap-1 text-sm">
-              <Link
-                href="/dielines"
-                className="hidden rounded-full px-3 py-1.5 text-muted transition hover:bg-brand-soft hover:text-ink sm:inline-block"
-              >
-                Dielines
-              </Link>
-              <Link
-                href="/tools"
-                className="hidden rounded-full px-3 py-1.5 text-muted transition hover:bg-brand-soft hover:text-ink md:inline-block"
-              >
-                Tools
-              </Link>
-              <Link
-                href="/studio"
-                className="rounded-full px-2.5 py-1.5 text-muted transition hover:bg-brand-soft hover:text-ink sm:px-3"
-              >
-                Studio
-              </Link>
-              <Link
-                href="/learn"
-                className="rounded-full px-2.5 py-1.5 text-muted transition hover:bg-brand-soft hover:text-ink sm:px-3"
-              >
-                Learn
-              </Link>
+            <nav aria-label="Main" className="hidden items-center gap-1 text-sm md:flex">
+              {NAV_LINKS.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="rounded-full px-3 py-1.5 text-muted transition hover:bg-brand-soft hover:text-ink"
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
+            <div className="flex shrink-0 items-center gap-2 text-sm">
               <Link
                 href="/tools/dieline-generator"
-                className="ml-1 rounded-full bg-brand px-3.5 py-1.5 font-medium text-white transition hover:bg-brand-dark"
+                className="rounded-full bg-brand px-3.5 py-1.5 font-medium text-white transition hover:bg-brand-dark"
               >
                 Generator
               </Link>
               <LanguageSwitcher />
-            </nav>
+            </div>
           </div>
+          <nav
+            aria-label="Main"
+            className="mx-auto flex w-full max-w-6xl gap-1 overflow-x-auto px-3 pb-2 text-sm md:hidden"
+          >
+            {NAV_LINKS.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="shrink-0 rounded-full px-3 py-1 text-muted transition hover:bg-brand-soft hover:text-ink"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
         </header>
 
         <div className="flex-1">{children}</div>

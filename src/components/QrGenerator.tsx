@@ -1,5 +1,6 @@
 "use client";
 
+import FilePicker from "@/components/FilePicker";
 import { useMemo, useState } from "react";
 import {
   ECC_LABELS,
@@ -184,7 +185,7 @@ export default function QrGenerator() {
   const sizeFile = (n: number) => `${n}px`;
 
   return (
-    <div className="grid items-start gap-6 lg:grid-cols-[380px_minmax(0,1fr)]">
+    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[380px_minmax(0,1fr)]">
       <aside className="space-y-5 rounded-2xl border border-line bg-white p-5">
         <div>
           <span className="text-xs font-semibold uppercase tracking-wide text-muted">Content</span>
@@ -443,12 +444,7 @@ export default function QrGenerator() {
 
         <fieldset className="space-y-3">
           <legend className="text-xs font-semibold uppercase tracking-wide text-muted">Logo</legend>
-          <input
-            type="file"
-            accept="image/png,image/jpeg,image/webp,image/svg+xml"
-            onChange={(e) => onLogo(e.target.files?.[0])}
-            className="block w-full text-xs text-muted file:mr-3 file:rounded-full file:border-0 file:bg-brand-soft file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-brand-dark"
-          />
+          <FilePicker label="Logo image" accept="image/png,image/jpeg,image/webp,image/svg+xml" onFile={onLogo} />
           {logoError ? <p className="text-xs text-red-700">{logoError}</p> : null}
           {style.logoDataUrl ? (
             <>
@@ -497,7 +493,7 @@ export default function QrGenerator() {
             </div>
             {matrix && geo ? (
               <span className="rounded-full bg-brand-soft px-2.5 py-1 text-[11px] text-brand-dark">
-                {geo.widthMm.toFixed(1)} × {geo.heightMm.toFixed(1)} mm
+                {`${geo.widthMm.toFixed(1)} × ${geo.heightMm.toFixed(1)} mm`}
               </span>
             ) : null}
           </div>
@@ -535,7 +531,7 @@ export default function QrGenerator() {
               Download SVG
             </button>
             <button type="button" disabled={!matrix} onClick={exportPdf} className={BTN}>
-              PDF ({widthMm} mm)
+              {`PDF (${widthMm} mm)`}
             </button>
             {[512, 1024, 2048].map((px) => (
               <button key={px} type="button" disabled={!matrix} onClick={() => exportPng(px)} className={BTN}>

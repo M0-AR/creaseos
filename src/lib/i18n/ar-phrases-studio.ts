@@ -42,8 +42,8 @@ const studio: Record<string, string> = {
   "Note": "ملاحظة",
   "passed check": "فحص ناجح",
   "Inspector": "المفتّش",
-  "Select a layer on the left to edit its content, placement and target panel. Every layer is clipped to the box it targets, so artwork touching a panel edge stops cleanly at the trim.":
-    "اختر طبقة من اليسار لتعديل محتواها وموضعها ووجهها المستهدف. تُقصّ كل طبقة على الصندوق المستهدف، لذا يتوقف التصميم الملامس لحافة الوجه عند الحد بنظافة.",
+  "Select a layer in the Layers list to edit its content, placement and target panel. Every layer is clipped to the box it targets, so artwork touching a panel edge stops cleanly at the trim.":
+    "اختر طبقة من قائمة الطبقات لتعديل محتواها وموضعها ووجهها المستهدف. تُقصّ كل طبقة على الصندوق المستهدف، لذا يتوقف التصميم الملامس لحافة الوجه عند الحد بنظافة.",
   "Project details": "تفاصيل المشروع",
   "Customer": "العميل",
   "SKU / code": "SKU / الرمز",
@@ -115,7 +115,7 @@ const studio: Record<string, string> = {
     "اضبط مقاسات صالحة لبناء تقرير التسليم.",
   "Dieline files": "ملفات قالب القص",
   "The flat structure with cut and crease layers at true size. DXF uses CUT and CREASE layers; PDF includes the specification header.":
-    "الهيكل المسطح مع طبقات القص والتجعيد بمقاسه الحقيقي. يستخدم DXF طبقتي CUT وCREASE؛ ويتضمن PDF ترويسة المواصفات.",
+    "الهيكل المسطح مع طبقات القص والتكسير بمقاسه الحقيقي. يستخدم DXF طبقتي CUT وCREASE؛ ويتضمن PDF ترويسة المواصفات.",
   "Dieline SVG": "قالب القص SVG",
   "Dieline DXF": "قالب القص DXF",
   "Dieline PDF": "قالب القص PDF",

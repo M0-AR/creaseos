@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import StructureCard from "@/components/StructureCard";
 import { CATEGORY_LABELS, STRUCTURES, type CategoryId, type StructureDef } from "@/lib/engine";
+import { normalizeSearch, structureSearchText } from "@/lib/i18n/search";
 
 const ORDER: CategoryId[] = [
   "tuck",
@@ -20,12 +21,7 @@ const ORDER: CategoryId[] = [
   "folder",
 ];
 
-const SEARCH_INDEX = new Map<string, string>(
-  STRUCTURES.map((s) => [
-    s.id,
-    [s.name, s.code, s.blurb, CATEGORY_LABELS[s.category], s.id].join(" ").toLowerCase(),
-  ]),
-);
+const SEARCH_INDEX = new Map<string, string>(STRUCTURES.map((s) => [s.id, structureSearchText(s)]));
 
 function sortByFamily(list: StructureDef[]): StructureDef[] {
   const rank = new Map(STRUCTURES.map((s, i) => [s.id, i]));
@@ -51,7 +47,7 @@ export default function DielineLibrary() {
   );
 
   const results = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = normalizeSearch(query.trim());
     const matched = STRUCTURES.filter((s) => {
       if (category !== "all" && s.category !== category) return false;
       if (!q) return true;
@@ -134,10 +130,9 @@ export default function DielineLibrary() {
 
       <div className="mt-5 flex items-center justify-between gap-3">
         <p className="text-xs text-muted" role="status" aria-live="polite">
-          Showing <span className="font-semibold text-ink">{results.length}</span>{" "}
-          {results.length === 1 ? "structure" : "structures"}
-          {category !== "all" ? ` in ${CATEGORY_LABELS[category]}` : ""}
-          {query.trim() ? ` matching “${query.trim()}”` : ""}
+          {`Showing ${results.length} ${results.length === 1 ? "structure" : "structures"}${
+            category !== "all" ? ` in ${CATEGORY_LABELS[category]}` : ""
+          }${query.trim() ? ` matching “${query.trim()}”` : ""}`}
         </p>
         {filtered ? (
           <button

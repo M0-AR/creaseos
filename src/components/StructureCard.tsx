@@ -23,8 +23,9 @@ export default function StructureCard({ structure }: { structure: StructureDef }
       </h3>
       <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted">{structure.blurb}</p>
       <p className="mt-3 text-xs tabular-nums text-muted">
-        {fmt(structure.dims.L.default)} × {fmt(structure.dims.W.default)} ×{" "}
-        {fmt(structure.dims.H.default)} mm · {structure.materials.length} boards
+        {`${fmt(structure.dims.L.default)} × ${fmt(structure.dims.W.default)} × ${fmt(structure.dims.H.default)} mm · ${
+          structure.materials.length
+        } ${structure.materials.length === 1 ? "board" : "boards"}`}
       </p>
     </Link>
   );

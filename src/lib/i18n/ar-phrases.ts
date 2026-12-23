@@ -14,7 +14,7 @@ const phrases: Record<string, string> = {
   "CreaseOS — your machine, your files, no account.":
     "CreaseOS — جهازك، ملفاتك، بلا حساب.",
   "Cut lines are red & solid. Crease lines are blue & dashed. Units: mm.":
-    "خطوط القص حمراء متصلة. خطوط التجعيد زرقاء متقطعة. الوحدات: mm.",
+    "خطوط القص حمراء متصلة. خطوط التكسير زرقاء متقطعة. الوحدات: mm.",
 
   // Home
   "Local packaging toolkit": "مجموعة أدوات التغليف المحلية",
@@ -88,7 +88,7 @@ const phrases: Record<string, string> = {
   "Design in Studio": "صمّم في الاستوديو",
   "Flat blank": "الفرخ المسطح",
   "Cut lines red · solid. Crease lines blue · dashed. Default size on":
-    "خطوط القص حمراء · متصلة. خطوط التجعيد زرقاء · متقطعة. المقاس الافتراضي على",
+    "خطوط القص حمراء · متصلة. خطوط التكسير زرقاء · متقطعة. المقاس الافتراضي على",
   Dimensions: "المقاسات",
   "Inside dimensions in mm. The generator accepts inside, manufacturer's or outside.":
     "المقاسات الداخلية بوحدة mm. يقبل المولّد الداخلي أو التصنيعي أو الخارجي.",
@@ -99,9 +99,9 @@ const phrases: Record<string, string> = {
   "Blank size": "مقاس الفرخ",
   "Board area": "مساحة الكرتون",
   "Knife length": "طول القص",
-  "Crease length": "طول التجعيد",
+  "Crease length": "طول التكسير",
   Panels: "الأوجه",
-  Creases: "خطوط التجعيد",
+  Creases: "خطوط التكسير",
   "Recommended boards": "الكرتون الموصى به",
   "← All structures": "→ كل الهياكل",
   "Generate with custom size →": "ولّد بمقاس مخصص ←",
@@ -142,7 +142,7 @@ const phrases: Record<string, string> = {
   "Open mockup tool": "افتح أداة الماكيت",
   "Dieline to 3D": "من قالب القص إلى 3D",
   "Import a DXF, SVG or CF2 drawing, map layers to cut and crease lines, review geometry checks and fold the blank in 3D.":
-    "استورد رسمًا بصيغة DXF أو SVG أو CF2، واربط الطبقات بخطوط القص والتجعيد، وراجع فحوص الهندسة، واطوِ الفرخ ثلاثي الأبعاد.",
+    "استورد رسمًا بصيغة DXF أو SVG أو CF2، واربط الطبقات بخطوط القص والتكسير، وراجع فحوص الهندسة، واطوِ الفرخ ثلاثي الأبعاد.",
   "Import a dieline": "استورد قالب قص",
   "Every tool shares the same parametric geometry engine and": "تتشارك كل الأدوات محرّك الهندسة البارامترية نفسه و",
   "structures, so a dieline from the generator always matches the calculator, the cost sheet and the Studio. No account needed — files stay on your machine.":
@@ -158,7 +158,7 @@ const phrases: Record<string, string> = {
   "Six symbologies with real check-digit handling, quiet zones, bearer bars and bar-width reduction. Barcodes are generated in your browser at true millimetre scale.":
     "ستة أنظمة ترميز مع معالجة فعلية لرقم التحقق والمناطق الصامتة وأشرطة الحماية وتقليل عرض الأشرطة. تُنشأ الباركودات في متصفحك بمقياس millimetre الحقيقي.",
   "Import a DXF, SVG or CF2 dieline, map layers to cut and crease lines, and fold it into an interactive 3D preview in the browser.":
-    "استورد قالب قص بصيغة DXF أو SVG أو CF2، واربط الطبقات بخطوط القص والتجعيد، واطوِه إلى معاينة ثلاثية الأبعاد تفاعلية في المتصفح.",
+    "استورد قالب قص بصيغة DXF أو SVG أو CF2، واربط الطبقات بخطوط القص والتكسير، واطوِه إلى معاينة ثلاثية الأبعاد تفاعلية في المتصفح.",
   "Bring a die-cut file from any CAD tool. CreaseOS reads the layers, turns them into panels and folds, and lets you inspect the flat blank and fold it up in 3D — nothing leaves your browser.":
     "أحضر ملف قص من أي أداة CAD. يقرأ Foldline الطبقات ويحوّلها إلى أوجه وطيات، ويتيح فحص الفرخ المسطح وطيه ثلاثي الأبعاد — دون مغادرة متصفحك.",
   "Compose transparent product cut-outs on gradient backdrops at social and studio formats and download PNG.":
@@ -187,7 +187,7 @@ const phrases: Record<string, string> = {
   // Generator / calculator clients and tools
   "Tool · Dieline generator": "أداة · مولّد قالب القص",
   "Cut = red solid · Crease = blue dashed · 1 unit = 1 mm":
-    "القص = أحمر متصل · التجعيد = أزرق متقطع · وحدة واحدة = 1 mm",
+    "القص = أحمر متصل · التكسير = أزرق متقطع · وحدة واحدة = 1 mm",
   "Loading generator…": "جارٍ تحميل المولّد…",
   "Tool · Box size calculator": "أداة · حاسبة مقاس العلبة",
   "How much board does this box need?": "كم كرتونًا تحتاج هذه العلبة؟",

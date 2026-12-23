@@ -263,6 +263,22 @@ export function targetBoxes(d: Dieline): TargetBoxes {
   return { blank, panels };
 }
 
+/**
+ * Panel that new artwork goes on when nothing is selected: the panel named "Front",
+ * otherwise the largest wall, otherwise the largest panel. Null when there are no panels.
+ */
+export function defaultPanelId(d: Dieline): string | null {
+  const area = (p: Dieline["panels"][number]) => {
+    const bb = bboxOfPolygon(p.polygon);
+    return bb ? (bb.maxX - bb.minX) * (bb.maxY - bb.minY) : 0;
+  };
+  const largest = (list: Dieline["panels"]) =>
+    list.reduce<Dieline["panels"][number] | null>((best, p) => (!best || area(p) > area(best) ? p : best), null);
+  const front = largest(d.panels.filter((p) => /\bfront\b/i.test(p.name) && area(p) > 0));
+  const pick = front ?? largest(d.panels.filter((p) => p.role === "wall" && area(p) > 0)) ?? largest(d.panels);
+  return pick?.id ?? null;
+}
+
 export function targetBox(boxes: TargetBoxes, panelId: string | null): PageBox {
   if (!panelId) return boxes.blank;
   return boxes.panels.get(panelId) ?? boxes.blank;

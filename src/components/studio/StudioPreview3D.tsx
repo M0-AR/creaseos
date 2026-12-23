@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-import { foldMatrices } from "@/lib/engine/fold";
+import { foldMatrices, foldedBounds } from "@/lib/engine/fold";
 import type { Dieline } from "@/lib/engine/types";
 import type { ArtworkLayer } from "@/lib/tools/layers";
 import { rasterizeSvg } from "@/lib/client/dom";
@@ -68,15 +68,23 @@ export default function StudioPreview3D({ dieline, layers, boardColor, fold, spi
     controls.autoRotateSpeed = 1.6;
 
     const { bbox, dims } = dieline;
-    const cx = (bbox.minX + bbox.maxX) / 2;
-    const cy = (bbox.minY + bbox.maxY) / 2;
     const size = Math.max(bbox.width, bbox.height, dims.H * 1.5, 60);
-    const target = new THREE.Vector3(cx, dims.H * 0.25, -cy);
+    // Orbit around the centre of the geometry as it is now (flat blank or folded pack).
+    // The model is shown mirrored in engine y (see the group below), so engine (x, y, z) maps to three (x, z, y).
+    const centreAt = (t: number) => {
+      const b = foldedBounds(dieline, t);
+      return new THREE.Vector3(
+        (b.min[0] + b.max[0]) / 2,
+        (b.min[2] + b.max[2]) / 2,
+        (b.min[1] + b.max[1]) / 2,
+      );
+    };
+    const target = centreAt(foldRef.current);
     controls.target.copy(target);
     const dist = size * 1.7;
     camera.near = size / 100;
     camera.far = size * 40;
-    camera.position.set(cx + dist * 0.42, target.y + dist * 0.55, -cy + dist * 0.66);
+    camera.position.set(target.x + dist * 0.42, target.y + dist * 0.55, target.z + dist * 0.66);
     camera.updateProjectionMatrix();
     controls.minDistance = size * 0.25;
     controls.maxDistance = size * 6;
@@ -90,8 +98,12 @@ export default function StudioPreview3D({ dieline, layers, boardColor, fold, spi
     scene.add(fill);
 
     // Engine space is z-up; three.js is y-up. Map engine (x, y, z) → three (x, z, -y).
+    // The artwork is drawn on the side of the blank seen in the 2D proof, but the engine folds panels towards
+    // that side, which would put the print inside the pack and show it mirrored from outside. Showing the
+    // mirror image of the folded pack (engine y → -y) puts the printed side outside, reading the right way.
     const group = new THREE.Group();
     group.rotation.x = -Math.PI / 2;
+    group.scale.y = -1;
 
     const materials: THREE.MeshStandardMaterial[] = [];
     const meshes: { id: string; mesh: THREE.Mesh }[] = [];
@@ -122,6 +134,10 @@ export default function StudioPreview3D({ dieline, layers, boardColor, fold, spi
         mesh.matrix.fromArray(m);
         mesh.matrixWorldNeedsUpdate = true;
       }
+      // Keep the pack centred while it folds: move the orbit target and camera together.
+      const shift = centreAt(clamped).sub(controls.target);
+      controls.target.add(shift);
+      camera.position.add(shift);
     };
     apply(foldRef.current);
 

@@ -5,7 +5,7 @@ export const QUIZ_LEVELS = [
     title: { en: "Level 1 · Dieline foundations", ar: "المستوى 1 · أساسيات القالب" },
     questions: [
       {
-        q: { en: "In CreaseOS, which line style marks a crease?", ar: "في CreaseOS، أي نمط خطوط يمثّل التجعيد؟" },
+        q: { en: "In CreaseOS, which line style marks a crease?", ar: "في CreaseOS، أي نمط خطوط يمثّل التكسير؟" },
         options: {
           en: ["Red solid line", "Blue dashed line", "Green dotted line", "Black dash-dot line"],
           ar: ["خط أحمر متصل", "خط أزرق متقطع", "خط أخضر منقّط", "خط أسود شرطة-نقطة"],
@@ -13,7 +13,7 @@ export const QUIZ_LEVELS = [
         answer: 1,
         explain: {
           en: "Cut lines are red and solid; crease lines are blue and dashed. Units are millimetres.",
-          ar: "خطوط القص حمراء متصلة، وخطوط التجعيد زرقاء متقطعة. الوحدات بالمليمترات.",
+          ar: "خطوط القص حمراء متصلة، وخطوط التكسير زرقاء متقطعة. الوحدات بالمليمترات.",
         },
         source: "README / app footer",
       },
@@ -81,15 +81,15 @@ export const QUIZ_LEVELS = [
         source: "docs/learn — Structures",
       },
       {
-        q: { en: "Why does CreaseOS put cut and crease lines on separate DXF layers?", ar: "لماذا يضع CreaseOS خطوط القص والتجعيد في طبقتين منفصلتين في DXF؟" },
+        q: { en: "Why does CreaseOS put cut and crease lines on separate DXF layers?", ar: "لماذا يضع CreaseOS خطوط القص والتكسير في طبقتين منفصلتين في DXF؟" },
         options: {
           en: ["So cutting tables apply the right tool to each line", "To make the file smaller", "To hide the creases", "Because DXF cannot store colours"],
-          ar: ["لتطبّق طاولات القص الأداة المناسبة لكل خط", "لتصغير حجم الملف", "لإخفاء خطوط التجعيد", "لأن DXF لا يدعم الألوان"],
+          ar: ["لتطبّق طاولات القص الأداة المناسبة لكل خط", "لتصغير حجم الملف", "لإخفاء خطوط التكسير", "لأن DXF لا يدعم الألوان"],
         },
         answer: 0,
         explain: {
           en: "DXF separates cut and crease onto layers so the cutting table applies the correct tool to each.",
-          ar: "يفصل DXF القص عن التجعيد في طبقات لتطبّق طاولة القص الأداة الصحيحة على كل منهما.",
+          ar: "يفصل DXF القص عن التكسير في طبقات لتطبّق طاولة القص الأداة الصحيحة على كل منهما.",
         },
         source: "docs/learn — Export formats",
       },
@@ -175,7 +175,7 @@ export const QUIZ_LEVELS = [
         q: { en: "Which export is best for editing in Illustrator or Inkscape?", ar: "أي تصدير أفضل للتحرير في Illustrator أو Inkscape؟" },
         options: { en: ["SVG", "DXF", "PDF", "PNG"], ar: ["SVG", "DXF", "PDF", "PNG"] },
         answer: 0,
-        explain: { en: "SVG keeps cut and crease as editable vector paths with separate stroke colours.", ar: "يحفظ SVG القص والتجعيد مسارات متجهية قابلة للتحرير بألوان حدود منفصلة." },
+        explain: { en: "SVG keeps cut and crease as editable vector paths with separate stroke colours.", ar: "يحفظ SVG القص والتكسير مسارات متجهية قابلة للتحرير بألوان حدود منفصلة." },
         source: "docs/learn — Export formats",
       },
       {
@@ -217,7 +217,7 @@ export const QUIZ_LEVELS = [
         q: { en: "Which formats can the Dieline to 3D importer read?", ar: "أي صيغ يقرأها مستورد «من قالب القص إلى 3D»؟" },
         options: { en: ["DXF, SVG and CF2", "PDF, DOCX and XLSX", "STL, OBJ and GLB", "GIF, MP4 and WebP"], ar: ["DXF وSVG وCF2", "PDF وDOCX وXLSX", "STL وOBJ وGLB", "GIF وMP4 وWebP"] },
         answer: 0,
-        explain: { en: "It reads DXF, SVG and CF2 drawings in the browser and lets you map layers to cut, crease, perforation, glue or ignore.", ar: "يقرأ رسومات DXF وSVG وCF2 في المتصفح ويتيح ربط الطبقات بقص أو تجعيد أو تخريم أو لصق أو تجاهل." },
+        explain: { en: "It reads DXF, SVG and CF2 drawings in the browser and lets you map layers to cut, crease, perforation, glue or ignore.", ar: "يقرأ رسومات DXF وSVG وCF2 في المتصفح ويتيح ربط الطبقات بقص أو تكسير أو تخريم أو لصق أو تجاهل." },
         source: "docs/learn — Dieline to 3D",
       },
     ],

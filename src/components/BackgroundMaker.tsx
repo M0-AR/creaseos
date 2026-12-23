@@ -1,5 +1,6 @@
 "use client";
 
+import FilePicker from "@/components/FilePicker";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { downloadDataUrl, formatBytes, loadImage, readFileAsDataUrl } from "@/lib/client/dom";
 import { BACKDROPS, paintBackdrop } from "@/lib/client/backdrops";
@@ -160,19 +161,14 @@ export default function BackgroundMaker() {
   }
 
   return (
-    <div className="grid items-start gap-6 lg:grid-cols-[360px_minmax(0,1fr)]">
+    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[360px_minmax(0,1fr)]">
       <aside className="space-y-5 rounded-2xl border border-line bg-white p-5">
         <div>
           <span className="block text-xs font-semibold uppercase tracking-wide text-muted">Product cut-out</span>
-          <input
-            type="file"
-            accept="image/png,image/webp"
-            onChange={(e) => onFile(e.target.files?.[0])}
-            className="mt-2 block w-full text-xs text-muted file:mr-3 file:rounded-full file:border-0 file:bg-brand-soft file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-brand-dark"
-          />
+          <FilePicker className="mt-2" label="Product cut-out image" accept="image/png,image/webp" onFile={onFile} />
           <p className="mt-1.5 text-[11px] leading-relaxed text-muted">
             Transparent PNG or WebP up to 20 MB and 32 MP. You are using: <strong className="text-ink">{source.name}</strong>{" "}
-            ({source.width} × {source.height} px).
+            {`(${source.width} × ${source.height} px).`}
           </p>
           {error ? (
             <p role="alert" className="mt-2 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-800">
@@ -284,7 +280,7 @@ export default function BackgroundMaker() {
             <div>
               <h2 className="text-sm font-semibold tracking-tight">Preview</h2>
               <p className="mt-0.5 text-xs text-muted">
-                {format.label} · {format.width} × {format.height} px · {backdrop.label}
+                {`${format.label} · ${format.width} × ${format.height} px · ${backdrop.label}`}
               </p>
             </div>
             <span className="rounded-full bg-brand-soft px-2.5 py-1 text-[11px] text-brand-dark">

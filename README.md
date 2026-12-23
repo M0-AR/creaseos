@@ -7,7 +7,7 @@
 [![Live app](https://img.shields.io/badge/live-app-6d3bf5)](https://m0-ar.github.io/creaseos/app/)
 [![Showcase](https://img.shields.io/badge/live-showcase-0f9d8a)](https://m0-ar.github.io/creaseos/preview.html)
 [![Version](https://img.shields.io/badge/version-1.0.0-1f2937)](CHANGELOG.md)
-[![Tests](https://img.shields.io/badge/tests-799%20passing-2e7d32)](#run-it-locally)
+[![Tests](https://img.shields.io/badge/tests-825%20passing-2e7d32)](#run-it-locally)
 [![Licence](https://img.shields.io/badge/licence-PolyForm%20Noncommercial%201.0.0-f59e0b)](LICENSE)
 [![Arabic](https://img.shields.io/badge/language-English%20%2B%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-0f766e)](README.ar.md)
 
@@ -224,7 +224,7 @@ Requires **Node.js 22+** (tested on Node 24) and npm.
 npm ci
 npm run dev          # http://localhost:3000
 npm run typecheck    # TypeScript, no emit
-npm test             # 11 files, 799 tests
+npm test             # 13 files, 825 tests
 NEXT_PUBLIC_BASE_PATH=/creaseos/app npm run build
 ```
 

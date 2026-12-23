@@ -136,3 +136,59 @@ export function transformPoint(m: Mat4, x: number, y: number, z: number): [numbe
     m[2] * x + m[6] * y + m[10] * z + m[14],
   ];
 }
+
+export interface Bounds3 {
+  min: [number, number, number];
+  max: [number, number, number];
+}
+
+/** Axis-aligned bounds of every panel corner at fold amount t, in engine space (z up). */
+export function foldedBounds(d: Dieline, t: number): Bounds3 {
+  const matrices = foldMatrices(d, t);
+  const min: [number, number, number] = [Infinity, Infinity, Infinity];
+  const max: [number, number, number] = [-Infinity, -Infinity, -Infinity];
+  for (const p of d.panels) {
+    const m = matrices.get(p.id);
+    if (!m) continue;
+    for (const [x, y] of p.polygon) {
+      const pt = transformPoint(m, x, y, p.lift);
+      for (let i = 0; i < 3; i++) {
+        if (pt[i] < min[i]) min[i] = pt[i];
+        if (pt[i] > max[i]) max[i] = pt[i];
+      }
+    }
+  }
+  if (!Number.isFinite(min[0])) {
+    const h = d.dims.H || 50;
+    return { min: [0, 0, 0], max: [h, h, h] };
+  }
+  return { min, max };
+}
+
+export interface SceneFraming {
+  /** Height of the camera target above the floor (three.js y). */
+  targetY: number;
+  /** Bounding-sphere radius of the folded pack. */
+  radius: number;
+  /** Camera distance from the target at zoom 1 so the whole pack fits a square view. */
+  distance: number;
+}
+
+/**
+ * Camera framing for a pack standing on the floor. Engine z (height) maps to three.js y,
+ * so the target sits halfway up the pack and the distance fits its bounding sphere.
+ */
+export function sceneFraming(bounds: Bounds3, fovDeg: number, margin = 1.08): SceneFraming {
+  const dx = bounds.max[0] - bounds.min[0];
+  const dy = bounds.max[1] - bounds.min[1];
+  const dz = bounds.max[2] - bounds.min[2];
+  const radius = Math.max(20, Math.hypot(dx, dy, dz) / 2);
+  const distance = (radius / Math.sin((fovDeg * Math.PI) / 360)) * margin;
+  return { targetY: dz / 2, radius, distance };
+}
+
+/** Floor shadow opacity for a 0–100 % slider value. */
+export function shadowOpacity(percent: number): number {
+  const v = Number.isFinite(percent) ? percent : 0;
+  return (Math.min(100, Math.max(0, v)) / 100) * 0.55;
+}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { translateToArabic } from "@/lib/i18n/ar";
+import { isolateLtrRuns, translateToArabic } from "@/lib/i18n/ar";
 import {
   applyDocumentLanguage,
   LANGUAGE_KEY,
@@ -41,7 +41,8 @@ function translateNode(text: Text): void {
   }
   if (currentLanguage === "ar") {
     const translated = translateToArabic(state.source);
-    const next = translated ?? state.source;
+    // Keep sizes such as "90 × 60 × 150 mm" in written order inside right-to-left text.
+    const next = isolateLtrRuns(translated ?? state.source);
     if (next !== current) text.nodeValue = next;
     textState.set(text, { ...state, shown: next, lang: "ar" });
   } else {
@@ -51,7 +52,8 @@ function translateNode(text: Text): void {
 }
 
 function translateAttrs(el: Element): void {
-  if (inSkipped(el)) return;
+  // A textarea's own text is user content, but its placeholder and label are interface text.
+  if (el.tagName === "TEXTAREA" ? el.getAttribute("data-no-i18n") === "true" || inSkipped(el.parentElement) : inSkipped(el)) return;
   let map = attrState.get(el);
   if (!map) {
     map = new Map();
@@ -81,6 +83,10 @@ function translateTree(root: Node): void {
     return;
   }
   if (!(root instanceof Element) && !(root instanceof Document)) return;
+  if (root instanceof Element && root.tagName === "TEXTAREA") {
+    translateAttrs(root);
+    return;
+  }
   if (root instanceof Element && inSkipped(root)) return;
   if (root instanceof Element) translateAttrs(root);
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
@@ -88,6 +94,7 @@ function translateTree(root: Node): void {
       if (node.nodeType === Node.ELEMENT_NODE) {
         const el = node as Element;
         if (SKIP_TAGS.has(el.tagName) || el.getAttribute("data-no-i18n") === "true") {
+          if (el.tagName === "TEXTAREA") translateAttrs(el);
           return NodeFilter.FILTER_REJECT;
         }
       }
@@ -102,8 +109,10 @@ function translateTree(root: Node): void {
   }
 }
 
+const TITLE_SUFFIX = " · CreaseOS";
+
 function coreTitle(title: string): { prefix: string; suffix: string } {
-  if (title.endsWith(" · CreaseOS")) return { prefix: title.slice(0, -10), suffix: " · CreaseOS" };
+  if (title.endsWith(TITLE_SUFFIX)) return { prefix: title.slice(0, -TITLE_SUFFIX.length), suffix: TITLE_SUFFIX };
   return { prefix: title, suffix: "" };
 }
 
@@ -121,8 +130,8 @@ function translateDocumentMeta(lang: Language): void {
     const { prefix, suffix } = coreTitle(title);
     const translated = translateToArabic(prefix) ?? prefix;
     const next = `${translated}${suffix}`;
-    ds.metaShownTitle = next;
     if (next !== title) document.title = next;
+    ds.metaShownTitle = document.title;
   }
   const desc = document.querySelector('meta[name="description"]');
   if (desc) {
@@ -144,9 +153,9 @@ function syncMetaFromHead(): void {
       const { prefix, suffix } = coreTitle(title);
       const translated = translateToArabic(prefix);
       if (translated) {
-        const next = `${translated}${suffix}`;
-        ds.metaShownTitle = next;
-        document.title = next;
+        document.title = `${translated}${suffix}`;
+        // Store the title as the browser keeps it (whitespace collapsed), so this observer cannot loop.
+        ds.metaShownTitle = document.title;
       } else {
         ds.metaShownTitle = title;
       }

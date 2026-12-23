@@ -89,7 +89,7 @@ export default function BarcodeGenerator() {
   }
 
   return (
-    <div className="grid items-start gap-6 lg:grid-cols-[340px_minmax(0,1fr)]">
+    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[340px_minmax(0,1fr)]">
       <aside className="space-y-5 rounded-2xl border border-line bg-white p-5">
         <div>
           <label className={LABEL} htmlFor="bc-symbology">

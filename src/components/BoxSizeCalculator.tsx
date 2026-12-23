@@ -128,7 +128,7 @@ export default function BoxSizeCalculator({ initialStyleId }: Props) {
   }
 
   return (
-    <div className="grid items-start gap-6 lg:grid-cols-[340px_minmax(0,1fr)]">
+    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[340px_minmax(0,1fr)]">
       <aside className="rounded-2xl border border-line bg-white p-5">
         <h2 className="text-sm font-semibold tracking-tight">Box &amp; board</h2>
 
@@ -171,7 +171,7 @@ export default function BoxSizeCalculator({ initialStyleId }: Props) {
               const b = getBoard(id);
               return (
                 <option key={b.id} value={b.id}>
-                  {b.name} — {fmt(b.caliper, 2)} mm
+                  {`${b.name} — ${fmt(b.caliper, 2)} mm`}
                 </option>
               );
             })}
@@ -243,12 +243,12 @@ export default function BoxSizeCalculator({ initialStyleId }: Props) {
                 <p className="text-ink">
                   For <strong className="tabular-nums">{result.qty.toLocaleString()}</strong> boxes on{" "}
                   <strong className="tabular-nums">
-                    {fmt(result.sheetW)} × {fmt(result.sheetH)} mm
+                    {`${fmt(result.sheetW)} × ${fmt(result.sheetH)} mm`}
                   </strong>{" "}
                   sheets you need{" "}
                   <strong className="tabular-nums">{result.sheets.toLocaleString()}</strong>{" "}
                   {result.sheets === 1 ? "sheet" : "sheets"} — about{" "}
-                  <strong className="tabular-nums">{fmt(result.boardBuyM2 ?? 0, 2)} m²</strong> of{" "}
+                  <strong className="tabular-nums">{`${fmt(result.boardBuyM2 ?? 0, 2)} m²`}</strong> of{" "}
                   {result.dieline.board.name}.
                 </p>
               ) : (

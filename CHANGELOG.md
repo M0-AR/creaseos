@@ -2,6 +2,29 @@
 
 All notable changes to CreaseOS are documented in this file.
 
+## [Unreleased]
+
+### Fixed
+
+- Mockup tool: the ground shadow rendered solid black and tall packs were cut off at the top; the camera now frames the whole folded pack.
+- Studio 3D: orbiting now turns around the folded pack instead of the flat blank's centre.
+- Studio 3D: artwork is shown on the outside of the pack and reads the right way (it was inside and mirrored).
+- Arabic structure pages no longer freeze a few seconds after opening (tab-title translation loop).
+- Dieline generator: the page heading and link now follow the structure and board you pick.
+- Phones: Dielines and Tools are reachable from the header, nothing is wider than the screen, and the Studio project name is no longer clipped.
+- A real "Page not found" page with links back into the app.
+- Studio: "Dieline PDF" is named after the project like the other outputs.
+
+### Improved
+
+- Arabic: sizes such as 90 × 60 × 150 mm read in written order; "crease" is تكسير (the print-shop term); every panel name, dimension label, validation message, handoff option and remaining label is translated; Arabic plurals for board counts.
+- New Studio layers go on the front panel when nothing is selected, and new projects are named in the interface language.
+- Catalog search finds structures by their Arabic names too.
+- Upload fields use one labelled, translated file picker.
+- View and section switches tell screen readers which one is on.
+
+See [docs/AUDIT-2026-12-23.md](docs/AUDIT-2026-12-23.md) for the full audit.
+
 ## [1.0.0] — 2026-12-23
 
 ### Added

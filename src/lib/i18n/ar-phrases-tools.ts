@@ -25,11 +25,11 @@ const tools: Record<string, string> = {
   "Fold progress": "تقدّم الطي",
   "Blank": "الفرخ",
   "Knife": "القص",
-  "Crease": "التجعيد",
+  "Crease": "التكسير",
   "Export": "التصدير",
   "SVG": "SVG",
   "Cut & crease vectors for Illustrator, Inkscape, Figma":
-    "متجهات القص والتجعيد لـ Illustrator وInkscape وFigma",
+    "متجهات القص والتكسير لـ Illustrator وInkscape وFigma",
   "DXF": "DXF",
   "CAD-friendly lines on CUT and CREASE layers": "خطوط ملائمة لـ CAD على طبقتي CUT وCREASE",
   "PDF": "PDF",
@@ -424,9 +424,9 @@ const tools: Record<string, string> = {
   // Dieline to 3D
   "Dieline to 3D": "من قالب القص إلى 3D",
   "Import a DXF, SVG or CF2 drawing, map layers to cut and crease lines, review geometry checks and fold the blank in 3D.":
-    "استورد رسمًا بصيغة DXF أو SVG أو CF2، واربط الطبقات بخطوط القص والتجعيد، وراجع فحوص الهندسة، واطوِ الفرخ ثلاثي الأبعاد.",
+    "استورد رسمًا بصيغة DXF أو SVG أو CF2، واربط الطبقات بخطوط القص والتكسير، وراجع فحوص الهندسة، واطوِ الفرخ ثلاثي الأبعاد.",
   "Import a DXF, SVG or CF2 dieline, map layers to cut and crease lines, and fold it into an interactive 3D preview in the browser.":
-    "استورد قالب قص بصيغة DXF أو SVG أو CF2، واربط الطبقات بخطوط القص والتجعيد، واطوِه إلى معاينة ثلاثية الأبعاد تفاعلية في المتصفح.",
+    "استورد قالب قص بصيغة DXF أو SVG أو CF2، واربط الطبقات بخطوط القص والتكسير، واطوِه إلى معاينة ثلاثية الأبعاد تفاعلية في المتصفح.",
   "Bring a die-cut file from any CAD tool. CreaseOS reads the layers, turns them into panels and folds, and lets you inspect the flat blank and fold it up in 3D — nothing leaves your browser.":
     "أحضر ملف قص من أي أداة CAD. يقرأ CreaseOS الطبقات ويحوّلها إلى أوجه وطيات، ويتيح فحص الفرخ المسطح وطيه ثلاثي الأبعاد — دون مغادرة متصفحك.",
   "Could not parse that file.": "تعذّر تحليل الملف.",
@@ -445,14 +445,14 @@ const tools: Record<string, string> = {
   "Board for 3D": "كرتون للعرض 3D",
   "Layers & roles": "الطبقات والأدوار",
   "Guessed from layer names — remap any layer, or mark scaffolds and notes as Ignore.":
-    "مخمّنة من أسماء الطبقات — أعد ربط أي طبقة، أو اجعل الهياكل والملاحظات Ignore.",
+    "مخمّنة من أسماء الطبقات — أعد ربط أي طبقة، أو اجعل الهياكل والملاحظات «تجاهل».",
   "Export the imported dieline": "صدّر قالب القص المستورد",
   "Building PDF…": "جارٍ بناء PDF…",
   "Drop in a die-cut file to start": "أضف ملف قص للبدء",
-  "Upload a DXF, SVG or CF2 file, or paste it on the left. The tool reads the layers, maps them to cut and crease lines, finds panels and folds, and builds a foldable 3D preview.":
-    "ارفع ملف DXF أو SVG أو CF2، أو الصقه في اليسار. تقرأ الأداة الطبقات وتربطها بخطوط القص والتجعيد، وتجد الأوجه والطيات، وتبني معاينة ثلاثية الأبعاد قابلة للطي.",
+  "Upload a DXF, SVG or CF2 file, or paste its text into the box. The tool reads the layers, maps them to cut and crease lines, finds panels and folds, and builds a foldable 3D preview.":
+    "ارفع ملف DXF أو SVG أو CF2، أو الصق نصّه في المربع. تقرأ الأداة الطبقات وتربطها بخطوط القص والتكسير، وتجد الأوجه والطيات، وتبني معاينة ثلاثية الأبعاد قابلة للطي.",
   "Format": "الصيغة",
-  "Cut / crease": "قص / تجعيد",
+  "Cut / crease": "قص / تكسير",
   "Panels / folds": "أوجه / طيات",
   "closed ·": "مغلقة ·",
   "open chains": "سلاسل مفتوحة",
@@ -461,9 +461,9 @@ const tools: Record<string, string> = {
   "Flat blank — no connected fold tree": "فرخ مسطح — لا شجرة طي متصلة",
   "Layer": "طبقة",
   "parsed as": "حُلّلت كـ",
-  "crease segments could not be matched to panels.": "قطعة تجعيد تعذّر ربطها بالأوجه.",
+  "crease segments could not be matched to panels.": "قطعة تكسير تعذّر ربطها بالأوجه.",
   "Every crease segment is matched to the panels it joins.":
-    "كل قطعة تجعيد مربوطة بالأوجه التي تصل بينها.",
+    "كل قطعة تكسير مربوطة بالأوجه التي تصل بينها.",
   "Open the dieline generator →": "افتح مولّد قالب القص ←",
   "Fix the errors listed above (usually by remapping a layer to":
     "أصلح الأخطاء المذكورة أعلاه (عادةً بإعادة ربط طبقة إلى",

@@ -56,11 +56,11 @@ const learn: Record<string, string> = {
   "Price different stocks": "سعّر خامات مختلفة",
   "How to read a dieline": "كيف تقرأ قالب القص",
   "A dieline is a flattened net: cut lines separate the blank from the waste, crease lines mark folds. Reading them is the key to checking any supplier drawing.":
-    "قالب القص هو شبكة مسطحة: خطوط القص تفصل الفرخ عن الهدر، وخطوط التجعيد تحدد الطيات. قراءتها مفتاح فحص أي رسم مورّد.",
+    "قالب القص هو شبكة مسطحة: خطوط القص تفصل الفرخ عن الهدر، وخطوط التكسير تحدد الطيات. قراءتها مفتاح فحص أي رسم مورّد.",
   "Cut lines are drawn red and solid — everything inside them becomes the finished box.":
     "خطوط القص حمراء ومتصلة — كل ما بداخلها يصبح العلبة النهائية.",
   "Crease (fold) lines are blue and dashed — the board is scored there and folds inward.":
-    "خطوط التجعيد (الطي) زرقاء ومتقطعة — يُشق الكرتون هناك ويُطوى إلى الداخل.",
+    "خطوط التكسير (الطي) زرقاء ومتقطعة — يُشق الكرتون هناك ويُطوى إلى الداخل.",
   "Glue flaps are the narrow strips beside a panel; their creases sit at the boundary with the panel they attach to.":
     "ألسنة اللصق هي الشرائط الضيقة بجوار الوجه؛ وتقع طياتها عند الحد مع الوجه الذي تتصل به.",
   "Look at the outlines and panel names: each closed polygon is a face, and the hinges between faces define the fold order.":
@@ -79,9 +79,9 @@ const learn: Record<string, string> = {
   "The same geometry is offered in three formats, each aimed at a different next step in the workflow.":
     "تُقدَّم الهندسة نفسها بثلاث صيغ، كل منها موجّهة لخطوة مختلفة في سير العمل.",
   "Use SVG for vector editors (Illustrator, Inkscape, Affinity): it keeps cut and crease lines as separate stroke colours and stays editable.":
-    "استخدم SVG لمحرّرات المتجهات (Illustrator وInkscape وAffinity): يحفظ خطوط القص والتجعيد بألوان حدود منفصلة ويبقى قابلًا للتحرير.",
+    "استخدم SVG لمحرّرات المتجهات (Illustrator وInkscape وAffinity): يحفظ خطوط القص والتكسير بألوان حدود منفصلة ويبقى قابلًا للتحرير.",
   "Use DXF for CAD and cutting tables: layers separate cuts from creases so a plotter can apply the right tool to each.":
-    "استخدم DXF لبرامج CAD وطاولات القص: تفصل الطبقات القص عن التجعيد ليطبّق القاطع الأداة المناسبة لكل منهما.",
+    "استخدم DXF لبرامج CAD وطاولات القص: تفصل الطبقات القص عن التكسير ليطبّق القاطع الأداة المناسبة لكل منهما.",
   "Use PDF for quotes and true-scale printing: the page matches the blank size in millimetres.":
     "استخدم PDF لعروض الأسعار والطباعة بالمقياس الحقيقي: تطابق الصفحة مقاس الفرخ بالمليمترات.",
   "When printing a PDF dieline, keep scaling at 100% / actual size and verify a known dimension with a ruler.":
@@ -99,14 +99,14 @@ const learn: Record<string, string> = {
   "Set the drawing units if auto-detection is ambiguous — millimetres, centimetres or inches.":
     "اضبط وحدات الرسم إذا كان الاكتشاف التلقائي غامضًا — مليمترات أو سنتيمترات أو بوصات.",
   "Map each layer to a role: cut, crease, perforation, glue or ignore. Layer names from common CAD tools are pre-guessed for you.":
-    "اربط كل طبقة بدور: قص أو تجعيد أو تخريم أو لصق أو تجاهل. تُخمَّن أسماء الطبقات من أدوات CAD الشائعة مسبقًا.",
+    "اربط كل طبقة بدور: قص أو تكسير أو تخريم أو لصق أو تجاهل. تُخمَّن أسماء الطبقات من أدوات CAD الشائعة مسبقًا.",
   "Read the stats and issues: blank size, panels, folds, closed rings and open chains reveal gaps or doubled lines before cutting.":
     "اقرأ الإحصاءات والمشكلات: مقاس الفرخ والأوجه والطيات والحلقات المغلقة والسلاسل المفتوحة تكشف الفجوات أو الخطوط المكررة قبل القص.",
   "Open the folded view and scrub from flat to finished to confirm panels hinge the way the supplier intended.":
     "افتح العرض المطوي وحرّك من المسطح إلى المكتمل للتأكد من أن الأوجه تتصل كما قصد المورّد.",
   "Export the cleaned result as SVG, DXF or PDF.": "صدّر النتيجة المنقّحة بصيغة SVG أو DXF أو PDF.",
   "If the fold looks wrong, the layer roles are the first thing to check — a crease layer marked as cut never folds.":
-    "إذا بدا الطي خاطئًا، فأدوار الطبقات أول ما يجب فحصه — طبقة تجعيد محددة كقص لن تطوى أبدًا.",
+    "إذا بدا الطي خاطئًا، فأدوار الطبقات أول ما يجب فحصه — طبقة تكسير محددة كقص لن تطوى أبدًا.",
   "Open Dieline to 3D": "افتح «من قالب القص إلى 3D»",
   "Plan press sheets and board usage": "خطّط أوراق الطباعة واستهلاك الكرتون",
   "Knowing the blank size is half the answer; the other half is how many blanks fit on one stock sheet and how many sheets to buy.":
@@ -291,7 +291,7 @@ const learn: Record<string, string> = {
     "أبقِ رموز SKU قصيرة وبلا مسافات — فهي تصبح أسماء مجلدات وملفات داخل ZIP.",
   "Cut line": "خط القص",
   "Red, solid — the knife cuts here": "أحمر متصل — تقصّ السكين هنا",
-  "Crease line": "خط التجعيد",
+  "Crease line": "خط التكسير",
   "Blue, dashed — the board folds here": "أزرق متقطع — يُطوى الكرتون هنا",
   "Base unit": "الوحدة الأساسية",
   "Millimetres across engine, tools and exports": "المليمترات في المحرّك والأدوات والتصدير",
@@ -318,7 +318,7 @@ const learn: Record<string, string> = {
     "ابدأ من هيكل ومرّره عبر الاستوديو إلى علبة جاهزة للمطبعة.",
   "All tools": "كل الأدوات",
   "Cut": "قص",
-  "Crease": "تجعيد",
+  "Crease": "تكسير",
 };
 
 export default learn;

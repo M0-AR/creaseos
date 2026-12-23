@@ -7,7 +7,7 @@
 [![التطبيق المباشر](https://img.shields.io/badge/%D8%A7%D9%84%D8%AA%D8%B7%D8%A8%D9%8A%D9%82-%D9%85%D8%A8%D8%A7%D8%B4%D8%B1-6d3bf5)](https://m0-ar.github.io/creaseos/app/)
 [![العرض](https://img.shields.io/badge/%D8%A7%D9%84%D8%B9%D8%B1%D8%B6-%D9%85%D8%A8%D8%A7%D8%B4%D8%B1-0f9d8a)](https://m0-ar.github.io/creaseos/preview.html)
 [![الإصدار](https://img.shields.io/badge/%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-1.0.0-1f2937)](CHANGELOG.md)
-[![الاختبارات](https://img.shields.io/badge/%D8%A7%D9%84%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1%D8%A7%D8%AA-799%20%D9%86%D8%A7%D8%AC%D8%AD%D8%A9-2e7d32)](#تشغيله-محليًا)
+[![الاختبارات](https://img.shields.io/badge/%D8%A7%D9%84%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1%D8%A7%D8%AA-825%20%D9%86%D8%A7%D8%AC%D8%AD%D8%A9-2e7d32)](#تشغيله-محليًا)
 [![الترخيص](https://img.shields.io/badge/%D8%A7%D9%84%D8%AA%D8%B1%D8%AE%D9%8A%D8%B5-PolyForm%20Noncommercial%201.0.0-f59e0b)](LICENSE)
 [![English](https://img.shields.io/badge/English-README-0f766e)](README.md)
 
@@ -154,7 +154,7 @@ CreaseOS هو محطة عمل متكاملة للعبوات تعمل بالكا�
 ### الكلمات الخمس في كل قالب
 
 - **خط القص** — حيث يقص السكين الشكل الخارجي والفتحات.
-- **خط الدوران / التجعيد** — حيث يُضغط الكرتون ليطوى بنظافة.
+- **خط الدوران / التكسير** — حيث يُضغط الكرتون ليطوى بنظافة.
 - **التثقيب** — خط تمزّق: قصّات صغيرة مع جسور ليبقى متماسكًا حتى يُسحب.
 - **لسان اللصق** — الجزء الذي يُلصق لإغلاق الصندوق، عادةً بغراء ساخن على آلة طي ولصق.
 - **النزيف (bleed)** — تصميم يمتد خارج خط القص (غالبًا 3 مم) حتى لا تظهر حواف بيضاء عند انزياح التسجيل. **المنطقة الآمنة** هي ما بداخل خط القص حيث تبقى النصوص والعناصر المهمة.
@@ -226,7 +226,7 @@ CreaseOS هو محطة عمل متكاملة للعبوات تعمل بالكا�
 npm ci
 npm run dev          # http://localhost:3000
 npm run typecheck    # TypeScript دون إخراج
-npm test             # 11 ملفًا، 799 اختبارًا
+npm test             # 13 ملفًا، 825 اختبارًا
 NEXT_PUBLIC_BASE_PATH=/creaseos/app npm run build
 ```
 
