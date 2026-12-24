@@ -1,7 +1,16 @@
 import Link from "next/link";
-import DielineSvg from "@/components/DielineSvg";
+import HomeHero from "@/components/home/HomeHero";
 import StructureCard from "@/components/StructureCard";
-import { BOARDS, CATEGORY_LABELS, STRUCTURES, defaultDieline, fmt, getStructure } from "@/lib/engine";
+import { CATEGORY_LABELS, STRUCTURES, getStructure, presetTemplateCount, type CategoryId } from "@/lib/engine";
+import { withBasePath } from "@/lib/client/navigation";
+import { PACK_IMAGES, packImageUrl } from "@/lib/packs";
+import { MOCKUP_SCENES } from "@/lib/content/mockupFamilies";
+
+/** Structures shown under "Pick a structure". */
+const FEATURED = ["crash-lock-bottom", "perfume-carton", "takeout-pail", "bottle-wrap-label", "shelf-ready-tear-tray", "rigid-setup-box", "jar-labels", "fefco-0711"];
+
+/** Scene shots made by scripts/render-packs (public/packs/scenes); one list shared with the mockups page. */
+const SCENE_SHOTS = MOCKUP_SCENES;
 
 const FEATURES: { title: string; body: string }[] = [
   {
@@ -31,76 +40,81 @@ const FEATURES: { title: string; body: string }[] = [
 ];
 
 export default function Home() {
-  const feature = getStructure("reverse-tuck-end")!;
-  const dieline = defaultDieline(feature);
-  const { L, W, H } = dieline.dims;
+  const families = (Object.keys(CATEGORY_LABELS) as CategoryId[])
+    .map((id) => {
+      const list = STRUCTURES.filter((st) => st.category === id);
+      const sample = list.find((st) => PACK_IMAGES[st.id]) ?? list[0];
+      return { id, label: CATEGORY_LABELS[id], count: list.length, sample: sample?.id ?? "" };
+    })
+    .filter((f) => f.count > 0);
 
   return (
     <main>
-      <section className="border-b border-line bg-[radial-gradient(90%_120%_at_80%_0%,#efe8ff_0%,#ffffff_60%)]">
-        <div className="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:py-20">
-          <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3 py-1 text-xs font-medium text-brand-dark">
-              Local packaging toolkit
-            </span>
-            <h1 className="mt-5 text-4xl font-semibold tracking-tight text-ink sm:text-5xl">
-              Packaging dielines,
-              <br />
-              <span className="text-brand">ready for the cutter.</span>
-            </h1>
-            <p className="mt-4 max-w-lg text-base leading-relaxed text-muted">
-              Pick a structure, type your box size, preview the fold in 3D, lay out artwork in the
-              Studio and export production-ready SVG, DXF or PDF. Everything runs on your machine —
-              no account, no uploads.
-            </p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Link
-                href="/tools/dieline-generator"
-                className="rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-dark"
-              >
-                Open the generator
-              </Link>
-              <Link
-                href="/dielines"
-                className="rounded-full border border-line bg-white px-5 py-2.5 text-sm font-semibold text-ink transition hover:border-brand hover:text-brand"
-              >
-                Browse dielines
-              </Link>
-            </div>
-            <dl className="mt-9 grid max-w-md grid-cols-3 gap-4 border-t border-line pt-5">
-              {[
-                [String(STRUCTURES.length), "structures"],
-                [String(BOARDS.length), "boards"],
-                ["3", "export formats"],
-              ].map(([value, label]) => (
-                <div key={label}>
-                  <dt className="text-2xl font-semibold tracking-tight text-ink">{value}</dt>
-                  <dd className="text-xs text-muted">{label}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
+      <HomeHero structureCount={STRUCTURES.length} presetCount={presetTemplateCount()} />
 
-          <div className="rounded-3xl border border-line bg-white p-4 shadow-[0_30px_60px_-42px_rgba(76,29,149,0.55)]">
-            <div className="flex items-center justify-between px-1 pb-2 text-xs">
-              <span className="font-medium text-ink">{dieline.styleName}</span>
-              <span className="text-muted">{dieline.code}</span>
-            </div>
-            <div className="grid h-[280px] place-items-center rounded-2xl border border-line bg-[radial-gradient(120%_120%_at_50%_0%,#ffffff_0%,#f6f3ff_70%,#efe9ff_100%)] p-4 sm:h-[330px]">
-              <DielineSvg dieline={dieline} className="h-full w-full" />
-            </div>
-            <div className="flex flex-wrap gap-1.5 px-1 pt-3 text-[11px] text-muted">
-              <span className="rounded-full border border-line bg-paper px-2.5 py-1">
-                Inside {`${fmt(L)} × ${fmt(W)} × ${fmt(H)} mm`}
-              </span>
-              <span className="rounded-full border border-line bg-paper px-2.5 py-1">
-                {dieline.board.name}
-              </span>
-              <span className="rounded-full border border-line bg-paper px-2.5 py-1">
-                Blank {`${fmt(dieline.bbox.width)} × ${fmt(dieline.bbox.height)} mm`}
-              </span>
-            </div>
+      <section className="mx-auto w-full max-w-6xl px-4 pt-14 sm:px-6">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div className="max-w-2xl">
+            <h2 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">Every family of pack</h2>
+            <p className="mt-1 text-sm text-muted">
+              Cartons, mailers, shipping cases, trays, food packs, bags, labels for cans and bottles, rigid gift boxes and more.
+            </p>
           </div>
+          <Link href="/dielines" className="text-sm font-medium text-brand transition hover:text-brand-dark">
+            {`View all ${STRUCTURES.length} →`}
+          </Link>
+        </div>
+        <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
+          {families.map((f) => (
+            <li key={f.id}>
+              <Link
+                href={`/dielines/${f.sample}`}
+                className="group flex h-full flex-col items-center rounded-2xl border border-line bg-white px-2 pb-3 pt-4 text-center transition hover:-translate-y-0.5 hover:border-brand/40"
+              >
+                <span className="grid h-20 w-full place-items-center">
+                  {PACK_IMAGES[f.sample] ? (
+                    // eslint-disable-next-line @next/next/no-img-element -- static export, pre-rendered WebP
+                    <img src={packImageUrl(f.sample, "sm")} alt="" loading="lazy" className="max-h-20 w-auto max-w-full object-contain drop-shadow-[0_8px_8px_rgba(43,20,92,0.18)]" />
+                  ) : null}
+                </span>
+                <span className="mt-2 text-xs font-medium leading-tight text-ink">{f.label}</span>
+                <span className="text-[11px] tabular-nums text-muted">{f.count}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="mt-14 bg-[#15101f] py-14 text-white">
+        <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+          <div className="max-w-2xl">
+            <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Your artwork, in a real scene</h2>
+            <p className="mt-2 text-sm leading-relaxed text-white/70">
+              Stage any pack in one of 24 lit scenes, then save a still or record a turntable, fold-up or unboxing video. Everything renders on your computer.
+            </p>
+          </div>
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {SCENE_SHOTS.map((shot) => (
+              <li key={shot.file}>
+                <Link
+                  href={`/tools/packaging-mockup-tool?structure=${shot.structure}&scene=${shot.scene}`}
+                  className="group block overflow-hidden rounded-2xl border border-white/10 bg-white/5 transition hover:border-white/30"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element -- static export, pre-rendered WebP */}
+                  <img
+                    src={withBasePath(`/packs/scenes/${shot.file}.webp`)}
+                    alt={`${shot.title} scene preview`}
+                    loading="lazy"
+                    className="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                  />
+                  <span className="flex items-center justify-between gap-2 px-3 py-2.5 text-sm">
+                    <span className="font-medium">{shot.title}</span>
+                    <span className="text-xs text-white/60">Open in the mockup tool →</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -145,7 +159,7 @@ export default function Home() {
           </Link>
         </div>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {STRUCTURES.slice(0, 8).map((s) => (
+          {FEATURED.map((id) => getStructure(id)!).map((s) => (
             <StructureCard key={s.id} structure={s} />
           ))}
         </div>

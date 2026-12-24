@@ -106,6 +106,30 @@ export interface ImportResult {
 // Layer roles
 // ---------------------------------------------------------------------------
 
+function ringContains(ring: Vec2[], [x, y]: Vec2): boolean {
+  let hit = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i];
+    const [xj, yj] = ring[j];
+    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) hit = !hit;
+  }
+  return hit;
+}
+
+function ringDistance(ring: Vec2[], p: Vec2): number {
+  let best = Infinity;
+  for (let i = 0; i < ring.length; i++) {
+    const a = ring[i];
+    const b = ring[(i + 1) % ring.length];
+    const dx = b[0] - a[0];
+    const dy = b[1] - a[1];
+    const len2 = dx * dx + dy * dy;
+    const t = len2 === 0 ? 0 : Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / len2));
+    best = Math.min(best, Math.hypot(p[0] - (a[0] + t * dx), p[1] - (a[1] + t * dy)));
+  }
+  return best;
+}
+
 export function guessRole(layer: string): ImportRole {
   const s = layer.toLowerCase();
   if (/(ignore|dimension|dim[_-]?|text|note|annotation|title|barcode|info|guide|bleed|safe|doc|ref|varnish|print|artwork|emboss|stamp|window|foil|image|photo|non[_-]?print)/.test(s)) {
@@ -113,7 +137,9 @@ export function guessRole(layer: string): ImportRole {
   }
   if (/(perf|dash|tear|zipper|easy.?open)/.test(s)) return "perf";
   if (/(glue|adhesive)/.test(s)) return "glue";
-  if (/(crease|fold|score|rule)/.test(s)) return "crease";
+  // ISO 19593-1 processing steps (CreaseOS exports use them): Creasing, ReverseCreasing, PartialCutting.
+  // A partial cut (V-groove, kiss cut) does not separate the board, so it folds like a crease.
+  if (/(creas|fold|score|rule|partial.?cut|kiss.?cut|half.?cut|v.?groove)/.test(s)) return "crease";
   if (/(cut|die|knife|trim|outline|contour|edge|stanz|steel|through)/.test(s)) return "cut";
   return "cut";
 }
@@ -972,7 +998,9 @@ function num0(v: string | undefined): number {
 function cf2LayerForLinetype(t: number): string | null {
   if (t === 1) return "CUT";
   if (t === 2 || t === 4 || t === 5 || t === 6) return "CREASE";
-  if (t === 3) return "PERF";
+  // 41 = zipper (perforated tear strip) in the CFF2 line-type table (Kodak Prinergy: workflowhelp.kodak.com/x/cYZaEg);
+  // CreaseOS's own CF2 export writes tear lines with it.
+  if (t === 3 || t === 41) return "PERF";
   if (t >= 40) return "IGNORE";
   return "CUT";
 }
@@ -1512,9 +1540,22 @@ export function importDieline(fileName: string, text: string, opts: ImportOption
   if (foldShapes.length === 0 && cutShapes.length > 0) {
     issues.push({ level: "info", code: "no-crease", message: "No crease or fold lines found; the preview stays flat." });
   }
-  if (openCut.length > 0) {
+  // An open cut that lies inside the closed outline is a slit (the slots between case flaps, a tear-off cut), which
+  // is normal; only open chains that stray outside it mean the outline itself has a gap.
+  const insideBlank = (pt: Vec2) =>
+    outline.some((ring) => ringContains(ring, pt) || ringDistance(ring, pt) < 0.05);
+  const slits = outline.length > 0 ? openCut.filter((c) => c.every(insideBlank)) : [];
+  const dangling = openCut.filter((c) => !slits.includes(c));
+  if (slits.length > 0) {
+    issues.push({
+      level: "info",
+      code: "slits",
+      message: `${slits.length} cut line${slits.length === 1 ? "" : "s"} inside the blank (slits between flaps).`,
+    });
+  }
+  if (dangling.length > 0) {
     const ends: Vec2[] = [];
-    for (const c of openCut) {
+    for (const c of dangling) {
       ends.push(c[0], c[c.length - 1]);
     }
     let gapPairs = 0;
@@ -1527,7 +1568,7 @@ export function importDieline(fileName: string, text: string, opts: ImportOption
     issues.push({
       level: "error",
       code: "open-outline",
-      message: `${openCut.length} open cut chain${openCut.length === 1 ? "" : "s"} could not be closed${
+      message: `${dangling.length} open cut chain${dangling.length === 1 ? "" : "s"} could not be closed${
         gapPairs > 0 ? ` (${gapPairs} endpoint${gapPairs === 1 ? "" : "s"} within 3 mm — likely a gap)` : ""
       }.`,
     });
@@ -1632,7 +1673,11 @@ export function importedToDieline(
     panels,
     roots,
     outline: result.outline,
+    cuts: result.openCut.flatMap((line) => line.slice(1).map((b, i) => [line[i], b] as [Vec2, Vec2])),
     creases: result.creases,
+    marks: result.foldSegments
+      .filter((s) => s.role === "perf")
+      .map((s) => ({ kind: "perforation" as const, points: [s.a, s.b] })),
     bbox,
     stats: {
       blankAreaMm2: result.stats.blankAreaMm2,

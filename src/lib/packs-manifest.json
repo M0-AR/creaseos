@@ -1,0 +1,782 @@
+{
+ "auto-lock-bottom": {
+  "w": 772,
+  "h": 720,
+  "brand": "mendlo"
+ },
+ "bakery-box": {
+  "w": 1289,
+  "h": 720,
+  "brand": "hearthwell"
+ },
+ "basket-carrier": {
+  "w": 1163,
+  "h": 720,
+  "brand": "pulp-parade"
+ },
+ "belly-band": {
+  "w": 1048,
+  "h": 720,
+  "brand": "lanternmoth"
+ },
+ "blister-card": {
+  "w": 567,
+  "h": 720,
+  "brand": "mendlo"
+ },
+ "book-jacket": {
+  "w": 867,
+  "h": 720,
+  "brand": "dewlit"
+ },
+ "bookmark": {
+  "w": 383,
+  "h": 720,
+  "brand": "leafloom"
+ },
+ "bottle-band": {
+  "w": 858,
+  "h": 720,
+  "brand": "pulp-parade"
+ },
+ "bottle-carrier": {
+  "w": 844,
+  "h": 720,
+  "brand": "pulp-parade"
+ },
+ "bottle-wrap-label": {
+  "w": 512,
+  "h": 720,
+  "brand": "kettlebird"
+ },
+ "boutique-bag": {
+  "w": 840,
+  "h": 720,
+  "brand": "selvane"
+ },
+ "burger-clamshell": {
+  "w": 1306,
+  "h": 720,
+  "brand": "bunderbolt"
+ },
+ "cake-box": {
+  "w": 1274,
+  "h": 720,
+  "brand": "hearthwell"
+ },
+ "can-sleeve": {
+  "w": 696,
+  "h": 720,
+  "brand": "pulp-parade"
+ },
+ "candle-jar-wrap": {
+  "w": 858,
+  "h": 720,
+  "brand": "lanternmoth"
+ },
+ "cd-wallet": {
+  "w": 2039,
+  "h": 720,
+  "brand": "mendlo"
+ },
+ "center-special-container": {
+  "w": 1251,
+  "h": 720,
+  "brand": "crust-comet"
+ },
+ "coaster": {
+  "w": 756,
+  "h": 720,
+  "brand": "leafloom"
+ },
+ "concertina-card": {
+  "w": 1138,
+  "h": 720,
+  "brand": "leafloom"
+ },
+ "condiment-bottle-labels": {
+  "w": 550,
+  "h": 720,
+  "brand": "bunderbolt"
+ },
+ "cone-sleeve": {
+  "w": 657,
+  "h": 720,
+  "brand": "sunnyhop"
+ },
+ "cookie-box": {
+  "w": 1498,
+  "h": 720,
+  "brand": "hearthwell"
+ },
+ "corrugated-pad": {
+  "w": 902,
+  "h": 720,
+  "brand": "wagglewood"
+ },
+ "counter-display": {
+  "w": 1001,
+  "h": 720,
+  "brand": "sunnyhop"
+ },
+ "crash-lock-bottom": {
+  "w": 773,
+  "h": 720,
+  "brand": "mendlo"
+ },
+ "cup-carrier": {
+  "w": 1252,
+  "h": 720,
+  "brand": "kettlebird"
+ },
+ "cup-sleeve": {
+  "w": 862,
+  "h": 720,
+  "brand": "kettlebird"
+ },
+ "dec-sleeve": {
+  "w": 849,
+  "h": 720,
+  "brand": "selvane"
+ },
+ "decagon-tray": {
+  "w": 1633,
+  "h": 720,
+  "brand": "leafloom"
+ },
+ "dispenser-carton": {
+  "w": 1137,
+  "h": 720,
+  "brand": "leafloom"
+ },
+ "document-folder": {
+  "w": 1850,
+  "h": 720,
+  "brand": "dalla-nakhla"
+ },
+ "document-mailer": {
+  "w": 2054,
+  "h": 720,
+  "brand": "wagglewood"
+ },
+ "document-wallet": {
+  "w": 2048,
+  "h": 720,
+  "brand": "mendlo"
+ },
+ "dodecagon-tray": {
+  "w": 1682,
+  "h": 720,
+  "brand": "lanternmoth"
+ },
+ "donut-box": {
+  "w": 1574,
+  "h": 720,
+  "brand": "hearthwell"
+ },
+ "drawer-box": {
+  "w": 1851,
+  "h": 720,
+  "brand": "lanternmoth"
+ },
+ "dropper-bottle-label": {
+  "w": 516,
+  "h": 720,
+  "brand": "dewlit"
+ },
+ "drum-band": {
+  "w": 824,
+  "h": 720,
+  "brand": "dalla-nakhla"
+ },
+ "earring-card": {
+  "w": 633,
+  "h": 720,
+  "brand": "dewlit"
+ },
+ "ecommerce-mailer": {
+  "w": 1426,
+  "h": 720,
+  "brand": "kettlebird"
+ },
+ "edge-protector": {
+  "w": 965,
+  "h": 720,
+  "brand": "wagglewood"
+ },
+ "end-cap": {
+  "w": 2518,
+  "h": 720,
+  "brand": "wagglewood"
+ },
+ "envelope": {
+  "w": 1139,
+  "h": 720,
+  "brand": "mendlo"
+ },
+ "fefco-0409": {
+  "w": 1543,
+  "h": 720,
+  "brand": "crust-comet"
+ },
+ "fefco-0711": {
+  "w": 1112,
+  "h": 720,
+  "brand": "crust-comet"
+ },
+ "fefco-0713": {
+  "w": 1251,
+  "h": 720,
+  "brand": "crust-comet"
+ },
+ "flat-bag": {
+  "w": 874,
+  "h": 720,
+  "brand": "bunderbolt"
+ },
+ "flip-top-carton": {
+  "w": 741,
+  "h": 720,
+  "brand": "mendlo"
+ },
+ "floor-display": {
+  "w": 1053,
+  "h": 720,
+  "brand": "mendlo"
+ },
+ "fold-top-bag": {
+  "w": 802,
+  "h": 720,
+  "brand": "kettlebird"
+ },
+ "food-boat": {
+  "w": 1611,
+  "h": 720,
+  "brand": "crust-comet"
+ },
+ "food-tin-label": {
+  "w": 759,
+  "h": 720,
+  "brand": "crust-comet"
+ },
+ "fries-scoop": {
+  "w": 850,
+  "h": 720,
+  "brand": "bunderbolt"
+ },
+ "full-overlap-container": {
+  "w": 1150,
+  "h": 720,
+  "brand": "crust-comet"
+ },
+ "full-tuck-end": {
+  "w": 817,
+  "h": 720,
+  "brand": "sunnyhop"
+ },
+ "gable-box": {
+  "w": 1041,
+  "h": 720,
+  "brand": "hearthwell"
+ },
+ "gable-top-carton": {
+  "w": 538,
+  "h": 720,
+  "brand": "pulp-parade"
+ },
+ "gate-fold-card": {
+  "w": 779,
+  "h": 720,
+  "brand": "dewlit"
+ },
+ "gift-bag": {
+  "w": 804,
+  "h": 720,
+  "brand": "kettlebird"
+ },
+ "greeting-card": {
+  "w": 1350,
+  "h": 720,
+  "brand": "leafloom"
+ },
+ "half-slotted-container": {
+  "w": 1150,
+  "h": 720,
+  "brand": "wagglewood"
+ },
+ "handled-jug-label": {
+  "w": 743,
+  "h": 720,
+  "brand": "pulp-parade"
+ },
+ "hang-tab-carton": {
+  "w": 588,
+  "h": 720,
+  "brand": "dewlit"
+ },
+ "hanging-box": {
+  "w": 775,
+  "h": 720,
+  "brand": "bunderbolt"
+ },
+ "header-display": {
+  "w": 1149,
+  "h": 720,
+  "brand": "sunnyhop"
+ },
+ "hept-sleeve": {
+  "w": 873,
+  "h": 720,
+  "brand": "dewlit"
+ },
+ "heptagon-tray": {
+  "w": 1623,
+  "h": 720,
+  "brand": "hearthwell"
+ },
+ "hex-jar-label": {
+  "w": 812,
+  "h": 720,
+  "brand": "dalla-nakhla"
+ },
+ "hex-sleeve": {
+  "w": 942,
+  "h": 720,
+  "brand": "dalla-nakhla"
+ },
+ "hexagon-carton": {
+  "w": 750,
+  "h": 720,
+  "brand": "dewlit"
+ },
+ "hexagon-tray": {
+  "w": 1495,
+  "h": 720,
+  "brand": "dalla-nakhla"
+ },
+ "hinged-lid-shipper": {
+  "w": 1119,
+  "h": 720,
+  "brand": "crust-comet"
+ },
+ "jar-labels": {
+  "w": 789,
+  "h": 720,
+  "brand": "hearthwell"
+ },
+ "jar-sleeve": {
+  "w": 897,
+  "h": 720,
+  "brand": "dewlit"
+ },
+ "lip-balm-label": {
+  "w": 528,
+  "h": 720,
+  "brand": "dewlit"
+ },
+ "lipped-tray": {
+  "w": 1606,
+  "h": 720,
+  "brand": "leafloom"
+ },
+ "magnetic-book-box": {
+  "w": 1778,
+  "h": 720,
+  "brand": "selvane"
+ },
+ "mailer-box": {
+  "w": 1371,
+  "h": 720,
+  "brand": "wagglewood"
+ },
+ "matchbox-ribbon": {
+  "w": 2386,
+  "h": 720,
+  "brand": "lanternmoth"
+ },
+ "neck-tag": {
+  "w": 554,
+  "h": 720,
+  "brand": "bunderbolt"
+ },
+ "nesting-tray": {
+  "w": 1663,
+  "h": 720,
+  "brand": "hearthwell"
+ },
+ "nonagon-sleeve": {
+  "w": 853,
+  "h": 720,
+  "brand": "kettlebird"
+ },
+ "nonagon-tray": {
+  "w": 1638,
+  "h": 720,
+  "brand": "lanternmoth"
+ },
+ "oct-sleeve": {
+  "w": 838,
+  "h": 720,
+  "brand": "kettlebird"
+ },
+ "octabin": {
+  "w": 981,
+  "h": 720,
+  "brand": "wagglewood"
+ },
+ "octagon-carton": {
+  "w": 767,
+  "h": 720,
+  "brand": "dewlit"
+ },
+ "octagon-tray": {
+  "w": 1642,
+  "h": 720,
+  "brand": "dalla-nakhla"
+ },
+ "one-piece-shipper": {
+  "w": 1218,
+  "h": 720,
+  "brand": "wagglewood"
+ },
+ "open-tray": {
+  "w": 1548,
+  "h": 720,
+  "brand": "leafloom"
+ },
+ "paper-bag": {
+  "w": 785,
+  "h": 720,
+  "brand": "hearthwell"
+ },
+ "paper-cup": {
+  "w": 857,
+  "h": 720,
+  "brand": "kettlebird"
+ },
+ "paper-sleeve": {
+  "w": 1667,
+  "h": 720,
+  "brand": "leafloom"
+ },
+ "partition-set": {
+  "w": 1456,
+  "h": 720,
+  "brand": "crust-comet"
+ },
+ "pastry-box": {
+  "w": 1419,
+  "h": 720,
+  "brand": "hearthwell"
+ },
+ "pent-sleeve": {
+  "w": 883,
+  "h": 720,
+  "brand": "lanternmoth"
+ },
+ "pentagon-tray": {
+  "w": 1553,
+  "h": 720,
+  "brand": "hearthwell"
+ },
+ "perfume-atomizer-label": {
+  "w": 617,
+  "h": 720,
+  "brand": "selvane"
+ },
+ "perfume-carton": {
+  "w": 675,
+  "h": 720,
+  "brand": "selvane"
+ },
+ "pillow-box": {
+  "w": 602,
+  "h": 720,
+  "brand": "lanternmoth"
+ },
+ "pillow-pack": {
+  "w": 610,
+  "h": 720,
+  "brand": "sunnyhop"
+ },
+ "pizza-box": {
+  "w": 1864,
+  "h": 720,
+  "brand": "crust-comet"
+ },
+ "playing-card-box": {
+  "w": 773,
+  "h": 720,
+  "brand": "selvane"
+ },
+ "popcorn-box": {
+  "w": 750,
+  "h": 720,
+  "brand": "sunnyhop"
+ },
+ "postcard": {
+  "w": 933,
+  "h": 720,
+  "brand": "leafloom"
+ },
+ "presentation-folder": {
+  "w": 2104,
+  "h": 720,
+  "brand": "mendlo"
+ },
+ "produce-tray": {
+  "w": 1402,
+  "h": 720,
+  "brand": "pulp-parade"
+ },
+ "pyramid-box": {
+  "w": 1200,
+  "h": 720,
+  "brand": "lanternmoth"
+ },
+ "reverse-tuck-end": {
+  "w": 741,
+  "h": 720,
+  "brand": "kettlebird"
+ },
+ "rigid-book-wrap": {
+  "w": 2831,
+  "h": 720,
+  "brand": "dalla-nakhla"
+ },
+ "rigid-collar-box": {
+  "w": 1683,
+  "h": 720,
+  "brand": "lanternmoth"
+ },
+ "rigid-lid": {
+  "w": 1674,
+  "h": 720,
+  "brand": "lanternmoth"
+ },
+ "rigid-setup-box": {
+  "w": 2899,
+  "h": 720,
+  "brand": "selvane"
+ },
+ "rigid-shoulder-box": {
+  "w": 1532,
+  "h": 720,
+  "brand": "selvane"
+ },
+ "rigid-tray": {
+  "w": 1717,
+  "h": 720,
+  "brand": "dalla-nakhla"
+ },
+ "ring-binder": {
+  "w": 1770,
+  "h": 720,
+  "brand": "mendlo"
+ },
+ "round-tag": {
+  "w": 756,
+  "h": 720,
+  "brand": "lanternmoth"
+ },
+ "round-tray": {
+  "w": 1616,
+  "h": 720,
+  "brand": "lanternmoth"
+ },
+ "sandwich-wedge": {
+  "w": 963,
+  "h": 720,
+  "brand": "crust-comet"
+ },
+ "scored-pad": {
+  "w": 1902,
+  "h": 720,
+  "brand": "wagglewood"
+ },
+ "seal-end": {
+  "w": 830,
+  "h": 720,
+  "brand": "mendlo"
+ },
+ "shelf-ready-tear-tray": {
+  "w": 1150,
+  "h": 720,
+  "brand": "sunnyhop"
+ },
+ "shelf-ready-tray": {
+  "w": 1446,
+  "h": 720,
+  "brand": "sunnyhop"
+ },
+ "shelf-tray": {
+  "w": 1544,
+  "h": 720,
+  "brand": "mendlo"
+ },
+ "shipping-box": {
+  "w": 1251,
+  "h": 720,
+  "brand": "wagglewood"
+ },
+ "slipcase": {
+  "w": 1696,
+  "h": 720,
+  "brand": "dalla-nakhla"
+ },
+ "snap-lock-bottom": {
+  "w": 773,
+  "h": 720,
+  "brand": "mendlo"
+ },
+ "sock-hanger": {
+  "w": 613,
+  "h": 720,
+  "brand": "bunderbolt"
+ },
+ "square-jar-label": {
+  "w": 784,
+  "h": 720,
+  "brand": "hearthwell"
+ },
+ "square-sleeve": {
+  "w": 911,
+  "h": 720,
+  "brand": "leafloom"
+ },
+ "squeeze-tube": {
+  "w": 511,
+  "h": 720,
+  "brand": "dewlit"
+ },
+ "stand-up-pouch": {
+  "w": 740,
+  "h": 720,
+  "brand": "kettlebird"
+ },
+ "straight-tuck-end": {
+  "w": 741,
+  "h": 720,
+  "brand": "sunnyhop"
+ },
+ "straight-tuck-mailer": {
+  "w": 1505,
+  "h": 720,
+  "brand": "kettlebird"
+ },
+ "swing-tag": {
+  "w": 565,
+  "h": 720,
+  "brand": "leafloom"
+ },
+ "takeaway-box": {
+  "w": 1206,
+  "h": 720,
+  "brand": "bunderbolt"
+ },
+ "takeout-pail": {
+  "w": 1027,
+  "h": 720,
+  "brand": "kettlebird"
+ },
+ "tamper-evident-carton": {
+  "w": 688,
+  "h": 720,
+  "brand": "dewlit"
+ },
+ "tea-sachet": {
+  "w": 1181,
+  "h": 720,
+  "brand": "leafloom"
+ },
+ "telescope-box": {
+  "w": 1720,
+  "h": 720,
+  "brand": "dalla-nakhla"
+ },
+ "tent-card": {
+  "w": 901,
+  "h": 720,
+  "brand": "pulp-parade"
+ },
+ "tissue-box": {
+  "w": 1380,
+  "h": 720,
+  "brand": "leafloom"
+ },
+ "tri-fold-card": {
+  "w": 935,
+  "h": 720,
+  "brand": "dewlit"
+ },
+ "tri-sleeve": {
+  "w": 943,
+  "h": 720,
+  "brand": "leafloom"
+ },
+ "triangle-carton": {
+  "w": 1421,
+  "h": 720,
+  "brand": "dalla-nakhla"
+ },
+ "triangle-tray": {
+  "w": 1466,
+  "h": 720,
+  "brand": "dalla-nakhla"
+ },
+ "tuck-top-carton": {
+  "w": 785,
+  "h": 720,
+  "brand": "selvane"
+ },
+ "two-piece-mailer": {
+  "w": 1383,
+  "h": 720,
+  "brand": "wagglewood"
+ },
+ "two-piece-shipper": {
+  "w": 1309,
+  "h": 720,
+  "brand": "crust-comet"
+ },
+ "two-piece-tray": {
+  "w": 1660,
+  "h": 720,
+  "brand": "dalla-nakhla"
+ },
+ "vial-label": {
+  "w": 652,
+  "h": 720,
+  "brand": "mendlo"
+ },
+ "window-carton": {
+  "w": 733,
+  "h": 720,
+  "brand": "dalla-nakhla"
+ },
+ "wine-bag": {
+  "w": 593,
+  "h": 720,
+  "brand": "pulp-parade"
+ },
+ "wine-carton": {
+  "w": 571,
+  "h": 720,
+  "brand": "kettlebird"
+ },
+ "wine-labels": {
+  "w": 498,
+  "h": 720,
+  "brand": "dalla-nakhla"
+ },
+ "wing-mailer": {
+  "w": 1366,
+  "h": 720,
+  "brand": "bunderbolt"
+ },
+ "wrap-around-blank": {
+  "w": 948,
+  "h": 720,
+  "brand": "wagglewood"
+ }
+}

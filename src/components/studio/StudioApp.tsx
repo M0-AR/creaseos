@@ -7,6 +7,7 @@ import {
   CATEGORY_LABELS,
   STRUCTURES,
   boardsFor,
+  dielineToCf2,
   dielineToDxf,
   dielineToPdf,
   dielineToSvg,
@@ -69,6 +70,7 @@ import {
   type ProjectHandoff,
 } from "@/lib/tools/handoff";
 import { buildHandoffPdf } from "@/lib/tools/handoffPdf";
+import { jdfTicket, xjdfTicket } from "@/lib/tools/jobTicket";
 import { PRESS_SHEETS, layoutBlank, sheetsNeeded, type SheetSpec } from "@/lib/tools/nesting";
 import { createZip } from "@/lib/tools/zip";
 import {
@@ -86,6 +88,7 @@ import { blankTint, buildPrintSvg, safeFileName } from "@/lib/client/printSvg";
 import { buildLayoutSvg, printSvgToPdf } from "@/lib/client/printOutputs";
 import { APP_BASE_PATH } from "@/lib/client/navigation";
 import { exportDielineGlb } from "@/lib/client/glb";
+import { BRANDS, dressDieline, getBrand, pickBrand } from "@/lib/art";
 import { defaultProjectName } from "@/lib/i18n/ar";
 import { readStoredLanguage } from "@/lib/i18n/language";
 import LayerInspector from "./LayerInspector";
@@ -229,6 +232,8 @@ export default function StudioApp() {
   const [batchText, setBatchText] = useState(SAMPLE_BATCH);
   const [batchReport, setBatchReport] = useState<string | null>(null);
   const [shareUrl, setShareUrl] = useState<string | null>(null);
+  const [brandPick, setBrandPick] = useState("");
+  const [brandUndo, setBrandUndo] = useState<ArtworkLayer[] | null>(null);
 
   const imageInputRef = useRef<HTMLInputElement>(null);
   const importInputRef = useRef<HTMLInputElement>(null);
@@ -504,6 +509,26 @@ export default function StudioApp() {
     setSelectedId(null);
   }
 
+  // Sample brands: replace the layers with a dressed design; the previous layers can be brought back once.
+  const suggestedBrand = pickBrand(structure);
+  const chosenBrand = getBrand(brandPick) ?? suggestedBrand;
+
+  function applyBrand() {
+    if (!dieline || !project) return;
+    setBrandUndo(project.layers);
+    commit({ layers: dressDieline(dieline, chosenBrand) });
+    setSelectedId(null);
+    setNotice("Sample brand applied to every panel.");
+  }
+
+  function undoBrand() {
+    if (!brandUndo) return;
+    commit({ layers: brandUndo });
+    setBrandUndo(null);
+    setSelectedId(null);
+    setNotice("Your previous layers are back.");
+  }
+
   function changeDim(key: keyof Dims, value: string) {
     const v = Number.parseFloat(value);
     if (!Number.isFinite(v)) return;
@@ -665,6 +690,15 @@ export default function StudioApp() {
     setNotice("Production handoff report downloaded.");
   }
 
+  function downloadJobTicket(format: "xjdf" | "jdf") {
+    if (!dieline || !project) return;
+    const base = safeFileName(project.name);
+    const input = { project, dieline, dieFile: `${base}-dieline.cf2` };
+    if (format === "xjdf") downloadText(xjdfTicket(input), `${base}.xjdf`, "application/vnd.cip4-xjdf+xml");
+    else downloadText(jdfTicket(input), `${base}.jdf`, "application/vnd.cip4-jdf+xml");
+    setNotice("Job ticket downloaded. Send it with the CF2 die file.");
+  }
+
   async function exportHandoffPdf() {
     if (!dieline || !project) return;
     setBusy("handoff-pdf");
@@ -741,6 +775,8 @@ export default function StudioApp() {
         "",
         "Files:",
         "- dieline.svg / dieline.dxf — flat dieline (cut red, crease blue)",
+        "- dieline.cf2 — CF2 die file for the die maker (1 cut, 2 crease, 3 perforation, 4 partial cut, 41 tear)",
+        "- job.xjdf / job.jdf — CIP4 XJDF 2.2 and JDF 1.8 job tickets that point at dieline.cf2",
         "- print.svg / artwork.png / proof.pdf — artwork proof in page order",
         "- handoff.txt — production handoff report (targets, checks, prepress checklist)",
         "- layout.svg — press sheet layout",
@@ -751,6 +787,9 @@ export default function StudioApp() {
       const entries = [
         { name: "dieline.svg", data: dielineToSvg(dieline) },
         { name: "dieline.dxf", data: dielineToDxf(dieline) },
+        { name: "dieline.cf2", data: dielineToCf2(dieline) },
+        { name: "job.xjdf", data: xjdfTicket({ project, dieline, dieFile: "dieline.cf2" }) },
+        { name: "job.jdf", data: jdfTicket({ project, dieline, dieFile: "dieline.cf2" }) },
         { name: "print.svg", data: built.svg },
         { name: "artwork.png", data: pngBytes },
         { name: "proof.pdf", data: pdfBytes },
@@ -1014,6 +1053,36 @@ export default function StudioApp() {
                   ))}
                 </select>
               </label>
+            </div>
+
+            <div className={CARD}>
+              <h2 className="text-xs font-semibold uppercase tracking-wide text-muted">Sample brands</h2>
+              <label className={`${LABEL} mt-2`} htmlFor="studio-brand">
+                Brand
+                <select id="studio-brand" value={brandPick} onChange={(e) => setBrandPick(e.target.value)} className={INPUT}>
+                  <option value="">{`Best match · ${suggestedBrand.name}`}</option>
+                  {BRANDS.map((b) => (
+                    <option key={b.id} value={b.id}>
+                      {`${b.name} · ${b.industry}`}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <p className="mt-2 text-xs font-medium text-ink">{chosenBrand.industry}</p>
+              <p className="text-[11px] leading-relaxed text-muted">{chosenBrand.tagline}</p>
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                <button type="button" onClick={applyBrand} disabled={!dieline} className={BTN_DARK}>
+                  Dress all panels
+                </button>
+                {brandUndo ? (
+                  <button type="button" onClick={undoBrand} className={BTN}>
+                    Undo
+                  </button>
+                ) : null}
+              </div>
+              <p className="mt-2 text-[11px] leading-relaxed text-muted">
+                Replaces the current layers with artwork for an invented brand. Every piece stays editable.
+              </p>
             </div>
 
             <div className={CARD}>
@@ -1797,7 +1866,17 @@ export default function StudioApp() {
                   <button type="button" disabled={busy === "handoff-pdf"} onClick={exportHandoffPdf} className={BTN}>
                     {busy === "handoff-pdf" ? "Building…" : "Handoff report (.pdf)"}
                   </button>
+                  <button type="button" onClick={() => downloadJobTicket("xjdf")} className={BTN}>
+                    Job ticket (XJDF 2.2)
+                  </button>
+                  <button type="button" onClick={() => downloadJobTicket("jdf")} className={BTN}>
+                    Job ticket (JDF 1.8)
+                  </button>
                 </div>
+                <p className="mt-2 text-[11px] leading-relaxed text-muted">
+                  The job tickets carry the name, quantity, size, structure code, board, print condition and these
+                  handoff details for the printer&apos;s workflow, and point at the CF2 die file.
+                </p>
                 <details className="mt-3 rounded-xl border border-line bg-paper p-3">
                   <summary className="cursor-pointer text-xs font-semibold text-ink">Preview report</summary>
                   <pre className="mt-2 max-h-80 overflow-auto whitespace-pre-wrap break-words font-mono text-[10px] leading-relaxed text-ink">
@@ -1821,6 +1900,9 @@ export default function StudioApp() {
               The flat structure with cut and crease layers at true size. DXF uses CUT and CREASE layers; PDF includes the
               specification header.
             </p>
+            <p className="mt-1 text-[11px] leading-relaxed text-muted">
+              CF2 is the plain-text die file that die makers and sample tables read.
+            </p>
             <div className="mt-3 flex flex-wrap gap-2">
               <button
                 type="button"
@@ -1843,6 +1925,17 @@ export default function StudioApp() {
                 className={BTN}
               >
                 Dieline DXF
+              </button>
+              <button
+                type="button"
+                disabled={!dieline}
+                onClick={() =>
+                  dieline &&
+                  downloadText(dielineToCf2(dieline), `${safeFileName(project.name)}-dieline.cf2`, "application/octet-stream")
+                }
+                className={BTN}
+              >
+                Dieline CF2
               </button>
               <button type="button" disabled={!dieline || busy === "dieline-pdf"} onClick={exportDielinePdf} className={BTN}>
                 {busy === "dieline-pdf" ? "Building…" : "Dieline PDF"}
@@ -1878,6 +1971,9 @@ export default function StudioApp() {
             <p className="mt-2 text-[11px] leading-relaxed text-muted">
               The proof pack bundles dieline SVG/DXF, print SVG, artwork PNG, proof PDF, handoff.txt, sheet layout, the
               editable project file and a README.
+            </p>
+            <p className="mt-1 text-[11px] leading-relaxed text-muted">
+              It also holds the CF2 die file and the XJDF and JDF job tickets.
             </p>
           </div>
 

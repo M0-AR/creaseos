@@ -5,3 +5,6 @@ export * from "./structures";
 export * from "./fold";
 export * from "./svg";
 export * from "./exports";
+export * from "./verify";
+export * from "./presets";
+export type { ContainerSpec } from "./container";

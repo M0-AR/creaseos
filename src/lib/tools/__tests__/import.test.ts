@@ -11,6 +11,7 @@ import {
   parseSvg,
   unitScale,
 } from "../import";
+import { defaultDieline, dielineToDxf, dielineToSvg, getStructure } from "../../engine";
 
 type Pair = [number | string, number | string];
 
@@ -663,3 +664,30 @@ function area(ring: [number, number][]): number {
   }
   return s / 2;
 }
+
+describe("round trip: CreaseOS export → import", () => {
+  it("reads the ISO 19593-1 layer names CreaseOS writes", () => {
+    expect(guessRole("Cutting")).toBe("cut");
+    expect(guessRole("Creasing")).toBe("crease");
+    expect(guessRole("REVERSE_CREASE")).toBe("crease");
+    expect(guessRole("PARTIAL_CUT")).toBe("crease");
+    expect(guessRole("PERFORATION")).toBe("perf");
+    expect(guessRole("TEAR")).toBe("perf");
+  });
+
+  it.each(["reverse-tuck-end", "mailer-box", "shipping-box", "gable-top-carton", "tamper-evident-carton"])(
+    "%s comes back with its creases and a closed outline",
+    (id) => {
+      const d = defaultDieline(getStructure(id)!);
+      for (const [name, text] of [
+        [`${id}.svg`, dielineToSvg(d)],
+        [`${id}.dxf`, dielineToDxf(d)],
+      ] as const) {
+        const result = importDieline(name, text, { units: "auto" });
+        expect(result.issues.filter((i) => i.level === "error"), name).toEqual([]);
+        expect(result.creases.length, name).toBe(d.creases.length);
+        expect(result.outline.length, name).toBeGreaterThanOrEqual(1);
+      }
+    },
+  );
+});

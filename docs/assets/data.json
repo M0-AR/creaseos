@@ -2,18 +2,18 @@
   "product": "CreaseOS",
   "generatedFrom": "packaging geometry engine",
   "counts": {
-    "structures": 100,
-    "families": 13,
-    "boards": 30,
+    "structures": 156,
+    "families": 14,
+    "boards": 32,
     "tools": 9,
     "exportFormats": 3,
-    "totalCategories": 14
+    "totalCategories": 15
   },
   "categories": [
     {
       "id": "tuck",
       "label": "Tuck-end cartons",
-      "count": 6
+      "count": 21
     },
     {
       "id": "sleeve",
@@ -28,22 +28,22 @@
     {
       "id": "shipping",
       "label": "Shipping boxes",
-      "count": 7
+      "count": 17
     },
     {
       "id": "tray",
       "label": "Trays & two-piece",
-      "count": 16
+      "count": 18
     },
     {
       "id": "display",
       "label": "Display & retail",
-      "count": 6
+      "count": 7
     },
     {
       "id": "food",
       "label": "Food & bakery",
-      "count": 10
+      "count": 17
     },
     {
       "id": "bag",
@@ -53,12 +53,12 @@
     {
       "id": "card",
       "label": "Cards & flat print",
-      "count": 10
+      "count": 11
     },
     {
       "id": "rigid",
       "label": "Rigid-style boxes",
-      "count": 5
+      "count": 7
     },
     {
       "id": "carrier",
@@ -73,7 +73,12 @@
     {
       "id": "folder",
       "label": "Folders & wallets",
-      "count": 4
+      "count": 5
+    },
+    {
+      "id": "container",
+      "label": "Labels & containers",
+      "count": 17
     }
   ],
   "structures": [
@@ -3362,6 +3367,1810 @@
         "b-flute",
         "kraft-350"
       ]
+    },
+    {
+      "id": "crash-lock-bottom",
+      "name": "Crash-lock bottom carton",
+      "code": "ECMA A60.20.00.03",
+      "category": "tuck",
+      "blurb": "Pre-glued crash-lock (auto) bottom with a tuck top: 45° glue triangles pull the base open when the flat sleeve is squared, for fast hand or machine packing in pharma, cosmetics and retail.",
+      "defaults": {
+        "L": 80,
+        "W": 50,
+        "H": 120
+      },
+      "ranges": {
+        "L": [
+          30,
+          300
+        ],
+        "W": [
+          20,
+          200
+        ],
+        "H": [
+          40,
+          400
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "c1s-350",
+        "kraft-350",
+        "e-flute-white"
+      ]
+    },
+    {
+      "id": "snap-lock-bottom",
+      "name": "Snap-lock 1-2-3 bottom carton",
+      "code": "ECMA A55.20.01.03",
+      "category": "tuck",
+      "blurb": "Tuck-top carton with a 1-2-3 snap-lock bottom: side flaps, then a slotted back panel, then a front tongue that snaps in, giving a strong base without glue for heavier retail goods.",
+      "defaults": {
+        "L": 80,
+        "W": 50,
+        "H": 120
+      },
+      "ranges": {
+        "L": [
+          30,
+          300
+        ],
+        "W": [
+          20,
+          200
+        ],
+        "H": [
+          40,
+          400
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "c1s-350",
+        "kraft-350",
+        "e-flute-white"
+      ]
+    },
+    {
+      "id": "hang-tab-carton",
+      "name": "Hang-tab tuck carton",
+      "code": "DM-CTN-01",
+      "category": "tuck",
+      "blurb": "Tuck-end carton whose back wall runs up into a double-thickness hang tab with a 32 × 10 mm euro slot, for peg-hook display of toys, cosmetics and hardware.",
+      "defaults": {
+        "L": 90,
+        "W": 30,
+        "H": 150
+      },
+      "ranges": {
+        "L": [
+          45,
+          250
+        ],
+        "W": [
+          15,
+          120
+        ],
+        "H": [
+          60,
+          350
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "c1s-350",
+        "kraft-350"
+      ]
+    },
+    {
+      "id": "window-carton",
+      "name": "Window carton",
+      "code": "DM-CTN-02",
+      "category": "tuck",
+      "blurb": "Reverse tuck end carton with a die-cut window in the front wall, kept 15 mm clear of the creases, for showing cosmetics, toys and food through a PET film patch.",
+      "defaults": {
+        "L": 90,
+        "W": 50,
+        "H": 150
+      },
+      "ranges": {
+        "L": [
+          20,
+          400
+        ],
+        "W": [
+          12,
+          300
+        ],
+        "H": [
+          20,
+          500
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "c1s-350",
+        "kraft-350"
+      ]
+    },
+    {
+      "id": "playing-card-box",
+      "name": "Playing-card tuck box",
+      "code": "DM-CTN-03",
+      "category": "tuck",
+      "blurb": "Reverse tuck box sized from the card and deck thickness, with a half-moon thumb notch on the front at the tuck end, for poker, bridge and tarot decks and game cards.",
+      "defaults": {
+        "L": 63,
+        "W": 22,
+        "H": 88
+      },
+      "ranges": {
+        "L": [
+          40,
+          130
+        ],
+        "W": [
+          8,
+          70
+        ],
+        "H": [
+          50,
+          180
+        ]
+      },
+      "boards": [
+        "sbs-300",
+        "sbs-350",
+        "c1s-350",
+        "sbs-250",
+        "metallized-350"
+      ]
+    },
+    {
+      "id": "flip-top-carton",
+      "name": "Hinge-lid flip-top carton",
+      "code": "DM-CTN-04",
+      "category": "tuck",
+      "blurb": "Hinge-lid pack whose lid swings open on a crease across the back over a separate glued-in inner collar, as used for mints, cards and cigarette-style packs.",
+      "defaults": {
+        "L": 56,
+        "W": 22,
+        "H": 88
+      },
+      "ranges": {
+        "L": [
+          30,
+          150
+        ],
+        "W": [
+          12,
+          60
+        ],
+        "H": [
+          40,
+          200
+        ]
+      },
+      "boards": [
+        "sbs-300",
+        "sbs-350",
+        "fbb-350",
+        "c1s-350",
+        "metallized-350"
+      ]
+    },
+    {
+      "id": "tamper-evident-carton",
+      "name": "Tamper-evident pharma carton",
+      "code": "DM-CTN-05",
+      "category": "tuck",
+      "blurb": "Straight tuck pharma carton whose ends are glue-sealed tucks on perforated hinges with a tear tab, so opening leaves visible evidence; carries the Braille name and the DataMatrix code under the EU FMD.",
+      "defaults": {
+        "L": 60,
+        "W": 22,
+        "H": 110
+      },
+      "ranges": {
+        "L": [
+          25,
+          250
+        ],
+        "W": [
+          12,
+          150
+        ],
+        "H": [
+          40,
+          300
+        ]
+      },
+      "boards": [
+        "sbs-300",
+        "sbs-350",
+        "fbb-350",
+        "sbs-250"
+      ]
+    },
+    {
+      "id": "hexagon-carton",
+      "name": "Hexagonal tuck carton",
+      "code": "DM-SHP-01",
+      "category": "tuck",
+      "blurb": "Six-sided folding carton with tuck-in hexagonal lids and a glued side seam, used for perfume, candles and gift packs.",
+      "defaults": {
+        "L": 70,
+        "W": 16,
+        "H": 120
+      },
+      "ranges": {
+        "L": [
+          30,
+          200
+        ],
+        "W": [
+          8,
+          30
+        ],
+        "H": [
+          40,
+          350
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "metallized-350",
+        "c1s-350",
+        "kraft-350"
+      ]
+    },
+    {
+      "id": "octagon-carton",
+      "name": "Octagonal tuck carton",
+      "code": "DM-SHP-02",
+      "category": "tuck",
+      "blurb": "Eight-sided folding carton with tuck-in octagonal lids and a glued side seam for perfume, candles and premium gifts.",
+      "defaults": {
+        "L": 80,
+        "W": 16,
+        "H": 120
+      },
+      "ranges": {
+        "L": [
+          30,
+          200
+        ],
+        "W": [
+          8,
+          30
+        ],
+        "H": [
+          40,
+          350
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "metallized-350",
+        "c1s-350",
+        "kraft-350"
+      ]
+    },
+    {
+      "id": "triangle-carton",
+      "name": "Triangular prism carton",
+      "code": "DM-SHP-03",
+      "category": "tuck",
+      "blurb": "Three-sided bar pack with triangular tuck-in end lids, like a chocolate-bar carton, for confectionery and gifts.",
+      "defaults": {
+        "L": 200,
+        "W": 36,
+        "H": 31
+      },
+      "ranges": {
+        "L": [
+          60,
+          400
+        ],
+        "W": [
+          20,
+          100
+        ],
+        "H": [
+          15,
+          90
+        ]
+      },
+      "boards": [
+        "sbs-300",
+        "fbb-350",
+        "sbs-350",
+        "kraft-350",
+        "metallized-350"
+      ]
+    },
+    {
+      "id": "pillow-box",
+      "name": "Pillow box",
+      "code": "ECMA F70.01.00.00",
+      "category": "tuck",
+      "blurb": "Curved-end pillow pack with a glued side seam and lens-shaped end flaps for cosmetics, jewellery and favours.",
+      "defaults": {
+        "L": 160,
+        "W": 100,
+        "H": 20
+      },
+      "ranges": {
+        "L": [
+          60,
+          400
+        ],
+        "W": [
+          40,
+          300
+        ],
+        "H": [
+          4,
+          60
+        ]
+      },
+      "boards": [
+        "sbs-300",
+        "c1s-350",
+        "kraft-350",
+        "metallized-350",
+        "sbs-250"
+      ]
+    },
+    {
+      "id": "perfume-carton",
+      "name": "Perfume carton with neck insert",
+      "code": "DM-SHP-05",
+      "category": "tuck",
+      "blurb": "Reverse tuck perfume carton with a separate die-cut insert whose round hole holds the bottle neck in place.",
+      "defaults": {
+        "L": 60,
+        "W": 60,
+        "H": 140
+      },
+      "ranges": {
+        "L": [
+          40,
+          150
+        ],
+        "W": [
+          40,
+          150
+        ],
+        "H": [
+          80,
+          300
+        ]
+      },
+      "boards": [
+        "fbb-400",
+        "sbs-400",
+        "metallized-350",
+        "fbb-450",
+        "c1s-350"
+      ]
+    },
+    {
+      "id": "wine-carton",
+      "name": "Wine carton with neck insert",
+      "code": "DM-SHP-06",
+      "category": "tuck",
+      "blurb": "Tall single-bottle wine carton with a crash-lock bottom, tuck top and a neck-holding insert for 750 ml bottles.",
+      "defaults": {
+        "L": 90,
+        "W": 90,
+        "H": 330
+      },
+      "ranges": {
+        "L": [
+          70,
+          120
+        ],
+        "W": [
+          70,
+          120
+        ],
+        "H": [
+          250,
+          400
+        ]
+      },
+      "boards": [
+        "fbb-450",
+        "f-flute",
+        "e-flute-white",
+        "kraft-450",
+        "e-flute-kraft"
+      ]
+    },
+    {
+      "id": "tissue-box",
+      "name": "Tissue dispenser carton",
+      "code": "DM-SHP-07",
+      "category": "tuck",
+      "blurb": "Closed tissue carton with glued ends and a perforated oval tear-out with a centre slit in the top panel.",
+      "defaults": {
+        "L": 240,
+        "W": 120,
+        "H": 60
+      },
+      "ranges": {
+        "L": [
+          120,
+          320
+        ],
+        "W": [
+          80,
+          160
+        ],
+        "H": [
+          40,
+          140
+        ]
+      },
+      "boards": [
+        "fbb-350",
+        "sbs-300",
+        "recycled-400",
+        "cub-400",
+        "kraft-350"
+      ]
+    },
+    {
+      "id": "dispenser-carton",
+      "name": "Tear-off dispenser carton",
+      "code": "DM-SHP-08",
+      "category": "tuck",
+      "blurb": "Reverse tuck carton whose front top tears off along a perforated U to dispense tea bags, sachets or gloves.",
+      "defaults": {
+        "L": 130,
+        "W": 70,
+        "H": 80
+      },
+      "ranges": {
+        "L": [
+          60,
+          300
+        ],
+        "W": [
+          40,
+          150
+        ],
+        "H": [
+          60,
+          250
+        ]
+      },
+      "boards": [
+        "fbb-350",
+        "sbs-300",
+        "recycled-400",
+        "cub-400",
+        "kraft-350"
+      ]
+    },
+    {
+      "id": "gable-top-carton",
+      "name": "Gable-top carton",
+      "code": "ECMA A10.75",
+      "category": "food",
+      "blurb": "Pure-Pak style milk and juice carton with a sealed gable roof, inward-folding gussets, a top sealing fin and a flat sealed bottom.",
+      "defaults": {
+        "L": 70,
+        "W": 70,
+        "H": 210
+      },
+      "ranges": {
+        "L": [
+          40,
+          120
+        ],
+        "W": [
+          40,
+          120
+        ],
+        "H": [
+          40,
+          320
+        ]
+      },
+      "boards": [
+        "lpb-315",
+        "cupstock-280",
+        "sbs-300",
+        "sbs-350"
+      ]
+    },
+    {
+      "id": "fries-scoop",
+      "name": "French-fries scoop",
+      "code": "DM-FDS-01",
+      "category": "food",
+      "blurb": "Flat-folded fries scoop with a high back, a low scooped front and glued side gussets that pop open for serving.",
+      "defaults": {
+        "L": 95,
+        "W": 35,
+        "H": 120
+      },
+      "ranges": {
+        "L": [
+          50,
+          180
+        ],
+        "W": [
+          15,
+          70
+        ],
+        "H": [
+          60,
+          220
+        ]
+      },
+      "boards": [
+        "sbs-300",
+        "cupstock-280",
+        "kraft-350",
+        "sbs-350"
+      ]
+    },
+    {
+      "id": "takeout-pail",
+      "name": "Take-out pail",
+      "code": "DM-FDS-02",
+      "category": "food",
+      "blurb": "Chinese take-out oyster pail: tapered square pail with folded corner gussets and four interlocking lid flaps (wire handle not included).",
+      "defaults": {
+        "L": 75,
+        "W": 60,
+        "H": 90
+      },
+      "ranges": {
+        "L": [
+          40,
+          160
+        ],
+        "W": [
+          40,
+          140
+        ],
+        "H": [
+          50,
+          160
+        ]
+      },
+      "boards": [
+        "cupstock-280",
+        "sbs-300",
+        "sbs-350",
+        "kraft-350"
+      ]
+    },
+    {
+      "id": "popcorn-box",
+      "name": "Popcorn box",
+      "code": "DM-FDS-03",
+      "category": "food",
+      "blurb": "Tall open popcorn box whose walls flare out towards the top, with a tuck bottom, for cinemas and events.",
+      "defaults": {
+        "L": 75,
+        "W": 50,
+        "H": 180
+      },
+      "ranges": {
+        "L": [
+          40,
+          200
+        ],
+        "W": [
+          30,
+          150
+        ],
+        "H": [
+          80,
+          350
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "sbs-300",
+        "kraft-350",
+        "fbb-400"
+      ]
+    },
+    {
+      "id": "sandwich-wedge",
+      "name": "Sandwich wedge pack",
+      "code": "DM-FDS-04",
+      "category": "food",
+      "blurb": "Triangular sandwich wedge carton with a window on the slope to show the cut face, for grab-and-go sandwiches.",
+      "defaults": {
+        "L": 70,
+        "W": 125,
+        "H": 125
+      },
+      "ranges": {
+        "L": [
+          45,
+          140
+        ],
+        "W": [
+          60,
+          200
+        ],
+        "H": [
+          60,
+          200
+        ]
+      },
+      "boards": [
+        "sbs-300",
+        "kraft-350",
+        "fbb-350",
+        "cub-400"
+      ]
+    },
+    {
+      "id": "paper-cup",
+      "name": "Paper cup",
+      "code": "DM-FDS-05",
+      "category": "food",
+      "blurb": "Flat side-wall sector of a paper cup, worked out from its top and bottom diameters and height, with a separate bottom disc.",
+      "defaults": {
+        "L": 80,
+        "W": 56,
+        "H": 93
+      },
+      "ranges": {
+        "L": [
+          40,
+          120
+        ],
+        "W": [
+          30,
+          100
+        ],
+        "H": [
+          30,
+          200
+        ]
+      },
+      "boards": [
+        "cupstock-280",
+        "lpb-315",
+        "sbs-300"
+      ]
+    },
+    {
+      "id": "cone-sleeve",
+      "name": "Cone sleeve",
+      "code": "DM-FDS-06",
+      "category": "food",
+      "blurb": "Cone-shaped sleeve for ice-cream and snack cones, cut as a flat sector with a glued seam and a tear line near the top.",
+      "defaults": {
+        "L": 70,
+        "W": 12,
+        "H": 110
+      },
+      "ranges": {
+        "L": [
+          40,
+          120
+        ],
+        "W": [
+          4,
+          40
+        ],
+        "H": [
+          50,
+          220
+        ]
+      },
+      "boards": [
+        "sbs-250",
+        "cupstock-280",
+        "metallized-350",
+        "sbs-300"
+      ]
+    },
+    {
+      "id": "center-special-container",
+      "name": "Centre special slotted container",
+      "code": "FEFCO 0204",
+      "category": "shipping",
+      "blurb": "Slotted shipping case whose long and short flaps all meet in the centre, giving a double-thickness top and bottom.",
+      "defaults": {
+        "L": 300,
+        "W": 200,
+        "H": 150
+      },
+      "ranges": {
+        "L": [
+          100,
+          1200
+        ],
+        "W": [
+          80,
+          900
+        ],
+        "H": [
+          40,
+          900
+        ]
+      },
+      "boards": [
+        "b-flute",
+        "c-flute",
+        "bc-flute",
+        "e-flute-kraft",
+        "eb-flute"
+      ]
+    },
+    {
+      "id": "fefco-0711",
+      "name": "Crash-lock bottom box with flap top",
+      "code": "FEFCO 0711",
+      "category": "shipping",
+      "blurb": "Ready-glued corrugated box whose crash-lock bottom snaps square on opening, closed on top with four slotted flaps.",
+      "defaults": {
+        "L": 300,
+        "W": 200,
+        "H": 200
+      },
+      "ranges": {
+        "L": [
+          120,
+          800
+        ],
+        "W": [
+          80,
+          500
+        ],
+        "H": [
+          60,
+          800
+        ]
+      },
+      "boards": [
+        "b-flute",
+        "c-flute",
+        "bc-flute",
+        "e-flute-kraft",
+        "eb-flute"
+      ]
+    },
+    {
+      "id": "fefco-0713",
+      "name": "Crash-lock bottom box with tuck lid",
+      "code": "FEFCO 0713",
+      "category": "shipping",
+      "blurb": "Ready-glued corrugated box with a crash-lock bottom and a hinged tuck-in lid, used for e-commerce and retail shippers.",
+      "defaults": {
+        "L": 300,
+        "W": 200,
+        "H": 150
+      },
+      "ranges": {
+        "L": [
+          120,
+          800
+        ],
+        "W": [
+          80,
+          500
+        ],
+        "H": [
+          60,
+          800
+        ]
+      },
+      "boards": [
+        "e-flute-kraft",
+        "b-flute",
+        "e-flute-white",
+        "c-flute",
+        "eb-flute"
+      ]
+    },
+    {
+      "id": "wrap-around-blank",
+      "name": "Wrap-around case",
+      "code": "FEFCO 0406",
+      "category": "shipping",
+      "blurb": "One-piece wrap-around blank folded tightly round bottles, cans or books on the packing line and glued at the joint.",
+      "defaults": {
+        "L": 300,
+        "W": 200,
+        "H": 250
+      },
+      "ranges": {
+        "L": [
+          100,
+          800
+        ],
+        "W": [
+          60,
+          500
+        ],
+        "H": [
+          60,
+          600
+        ]
+      },
+      "boards": [
+        "b-flute",
+        "e-flute-kraft",
+        "c-flute",
+        "bc-flute"
+      ]
+    },
+    {
+      "id": "fefco-0409",
+      "name": "Five-panel wrap folder",
+      "code": "FEFCO 0409",
+      "category": "shipping",
+      "blurb": "Five-panel corrugated folder that wraps a book or flat product, with end walls from the base and a tuck-in lid.",
+      "defaults": {
+        "L": 300,
+        "W": 220,
+        "H": 60
+      },
+      "ranges": {
+        "L": [
+          100,
+          600
+        ],
+        "W": [
+          80,
+          450
+        ],
+        "H": [
+          20,
+          200
+        ]
+      },
+      "boards": [
+        "e-flute-kraft",
+        "b-flute",
+        "e-flute-white",
+        "f-flute-kraft",
+        "c-flute"
+      ]
+    },
+    {
+      "id": "partition-set",
+      "name": "Slotted partition set (12 cells)",
+      "code": "DM-COR-01",
+      "category": "shipping",
+      "blurb": "Interlocking corrugated partition strips that slot together into twelve cells to separate bottles, jars or parts in a case.",
+      "defaults": {
+        "L": 400,
+        "W": 300,
+        "H": 150
+      },
+      "ranges": {
+        "L": [
+          120,
+          800
+        ],
+        "W": [
+          90,
+          600
+        ],
+        "H": [
+          50,
+          400
+        ]
+      },
+      "boards": [
+        "b-flute",
+        "e-flute-kraft",
+        "c-flute",
+        "bc-flute"
+      ]
+    },
+    {
+      "id": "corrugated-pad",
+      "name": "Corrugated pad",
+      "code": "FEFCO 0900",
+      "category": "shipping",
+      "blurb": "Flat corrugated pad with clipped corners, used as a layer pad, divider sheet or top and bottom protection in a case.",
+      "defaults": {
+        "L": 400,
+        "W": 300,
+        "H": 5
+      },
+      "ranges": {
+        "L": [
+          50,
+          1600
+        ],
+        "W": [
+          50,
+          1200
+        ],
+        "H": [
+          1,
+          50
+        ]
+      },
+      "boards": [
+        "c-flute",
+        "b-flute",
+        "bc-flute",
+        "triple-wall"
+      ]
+    },
+    {
+      "id": "scored-pad",
+      "name": "Scored pad liner",
+      "code": "DM-COR-02",
+      "category": "shipping",
+      "blurb": "Corrugated pad scored along both long edges so its flanges stand up as a U-shaped liner or wall reinforcement.",
+      "defaults": {
+        "L": 400,
+        "W": 300,
+        "H": 60
+      },
+      "ranges": {
+        "L": [
+          100,
+          1200
+        ],
+        "W": [
+          50,
+          800
+        ],
+        "H": [
+          10,
+          300
+        ]
+      },
+      "boards": [
+        "b-flute",
+        "c-flute",
+        "e-flute-kraft",
+        "bc-flute"
+      ]
+    },
+    {
+      "id": "shelf-ready-tear-tray",
+      "name": "Shelf-ready tear-off tray",
+      "code": "DM-COR-03",
+      "category": "display",
+      "blurb": "Closed slotted shipper whose upper front, sides and lid tear off along a perforation, leaving a shelf-ready display tray.",
+      "defaults": {
+        "L": 400,
+        "W": 300,
+        "H": 250
+      },
+      "ranges": {
+        "L": [
+          200,
+          800
+        ],
+        "W": [
+          150,
+          600
+        ],
+        "H": [
+          120,
+          600
+        ]
+      },
+      "boards": [
+        "b-flute",
+        "e-flute-white",
+        "c-flute",
+        "eb-flute"
+      ]
+    },
+    {
+      "id": "produce-tray",
+      "name": "Produce tray with corner posts",
+      "code": "DM-COR-04",
+      "category": "tray",
+      "blurb": "Open corrugated fruit and vegetable tray with triangular corner posts for stacking, hand holes and ventilation holes.",
+      "defaults": {
+        "L": 400,
+        "W": 300,
+        "H": 150
+      },
+      "ranges": {
+        "L": [
+          300,
+          600
+        ],
+        "W": [
+          200,
+          400
+        ],
+        "H": [
+          80,
+          250
+        ]
+      },
+      "boards": [
+        "c-flute",
+        "b-flute",
+        "bc-flute",
+        "eb-flute"
+      ]
+    },
+    {
+      "id": "octabin",
+      "name": "Octabin bulk bin",
+      "code": "DM-COR-05",
+      "category": "shipping",
+      "blurb": "Eight-sided heavy-duty corrugated bulk bin body with a glued joint and folding bottom, sized for a pallet of granules or parts.",
+      "defaults": {
+        "L": 1100,
+        "W": 1100,
+        "H": 900
+      },
+      "ranges": {
+        "L": [
+          600,
+          1400
+        ],
+        "W": [
+          600,
+          1400
+        ],
+        "H": [
+          400,
+          1200
+        ]
+      },
+      "boards": [
+        "triple-wall",
+        "bc-flute",
+        "ab-flute"
+      ]
+    },
+    {
+      "id": "end-cap",
+      "name": "End caps (pair)",
+      "code": "DM-COR-06",
+      "category": "shipping",
+      "blurb": "Pair of glue-free die-cut corrugated end caps that fold into trays and slip over both ends of an appliance or furniture panel.",
+      "defaults": {
+        "L": 600,
+        "W": 150,
+        "H": 80
+      },
+      "ranges": {
+        "L": [
+          100,
+          1500
+        ],
+        "W": [
+          40,
+          600
+        ],
+        "H": [
+          30,
+          250
+        ]
+      },
+      "boards": [
+        "b-flute",
+        "c-flute",
+        "bc-flute",
+        "eb-flute"
+      ]
+    },
+    {
+      "id": "rigid-setup-box",
+      "name": "Rigid set-up box (core + wrap files)",
+      "code": "DM-RGD-01",
+      "category": "rigid",
+      "blurb": "Production files for a rigid lid-and-base gift box: V-grooved greyboard cores for base and lid plus the two wrap papers with 15 mm turn-ins.",
+      "defaults": {
+        "L": 200,
+        "W": 150,
+        "H": 60
+      },
+      "ranges": {
+        "L": [
+          40,
+          500
+        ],
+        "W": [
+          40,
+          400
+        ],
+        "H": [
+          20,
+          200
+        ]
+      },
+      "boards": [
+        "rigid-2000",
+        "rigid-1500",
+        "rigid-1200"
+      ]
+    },
+    {
+      "id": "rigid-book-wrap",
+      "name": "Rigid magnetic book box (boards + wrap)",
+      "code": "DM-RGD-02",
+      "category": "rigid",
+      "blurb": "Production set for a book-style rigid box: V-grooved tray core, back, spine and front cover boards with hinge gaps, the case wrap and magnet pockets.",
+      "defaults": {
+        "L": 200,
+        "W": 260,
+        "H": 50
+      },
+      "ranges": {
+        "L": [
+          60,
+          400
+        ],
+        "W": [
+          60,
+          450
+        ],
+        "H": [
+          20,
+          150
+        ]
+      },
+      "boards": [
+        "rigid-2000",
+        "rigid-1500",
+        "rigid-1200"
+      ]
+    },
+    {
+      "id": "matchbox-ribbon",
+      "name": "Matchbox drawer with ribbon pull",
+      "code": "DM-RGD-03",
+      "category": "tray",
+      "blurb": "Two-piece matchbox: a glued sleeve and a slide-out drawer with corner flaps and a ribbon slot in its pull end, used for jewellery and gift sets.",
+      "defaults": {
+        "L": 110,
+        "W": 60,
+        "H": 20
+      },
+      "ranges": {
+        "L": [
+          30,
+          300
+        ],
+        "W": [
+          20,
+          200
+        ],
+        "H": [
+          10,
+          100
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "fbb-400",
+        "sbs-300",
+        "kraft-350",
+        "c1s-350"
+      ]
+    },
+    {
+      "id": "cd-wallet",
+      "name": "CD wallet",
+      "code": "DM-RGD-04",
+      "category": "folder",
+      "blurb": "Two-panel board wallet for a CD or DVD with a spine and a glued disc pocket with a die-cut thumb notch, used for music releases and data discs.",
+      "defaults": {
+        "L": 125,
+        "W": 125,
+        "H": 5
+      },
+      "ranges": {
+        "L": [
+          124,
+          200
+        ],
+        "W": [
+          124,
+          200
+        ],
+        "H": [
+          3,
+          11
+        ]
+      },
+      "boards": [
+        "fbb-400",
+        "sbs-350",
+        "sbs-400",
+        "kraft-350",
+        "c1s-350"
+      ]
+    },
+    {
+      "id": "blister-card",
+      "name": "Blister card",
+      "code": "ECMA F80",
+      "category": "card",
+      "blurb": "Flat heat-seal blister card with a die-cut opening for the plastic bubble and a euro hang slot, used for pegged retail items such as batteries and tools.",
+      "defaults": {
+        "L": 100,
+        "W": 160,
+        "H": 70
+      },
+      "ranges": {
+        "L": [
+          50,
+          250
+        ],
+        "W": [
+          80,
+          350
+        ],
+        "H": [
+          10,
+          250
+        ]
+      },
+      "boards": [
+        "sbs-350",
+        "c1s-350",
+        "fbb-400",
+        "sbs-400"
+      ]
+    },
+    {
+      "id": "can-sleeve",
+      "name": "Drink can sleeve",
+      "code": "DM-CON-01",
+      "category": "container",
+      "blurb": "Full-height shrink sleeve for an aluminium drink can, printed flat at the can's girth plus a solvent seam.",
+      "defaults": {
+        "L": 66,
+        "W": 104,
+        "H": 115
+      },
+      "ranges": {
+        "L": [
+          45,
+          90
+        ],
+        "W": [
+          20,
+          220
+        ],
+        "H": [
+          60,
+          230
+        ]
+      },
+      "boards": [
+        "metallized-350",
+        "sbs-250",
+        "c2s-300"
+      ]
+    },
+    {
+      "id": "bottle-wrap-label",
+      "name": "Bottle wrap-around label",
+      "code": "DM-CON-02",
+      "category": "container",
+      "blurb": "Wrap-around label for glass beer and soda bottles, one girth long plus a glued overlap, on the straight body.",
+      "defaults": {
+        "L": 62,
+        "W": 70,
+        "H": 230
+      },
+      "ranges": {
+        "L": [
+          40,
+          110
+        ],
+        "W": [
+          20,
+          160
+        ],
+        "H": [
+          120,
+          360
+        ]
+      },
+      "boards": [
+        "sbs-250",
+        "c2s-300",
+        "metallized-350",
+        "c1s-350"
+      ]
+    },
+    {
+      "id": "wine-labels",
+      "name": "Wine bottle labels",
+      "code": "DM-CON-03",
+      "category": "container",
+      "blurb": "Front label and crescent neck label for a 750 ml wine bottle; the neck label is cut to fit the sloping shoulder.",
+      "defaults": {
+        "L": 76,
+        "W": 110,
+        "H": 300
+      },
+      "ranges": {
+        "L": [
+          60,
+          110
+        ],
+        "W": [
+          40,
+          160
+        ],
+        "H": [
+          200,
+          380
+        ]
+      },
+      "boards": [
+        "sbs-250",
+        "c2s-300",
+        "metallized-350",
+        "c1s-350"
+      ]
+    },
+    {
+      "id": "jar-labels",
+      "name": "Jar label and lid label",
+      "code": "DM-CON-04",
+      "category": "container",
+      "blurb": "Wrap-around label for a glass food jar with a round label for the twist-off lid, for jams, honey and sauces.",
+      "defaults": {
+        "L": 72,
+        "W": 55,
+        "H": 95
+      },
+      "ranges": {
+        "L": [
+          40,
+          130
+        ],
+        "W": [
+          15,
+          150
+        ],
+        "H": [
+          40,
+          220
+        ]
+      },
+      "boards": [
+        "sbs-250",
+        "c2s-300",
+        "metallized-350",
+        "c1s-350"
+      ]
+    },
+    {
+      "id": "squeeze-tube",
+      "name": "Squeeze tube",
+      "code": "DM-CON-05",
+      "category": "container",
+      "blurb": "Print area of a laminate squeeze tube for creams and gels, with the side seam and the crimp seal at the end.",
+      "defaults": {
+        "L": 35,
+        "W": 5,
+        "H": 150
+      },
+      "ranges": {
+        "L": [
+          13,
+          60
+        ],
+        "W": [
+          3,
+          15
+        ],
+        "H": [
+          50,
+          250
+        ]
+      },
+      "boards": [
+        "metallized-350",
+        "sbs-250",
+        "c2s-300"
+      ]
+    },
+    {
+      "id": "stand-up-pouch",
+      "name": "Stand-up pouch",
+      "code": "DM-CON-06",
+      "category": "container",
+      "blurb": "Flexible stand-up pouch laid out flat: front and back webs with side and top seals, tear notches and a bottom gusset.",
+      "defaults": {
+        "L": 160,
+        "W": 90,
+        "H": 230
+      },
+      "ranges": {
+        "L": [
+          80,
+          300
+        ],
+        "W": [
+          30,
+          140
+        ],
+        "H": [
+          100,
+          400
+        ]
+      },
+      "boards": [
+        "metallized-350",
+        "sbs-250",
+        "c2s-300"
+      ]
+    },
+    {
+      "id": "pillow-pack",
+      "name": "Pillow pack flow wrap",
+      "code": "DM-CON-07",
+      "category": "container",
+      "blurb": "Flow-wrap film for snack bars, biscuits and sachets: one sheet with a back fin seal and crimped end seals.",
+      "defaults": {
+        "L": 45,
+        "W": 15,
+        "H": 140
+      },
+      "ranges": {
+        "L": [
+          20,
+          250
+        ],
+        "W": [
+          3,
+          80
+        ],
+        "H": [
+          40,
+          350
+        ]
+      },
+      "boards": [
+        "metallized-350",
+        "sbs-250",
+        "c2s-300"
+      ]
+    },
+    {
+      "id": "lip-balm-label",
+      "name": "Lip balm label",
+      "code": "DM-CON-08",
+      "category": "container",
+      "blurb": "Wrap-around label for lip balm tubes and other small cylinders such as glue sticks and roll-ons.",
+      "defaults": {
+        "L": 16,
+        "W": 46,
+        "H": 68
+      },
+      "ranges": {
+        "L": [
+          12,
+          30
+        ],
+        "W": [
+          10,
+          80
+        ],
+        "H": [
+          40,
+          110
+        ]
+      },
+      "boards": [
+        "sbs-250",
+        "c2s-300",
+        "metallized-350",
+        "c1s-350"
+      ]
+    },
+    {
+      "id": "candle-jar-wrap",
+      "name": "Candle jar wrap",
+      "code": "DM-CON-09",
+      "category": "container",
+      "blurb": "Wrap-around label for a glass candle tumbler, sized from the jar's diameter with a glued overlap.",
+      "defaults": {
+        "L": 80,
+        "W": 60,
+        "H": 90
+      },
+      "ranges": {
+        "L": [
+          50,
+          130
+        ],
+        "W": [
+          15,
+          150
+        ],
+        "H": [
+          50,
+          200
+        ]
+      },
+      "boards": [
+        "sbs-250",
+        "c2s-300",
+        "metallized-350",
+        "c1s-350"
+      ]
+    },
+    {
+      "id": "perfume-atomizer-label",
+      "name": "Perfume atomizer label",
+      "code": "DM-CON-10",
+      "category": "container",
+      "blurb": "Front label for a heavy glass perfume spray bottle with flat faces, a gold collar and an overcap.",
+      "defaults": {
+        "L": 56,
+        "W": 34,
+        "H": 95
+      },
+      "ranges": {
+        "L": [
+          30,
+          100
+        ],
+        "W": [
+          8,
+          90
+        ],
+        "H": [
+          50,
+          200
+        ]
+      },
+      "boards": [
+        "sbs-250",
+        "c2s-300",
+        "metallized-350",
+        "c1s-350"
+      ]
+    },
+    {
+      "id": "dropper-bottle-label",
+      "name": "Dropper bottle label",
+      "code": "DM-CON-11",
+      "category": "container",
+      "blurb": "Wrap-around label for an amber glass dropper bottle for serums and oils, below the pipette cap.",
+      "defaults": {
+        "L": 33,
+        "W": 38,
+        "H": 72
+      },
+      "ranges": {
+        "L": [
+          18,
+          60
+        ],
+        "W": [
+          8,
+          80
+        ],
+        "H": [
+          40,
+          150
+        ]
+      },
+      "boards": [
+        "sbs-250",
+        "c2s-300",
+        "metallized-350",
+        "c1s-350"
+      ]
+    },
+    {
+      "id": "square-jar-label",
+      "name": "Square jar label",
+      "code": "DM-CON-12",
+      "category": "container",
+      "blurb": "Wrap-around label for a square glass jar: it runs flat across the four faces and round the corners.",
+      "defaults": {
+        "L": 66,
+        "W": 55,
+        "H": 105
+      },
+      "ranges": {
+        "L": [
+          40,
+          130
+        ],
+        "W": [
+          15,
+          150
+        ],
+        "H": [
+          50,
+          220
+        ]
+      },
+      "boards": [
+        "sbs-250",
+        "c2s-300",
+        "metallized-350",
+        "c1s-350"
+      ]
+    },
+    {
+      "id": "hex-jar-label",
+      "name": "Hexagonal jar label",
+      "code": "DM-CON-13",
+      "category": "container",
+      "blurb": "Wrap-around label for a six-sided glass jar for honey and preserves, one perimeter long plus an overlap.",
+      "defaults": {
+        "L": 70,
+        "W": 55,
+        "H": 92
+      },
+      "ranges": {
+        "L": [
+          40,
+          120
+        ],
+        "W": [
+          15,
+          140
+        ],
+        "H": [
+          45,
+          180
+        ]
+      },
+      "boards": [
+        "sbs-250",
+        "c2s-300",
+        "metallized-350",
+        "c1s-350"
+      ]
+    },
+    {
+      "id": "food-tin-label",
+      "name": "Food tin label",
+      "code": "DM-CON-14",
+      "category": "container",
+      "blurb": "Full-height paper label for a steel food can, wrapped between the rolled seams at the top and bottom.",
+      "defaults": {
+        "L": 73,
+        "W": 98,
+        "H": 110
+      },
+      "ranges": {
+        "L": [
+          50,
+          160
+        ],
+        "W": [
+          20,
+          200
+        ],
+        "H": [
+          50,
+          200
+        ]
+      },
+      "boards": [
+        "sbs-250",
+        "c2s-300",
+        "metallized-350",
+        "c1s-350"
+      ]
+    },
+    {
+      "id": "vial-label",
+      "name": "Vial label",
+      "code": "DM-CON-15",
+      "category": "container",
+      "blurb": "Small wrap-around label for a crimp-sealed glass vial for injections and samples, in ISO 8362 sizes.",
+      "defaults": {
+        "L": 24,
+        "W": 25,
+        "H": 45
+      },
+      "ranges": {
+        "L": [
+          10,
+          45
+        ],
+        "W": [
+          6,
+          60
+        ],
+        "H": [
+          25,
+          100
+        ]
+      },
+      "boards": [
+        "sbs-250",
+        "c2s-300",
+        "metallized-350",
+        "c1s-350"
+      ]
+    },
+    {
+      "id": "condiment-bottle-labels",
+      "name": "Condiment bottle labels",
+      "code": "DM-CON-16",
+      "category": "container",
+      "blurb": "Front and back labels for an oval plastic squeeze bottle with a flip cap, for ketchup, sauces and dressings.",
+      "defaults": {
+        "L": 72,
+        "W": 80,
+        "H": 190
+      },
+      "ranges": {
+        "L": [
+          45,
+          120
+        ],
+        "W": [
+          15,
+          160
+        ],
+        "H": [
+          100,
+          300
+        ]
+      },
+      "boards": [
+        "metallized-350",
+        "sbs-250",
+        "c2s-300"
+      ]
+    },
+    {
+      "id": "handled-jug-label",
+      "name": "Handled jug label",
+      "code": "DM-CON-17",
+      "category": "container",
+      "blurb": "Front label for a plastic jug with a carry handle, for milk, juice and water from 2 to 5 litres.",
+      "defaults": {
+        "L": 152,
+        "W": 110,
+        "H": 255
+      },
+      "ranges": {
+        "L": [
+          80,
+          200
+        ],
+        "W": [
+          20,
+          200
+        ],
+        "H": [
+          150,
+          340
+        ]
+      },
+      "boards": [
+        "metallized-350",
+        "sbs-250",
+        "c2s-300"
+      ]
     }
   ],
   "boards": [
@@ -3455,6 +5264,20 @@
       "kind": "carton",
       "caliper": 0.38,
       "note": "Metallized carton for foil-look packaging"
+    },
+    {
+      "id": "lpb-315",
+      "name": "Liquid board 315 gsm",
+      "kind": "carton",
+      "caliper": 0.41,
+      "note": "PE-coated liquid packaging board for milk and juice cartons"
+    },
+    {
+      "id": "cupstock-280",
+      "name": "Cupstock 280 gsm",
+      "kind": "carton",
+      "caliper": 0.37,
+      "note": "PE-coated cup board for paper cups and food service"
     },
     {
       "id": "c1s-350",

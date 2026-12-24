@@ -17,9 +17,23 @@ export const metadata: Metadata = {
 
 const NAV_LINKS = [
   { href: "/dielines", label: "Dielines" },
+  { href: "/mockups", label: "Mockups" },
   { href: "/tools", label: "Tools" },
   { href: "/studio", label: "Studio" },
   { href: "/learn", label: "Learn" },
+  { href: "/industries", label: "Industries" },
+  { href: "/glossary", label: "Glossary" },
+] as const;
+
+/** Secondary pages, linked from the footer so the top menu stays short. */
+const FOOTER_LINKS = [
+  { href: "/mockups", label: "Mockups" },
+  { href: "/industries", label: "Packaging by industry" },
+  { href: "/seasonal", label: "Seasonal bundles" },
+  { href: "/showcase", label: "Launch showcases" },
+  { href: "/standards", label: "Packaging standards" },
+  { href: "/glossary", label: "Glossary" },
+  { href: "/tools", label: "Tools" },
 ] as const;
 
 function LogoMark() {
@@ -55,7 +69,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                 Crease<span className="text-brand">OS</span>
               </span>
             </Link>
-            <nav aria-label="Main" className="hidden items-center gap-1 text-sm md:flex">
+            <nav aria-label="Main" className="hidden items-center gap-1 text-sm lg:flex">
               {NAV_LINKS.map((link) => (
                 <Link
                   key={link.href}
@@ -78,7 +92,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           </div>
           <nav
             aria-label="Main"
-            className="mx-auto flex w-full max-w-6xl gap-1 overflow-x-auto px-3 pb-2 text-sm md:hidden"
+            className="mx-auto flex w-full max-w-6xl gap-1 overflow-x-auto px-3 pb-2 text-sm lg:hidden"
           >
             {NAV_LINKS.map((link) => (
               <Link
@@ -96,7 +110,16 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 
         <footer className="border-t border-line bg-white">
           <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-4 py-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
-            <p>CreaseOS — your machine, your files, no account.</p>
+            <div>
+              <p>CreaseOS — your machine, your files, no account.</p>
+              <nav aria-label="More pages" className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs">
+                {FOOTER_LINKS.map((link) => (
+                  <Link key={link.href} href={link.href} className="transition hover:text-brand">
+                    {link.label}
+                  </Link>
+                ))}
+              </nav>
+            </div>
             <p className="text-xs">
               Cut lines are red &amp; solid. Crease lines are blue &amp; dashed. Units: mm.
             </p>

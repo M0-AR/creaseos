@@ -1,4 +1,4 @@
-import { fmt, type Dieline } from "@/lib/engine";
+import { MARK_KINDS, MARK_STYLE, fmt, type Dieline } from "@/lib/engine";
 import { svgDataUrl } from "@/lib/client/dom";
 import {
   estimateText,
@@ -160,11 +160,24 @@ function dielineOverlay(dieline: Dieline): string {
   const py = (v: number) => n(bbox.maxY - v);
   const cut = dieline.outline
     .map((ring) => ring.map(([x, y], i) => `${i === 0 ? "M" : "L"}${px(x)} ${py(y)}`).join(" ") + " Z")
+    .concat(dieline.cuts.map(([a, b]) => `M${px(a[0])} ${py(a[1])} L${px(b[0])} ${py(b[1])}`))
     .join(" ");
   const crease = dieline.creases
     .map(([a, b]) => `M${px(a[0])} ${py(a[1])} L${px(b[0])} ${py(b[1])}`)
     .join(" ");
   const parts: string[] = [];
+  for (const kind of MARK_KINDS) {
+    const path = dieline.marks
+      .filter((m) => m.kind === kind && m.points.length > 1)
+      .map((m) => m.points.map(([x, y], i) => `${i === 0 ? "M" : "L"}${px(x)} ${py(y)}`).join(" "))
+      .join(" ");
+    if (path) {
+      const st = MARK_STYLE[kind];
+      parts.push(
+        `<path d="${path}" fill="none" stroke="${st.color}" stroke-width="0.3" stroke-dasharray="${st.dash.join(" ")}" vector-effect="non-scaling-stroke"/>`,
+      );
+    }
+  }
   if (cut) {
     parts.push(
       `<path d="${cut}" fill="none" stroke="#dc2626" stroke-width="0.35" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`,

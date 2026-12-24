@@ -6,6 +6,22 @@ import learnPhrases from "./ar-phrases-learn";
 import studioPhrases from "./ar-phrases-studio";
 import dataPhrases from "./ar-phrases-data";
 import geometryPhrases from "./ar-phrases-geometry";
+import { AR_CARTONS } from "./ar-phrases-cartons";
+import { AR_SHAPES } from "./ar-phrases-shapes";
+import { AR_FOOD } from "./ar-phrases-food";
+import { AR_CORRUGATED } from "./ar-phrases-corrugated";
+import { AR_RIGID } from "./ar-phrases-rigid";
+import { AR_CONTAINERS } from "./ar-phrases-containers";
+import { AR_PRESETS } from "./ar-phrases-presets";
+import { AR_BRANDS } from "./ar-phrases-brands";
+import { AR_CONTENT } from "./ar-phrases-content";
+import { AR_SCENES } from "./ar-phrases-scenes";
+import { AR_SITE } from "./ar-phrases-site";
+import { AR_MOCKUPS } from "./ar-phrases-mockups";
+import { AR_FILTERS } from "./ar-phrases-filters";
+import { AR_SIZING } from "./ar-phrases-sizing";
+import { AR_PAGES } from "./ar-phrases-pages";
+import { AR_PRODUCTION } from "./ar-phrases-production";
 
 const uiPhrases: Record<string, string> = {
   "View all": "عرض الكل",
@@ -117,11 +133,17 @@ const uiPhrases: Record<string, string> = {
   "Kraft 350 gsm": "كرافت 350 gsm",
   "Kraft 450 gsm": "كرافت 450 gsm",
 };
-export const AR_PHRASES: Record<string, string> = { ...phrases, ...toolPhrases, ...learnPhrases, ...studioPhrases, ...dataPhrases, ...geometryPhrases, ...uiPhrases };
+export const AR_PHRASES: Record<string, string> = { ...phrases, ...toolPhrases, ...learnPhrases, ...studioPhrases, ...dataPhrases, ...geometryPhrases, ...AR_CARTONS, ...AR_SHAPES, ...AR_FOOD, ...AR_CORRUGATED, ...AR_RIGID, ...AR_CONTAINERS, ...AR_PRESETS, ...AR_BRANDS, ...AR_CONTENT, ...AR_SCENES, ...AR_SITE, ...AR_MOCKUPS, ...AR_FILTERS, ...AR_SIZING, ...AR_PAGES, ...AR_PRODUCTION, ...uiPhrases };
 type Replacement = string | ((...groups: string[]) => string);
 
 /** Translate a captured English fragment when the dictionary knows it, else keep it. */
 const tr = (text: string): string => translateToArabic(text) ?? text;
+/** Where a print check applies: panel "<name>", the whole blank or the blank. */
+const where = (w: string): string => {
+  const m = w.match(/^panel "(.+)"$/);
+  if (m) return `الوجه «${tr(m[1])}»`;
+  return w === "the whole blank" ? "الفرخ كاملًا" : w === "the blank" ? "الفرخ" : tr(w);
+};
 
 function boardsCount(n: string): string {
   const v = Number(n);
@@ -184,11 +206,45 @@ export const AR_PATTERNS: [RegExp, Replacement][] = [
   [/^(EAN-13|UPC-A|ITF-14|Code 128|Code 39|Interleaved 2 of 5) barcode for (.+)$/, "باركود $1 للقيمة $2"],
   [/^([$€£][\d,.]+) per pack$/, "$1 لكل علبة"],
   [/^Hide (.+)$/, (name) => `إخفاء ${tr(name)}`],
+  [/^(.+) with sample artwork$/, (name) => `${tr(name)} بتصميم تجريبي`],
+  [
+    /^Pick one of (\d+) packaging structures, size it to the millimetre, dress every panel and watch it fold in 3D\. Export die-ready SVG, DXF and PDF\. No account, nothing uploaded\.$/,
+    "اختر واحدًا من $1 هيكل تغليف، وحدّد مقاسه بالمليمتر، وصمّم كل وجه وشاهده يُطوى ثلاثي الأبعاد. صدّر ملفات SVG وDXF وPDF جاهزة للقص. بلا حساب، ولا يُرفع أي شيء.",
+  ],
+  [/^(.+) scene preview$/, (name) => `معاينة مشهد ${tr(name)}`],
   [/^Show (.+)$/, (name) => `إظهار ${tr(name)}`],
   [/^Artwork proof for (.+)$/, "بروفة التصميم: $1"],
   [/^Delete saved project (.+)$/, "احذف المشروع المحفوظ $1"],
   [/^Delete revision (.+)$/, "احذف المراجعة $1"],
   [/^Remove (.+)$/, (name) => `أزل ${tr(name)}`],
+  // Studio print checks: Layer "<name>" … on panel "<panel>" / the whole blank.
+  [/^Layer "(.+)" points at a panel that no longer exists; it will print on the whole blank instead\.$/, (n) => `الطبقة «${tr(n)}» تشير إلى وجه لم يعد موجودًا، فستُطبع على الفرخ كاملًا بدلًا منه.`],
+  [/^Layer "(.+)" has no image loaded\.$/, (n) => `لم تُحمَّل صورة في الطبقة «${tr(n)}».`],
+  [/^Layer "(.+)" is vector artwork and prints sharp at any size on (.+)\.$/, (n, w) => `الطبقة «${tr(n)}» رسم متجهي وتُطبع بحدة بأي مقاس على ${where(w)}.`],
+  [
+    /^Layer "(.+)" prints at (\d+) dpi on (.+) \(below (\d+) dpi\)\. Use a larger image or a smaller box\.$/,
+    (n, d, w, m) => `تُطبع الطبقة «${tr(n)}» بدقة ${d} dpi على ${where(w)} (أقل من ${m} dpi). استخدم صورة أكبر أو مربعًا أصغر.`,
+  ],
+  [/^Layer "(.+)" prints at (\d+) dpi on (.+); (\d+) dpi is recommended\.$/, (n, d, w, r) => `تُطبع الطبقة «${tr(n)}» بدقة ${d} dpi على ${where(w)}؛ يُنصح بدقة ${r} dpi.`],
+  [/^Layer "(.+)" prints at (\d+) dpi on (.+)\.$/, (n, d, w) => `تُطبع الطبقة «${tr(n)}» بدقة ${d} dpi على ${where(w)}.`],
+  [
+    /^Layer "(.+)" touches the edge of (.+); bleed uses "(.+?)"(?: \((.+)\))?\.$/,
+    (n, w, mode, solid) => `الطبقة «${tr(n)}» تلامس حافة ${where(w)}؛ هامش النزف يستخدم «${tr(mode)}»${solid ? ` (${solid})` : ""}.`,
+  ],
+  [/^Layer "(.+)" has no text\.$/, (n) => `الطبقة «${tr(n)}» بلا نص.`],
+  [
+    /^Layer "(.+)" needs about (\d+) x (\d+) mm on (.+) but its box is (\d+) x (\d+) mm\.$/,
+    (n, a, b, w, c, e) => `تحتاج الطبقة «${tr(n)}» إلى نحو ${a} × ${b} mm على ${where(w)} لكن مربعها ${c} × ${e} mm.`,
+  ],
+  [/^Layer "(.+)" sits inside the ([\d.]+) mm safe margin of (.+)\.$/, (n, m, w) => `الطبقة «${tr(n)}» داخل هامش الأمان ${m} mm في ${where(w)}.`],
+  [/^Layer "(.+)" has no content to encode\.$/, (n) => `لا محتوى للترميز في الطبقة «${tr(n)}».`],
+  [
+    /^Layer "(.+)" is (\d+) bytes, which does not fit at ECC (\S+)\. Shorten it or lower the error correction\.$/,
+    (n, b, e) => `الطبقة «${tr(n)}» حجمها ${b} بايت ولا تتسع عند تصحيح الأخطاء ${e}. اختصرها أو اخفض تصحيح الأخطاء.`,
+  ],
+  [/^Layer "(.+)" is (\d+) mm wide; version (\d+) needs at least ([\d.]+) mm\.$/, (n, w, v, m) => `عرض الطبقة «${tr(n)}» ${w} mm، والإصدار ${v} يحتاج ${m} mm على الأقل.`],
+  [/^Layer "(.+)": (.+)$/, (n, e) => `الطبقة «${tr(n)}»: ${tr(e)}`],
+  [/^(\d+) cut lines? inside the blank \(slits between flaps\)\.$/, "$1 خط قص داخل الفرخ (شقوق بين الألسنة)."],
   [
     /^Layer (.+) is (\d+) mm wide but its (\S+) symbol is ([\d.]+) mm at the chosen X-dimension; it will be scaled to fit\.$/,
     "عرض الطبقة $1 هو $2 mm لكن رمز $3 فيها $4 mm عند بُعد X المختار، لذا سيُحجَّم ليناسبها.",

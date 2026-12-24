@@ -1,11 +1,14 @@
 import * as polygonClipping from "polygon-clipping";
 import type { Polygon, Ring } from "polygon-clipping";
+import type { ContainerSpec } from "./container";
 import type {
   BuildInput,
   Convention,
   Dims,
   Dieline,
   FoldRoot,
+  Mark,
+  MarkKind,
   Panel,
   StructureDef,
   StructureMeta,
@@ -53,14 +56,16 @@ export function rect(x: number, y: number, w: number, h: number): Vec2[] {
 export class Blank {
   panels: Panel[] = [];
   roots: FoldRoot[] = [];
+  /** Set by label and wrap structures: the container the blank goes on, shown in 3D instead of a fold. */
+  container?: ContainerSpec;
 
   add(panel: Omit<Panel, "lift"> & { lift?: number }): string {
     this.panels.push({ lift: 0, ...panel });
     return panel.id;
   }
 
-  root(panelId: string, opts: { target?: [number, number, number]; flip?: boolean } = {}): void {
-    this.roots.push({ panelId, target: opts.target ?? null, flip: opts.flip ?? false });
+  root(panelId: string, opts: { target?: [number, number, number]; flip?: boolean; rotate?: [number, number, number] } = {}): void {
+    this.roots.push({ panelId, target: opts.target ?? null, flip: opts.flip ?? false, ...(opts.rotate ? { rotate: opts.rotate } : {}) });
   }
 }
 
@@ -84,11 +89,66 @@ function ringPerimeter(ring: Vec2[]): number {
   return p;
 }
 
+/**
+ * Every edge two panels share, other than the hinge between them, with how it is made. The outline union erases
+ * these edges, but on a real die they are knife cuts (slits) unless a panel's `joins` says otherwise: without the
+ * cut, the slotted flaps of a case or a corner tab beside its wall could not fold apart.
+ */
+export function sharedEdges(panels: Panel[]): { seg: [Vec2, Vec2]; kind: "cut" | "crease" | "none" }[] {
+  const EPS = 0.01;
+  const edges = (p: Panel) => p.polygon.map((v, i) => [v, p.polygon[(i + 1) % p.polygon.length]] as [Vec2, Vec2]);
+  const box = (p: Panel) => {
+    const xs = p.polygon.map((v) => v[0]);
+    const ys = p.polygon.map((v) => v[1]);
+    return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+  };
+  const boxes = panels.map(box);
+  const out: { seg: [Vec2, Vec2]; kind: "cut" | "crease" | "none" }[] = [];
+  for (let i = 0; i < panels.length; i++) {
+    for (let j = i + 1; j < panels.length; j++) {
+      const [a, b] = [boxes[i], boxes[j]];
+      if (a[2] < b[0] - EPS || b[2] < a[0] - EPS || a[3] < b[1] - EPS || b[3] < a[1] - EPS) continue;
+      const pi = panels[i];
+      const pj = panels[j];
+      const hinge = pj.parent === pi.id ? pj.hinge : pi.parent === pj.id ? pi.hinge : null;
+      const kind = pi.joins?.[pj.id] ?? pj.joins?.[pi.id] ?? "cut";
+      for (const [p, q] of edges(pi)) {
+        const len = Math.hypot(q[0] - p[0], q[1] - p[1]);
+        if (len < EPS) continue;
+        const ux = (q[0] - p[0]) / len;
+        const uy = (q[1] - p[1]) / len;
+        const off = (v: Vec2) => Math.abs((v[0] - p[0]) * uy - (v[1] - p[1]) * ux);
+        const t = (v: Vec2) => (v[0] - p[0]) * ux + (v[1] - p[1]) * uy;
+        for (const [r, s] of edges(pj)) {
+          if (off(r) > EPS || off(s) > EPS) continue;
+          const lo = Math.max(0, Math.min(t(r), t(s)));
+          const hi = Math.min(len, Math.max(t(r), t(s)));
+          if (hi - lo <= EPS) continue;
+          // the crease between the two panels is not a cut
+          let parts: [number, number][] = [[lo, hi]];
+          if (hinge && off(hinge[0]) <= EPS && off(hinge[1]) <= EPS) {
+            const h0 = Math.min(t(hinge[0]), t(hinge[1]));
+            const h1 = Math.max(t(hinge[0]), t(hinge[1]));
+            parts = parts.flatMap(([x0, x1]) => [[x0, Math.min(x1, h0)], [Math.max(x0, h1), x1]] as [number, number][]);
+          }
+          for (const [x0, x1] of parts) {
+            if (x1 - x0 > 0.05) out.push({ seg: [[p[0] + ux * x0, p[1] + uy * x0], [p[0] + ux * x1, p[1] + uy * x1]], kind });
+          }
+        }
+      }
+    }
+  }
+  return out;
+}
+
 export function finalize(meta: StructureMeta, input: BuildInput, blank: Blank): Dieline {
   const { L, W, H, board } = input;
   const panels = blank.panels;
   const polys: Polygon[] = panels.map((p) => [[...p.polygon, p.polygon[0]] as Ring]);
-  const merged = polys.length === 1 ? [polys[0]] : pc.union(polys[0], ...polys.slice(1));
+  let merged = polys.length === 1 ? [polys[0]] : pc.union(polys[0], ...polys.slice(1));
+  // Cut-outs are knife lines inside the blank: take them out of the board.
+  const holes: Polygon[] = panels.flatMap((p) => (p.holes ?? []).map((h) => [[...h, h[0]] as Ring]));
+  if (holes.length > 0) merged = pc.difference(merged, ...holes);
 
   const outline: Vec2[][] = [];
   let blankArea = 0;
@@ -103,6 +163,9 @@ export function finalize(meta: StructureMeta, input: BuildInput, blank: Blank): 
     });
   }
   if (outline.length === 0) throw new Error(`Structure ${meta.id} produced an empty blank`);
+  const shared = sharedEdges(panels);
+  const cuts = shared.filter((e) => e.kind === "cut").map((e) => e.seg);
+  for (const [a, b] of cuts) knife += Math.hypot(b[0] - a[0], b[1] - a[1]);
 
   let minX = Infinity;
   let minY = Infinity;
@@ -117,9 +180,17 @@ export function finalize(meta: StructureMeta, input: BuildInput, blank: Blank): 
     }
   }
 
-  const creases: [Vec2, Vec2][] = panels
-    .filter((p) => p.hinge)
-    .map((p) => [p.hinge![0], p.hinge![1]] as [Vec2, Vec2]);
+  const plainCrease = (p: Panel) => !p.hingeKind || p.hingeKind === "crease";
+  const creases: [Vec2, Vec2][] = [
+    ...panels.filter((p) => p.hinge && plainCrease(p)).map((p) => [p.hinge![0], p.hinge![1]] as [Vec2, Vec2]),
+    ...shared.filter((e) => e.kind === "crease").map((e) => e.seg),
+  ];
+  const marks: Mark[] = [
+    ...panels
+      .filter((p) => p.hinge && !plainCrease(p))
+      .map((p) => ({ kind: p.hingeKind as MarkKind, points: [p.hinge![0], p.hinge![1]] })),
+    ...panels.flatMap((p) => p.marks ?? []),
+  ];
   const creaseMm = creases.reduce(
     (sum, [a, b]) => sum + Math.hypot(b[0] - a[0], b[1] - a[1]),
     0,
@@ -135,7 +206,10 @@ export function finalize(meta: StructureMeta, input: BuildInput, blank: Blank): 
     panels,
     roots: blank.roots,
     outline,
+    cuts,
     creases,
+    marks,
+    ...(blank.container ? { container: blank.container } : {}),
     bbox: { minX, minY, maxX, maxY, width: maxX - minX, height: maxY - minY },
     stats: {
       blankAreaMm2: blankArea,

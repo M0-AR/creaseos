@@ -204,6 +204,8 @@ const phrases: Record<string, string> = {
   "FBB 450 gsm": "FBB 450 gsm",
   "CUB 400 gsm": "CUB 400 gsm",
   "CKB 350 gsm": "CKB 350 gsm",
+  "Liquid board 315 gsm": "كرتون سوائل 315 غ/م²",
+  "Cupstock 280 gsm": "كرتون أكواب 280 غ/م²",
   "Kraft 450 gsm": "Kraft 450 gsm",
   "Recycled 400 gsm": "كرتون معاد تدويره 400 gsm",
   "Metallized 350 gsm": "كرتون معدني 350 gsm",

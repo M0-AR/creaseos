@@ -2,8 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
+import { panelShape } from "@/lib/client/panelShape";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-import { foldMatrices } from "@/lib/engine/fold";
+import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import { buildContainerObject, containerBounds, updateContainerObject } from "@/lib/client/containerMesh";
+import { foldMatrices, foldedBounds, type Bounds3 } from "@/lib/engine/fold";
 import type { Dieline, Panel } from "@/lib/engine/types";
 
 interface PreviewState {
@@ -65,11 +68,16 @@ export default function FoldPreview({ dieline, t, className }: FoldPreviewProps)
     controls.dampingFactor = 0.08;
 
     const { bbox, dims } = dieline;
+    // Labels and wraps: the container body stands behind the flat label, so frame both (flat) or the body (wrapped).
+    const wrap = dieline.container ? { flat: containerBounds(dieline, 0), done: containerBounds(dieline, 1) } : null;
+    const centre = (b: Bounds3) => new THREE.Vector3((b.min[0] + b.max[0]) / 2, (b.min[2] + b.max[2]) / 2, -(b.min[1] + b.max[1]) / 2);
     const cx = (bbox.minX + bbox.maxX) / 2;
     const cy = (bbox.minY + bbox.maxY) / 2;
-    const size = Math.max(bbox.width, bbox.height, dims.H * 1.5, 60);
+    const size = wrap
+      ? Math.max(wrap.flat.max[0] - wrap.flat.min[0], wrap.flat.max[1] - wrap.flat.min[1], (wrap.done.max[2] - wrap.done.min[2]) * 1.3, 60)
+      : Math.max(bbox.width, bbox.height, dims.H * 1.5, 60);
 
-    const target = new THREE.Vector3(cx, dims.H * 0.25, -cy);
+    const target = wrap ? centre(wrap.flat) : new THREE.Vector3(cx, dims.H * 0.25, -cy);
     controls.target.copy(target);
     const dist = size * 1.9;
     camera.near = size / 100;
@@ -87,8 +95,18 @@ export default function FoldPreview({ dieline, t, className }: FoldPreviewProps)
     fill.position.set(-size, size * 0.6, -size);
     scene.add(fill);
 
+    let envMap: THREE.Texture | null = null;
+    if (wrap) {
+      // metal and glass need something to reflect
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      envMap = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+      pmrem.dispose();
+      scene.environment = envMap;
+      scene.environmentIntensity = 0.55;
+    }
+
     const grid = new THREE.GridHelper(size * 3.2, 24, 0xcfc6ee, 0xe9e4f8);
-    grid.position.set(cx, -0.6, -cy);
+    grid.position.set(wrap ? target.x : cx, -0.6, wrap ? target.z : -cy);
     scene.add(grid);
 
     // Engine space is z-up; three.js is y-up. Rotate the whole blank group so
@@ -97,8 +115,12 @@ export default function FoldPreview({ dieline, t, className }: FoldPreviewProps)
     group.rotation.x = -Math.PI / 2;
 
     const meshes: { id: string; mesh: THREE.Mesh }[] = [];
-    for (const p of dieline.panels) {
-      const shape = new THREE.Shape(p.polygon.map(([x, y]) => new THREE.Vector2(x, y)));
+    const containerObj = wrap
+      ? buildContainerObject(dieline, { t: tRef.current, panelColor: (p) => panelColor(dieline, p), outline: true })
+      : null;
+    if (containerObj) group.add(containerObj);
+    for (const p of containerObj ? [] : dieline.panels) {
+      const shape = panelShape(p);
       const geometry = new THREE.ShapeGeometry(shape);
       geometry.translate(0, 0, p.lift);
 
@@ -125,8 +147,30 @@ export default function FoldPreview({ dieline, t, className }: FoldPreviewProps)
     }
     scene.add(group);
 
+    // Aim at the flat blank when flat and at the folded pack when folded: a pack that folds up around a panel near
+    // the blank's edge (crash-lock and gable cartons) would otherwise end up at the edge of the frame. The camera
+    // moves by the same offset, so an orbit the user chose is kept.
+    const fb = wrap ? wrap.done : foldedBounds(dieline, 1);
+    const foldedTarget = new THREE.Vector3(
+      (fb.min[0] + fb.max[0]) / 2,
+      (fb.min[2] + fb.max[2]) / 2,
+      -(fb.min[1] + fb.max[1]) / 2,
+    );
+    const flatTarget = target.clone();
+    const aim = (k: number) => {
+      const next = flatTarget.clone().lerp(foldedTarget, k);
+      const delta = next.sub(controls.target);
+      controls.target.add(delta);
+      camera.position.add(delta);
+    };
+
     const apply = (value: number) => {
       const clamped = Math.min(1, Math.max(0, value));
+      aim(clamped);
+      if (containerObj) {
+        updateContainerObject(containerObj, clamped);
+        return;
+      }
       const matrices = foldMatrices(dieline, clamped);
       for (const { id, mesh } of meshes) {
         const m = matrices.get(id);
@@ -166,6 +210,7 @@ export default function FoldPreview({ dieline, t, className }: FoldPreviewProps)
         cancelAnimationFrame(raf);
         observer.disconnect();
         controls.dispose();
+        envMap?.dispose();
         scene.traverse((obj) => {
           const mesh = obj as THREE.Mesh;
           if (mesh.geometry) mesh.geometry.dispose();

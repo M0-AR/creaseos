@@ -3,6 +3,8 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import DielineSvg from "./DielineSvg";
+import { AS_ENTERED_HINT, CONVENTIONS, CardDeckHelper, ReferenceDims } from "./DielineGenerator";
+import { insideFromConvention, sizesApply, structureSizes } from "@/lib/engine/sizes";
 import {
   CATEGORY_LABELS,
   STRUCTURES,
@@ -11,6 +13,7 @@ import {
   getStructure,
   validateDims,
   type CategoryId,
+  type Convention,
   type Dims,
 } from "@/lib/engine";
 
@@ -62,14 +65,31 @@ export default function BoxSizeCalculator({ initialStyleId }: Props) {
   const [customW, setCustomW] = useState("900");
   const [customH, setCustomH] = useState("1200");
   const [qtyText, setQtyText] = useState("500");
+  const [convention, setConvention] = useState<Convention>("inside");
 
   const structure = getStructure(styleId) ?? STRUCTURES[0];
   const board = getBoard(structure.materials.includes(boardId) ? boardId : structure.materials[0]);
+  const applies = sizesApply(structure);
+  const conv: Convention = applies ? convention : "inside";
 
   const result = useMemo(() => {
-    const dims: Dims = { L: num(text.L), W: num(text.W), H: num(text.H) };
-    if (![dims.L, dims.W, dims.H].every(Number.isFinite)) {
+    const entered: Dims = { L: num(text.L), W: num(text.W), H: num(text.H) };
+    if (![entered.L, entered.W, entered.H].every(Number.isFinite)) {
       return { ok: false, error: "Enter Length, Width and Height in millimetres." } as const;
+    }
+    let dims: Dims;
+    try {
+      const solved = insideFromConvention(structure, conv, entered, board);
+      dims = { L: Math.round(solved.L * 1000) / 1000, W: Math.round(solved.W * 1000) / 1000, H: Math.round(solved.H * 1000) / 1000 };
+      const got = structureSizes(structure, dims, board)[conv];
+      // The solve clamps to the size range: when it could not reach the entry, report the range.
+      if ((["L", "W", "H"] as const).some((k) => Math.abs(got[k] - entered[k]) > 0.05)) {
+        const estimate: Dims = { L: entered.L - (got.L - dims.L), W: entered.W - (got.W - dims.W), H: entered.H - (got.H - dims.H) };
+        const rangeError = validateDims(structure, estimate);
+        if (rangeError) return { ok: false, error: rangeError } as const;
+      }
+    } catch (e) {
+      return { ok: false, error: e instanceof Error ? e.message : "Could not build this dieline." } as const;
     }
     const dimsError = validateDims(structure, dims);
     if (dimsError) return { ok: false, error: dimsError } as const;
@@ -83,6 +103,7 @@ export default function BoxSizeCalculator({ initialStyleId }: Props) {
 
     try {
       const dieline = structure.build({ ...dims, board });
+      const sets = structureSizes(structure, dims, board);
       const { width, height } = dieline.bbox;
       const blanks = perSheet(sheetW, sheetH, width, height);
       const util = blanks > 0 ? (blanks * width * height) / (sheetW * sheetH) : 0;
@@ -91,6 +112,7 @@ export default function BoxSizeCalculator({ initialStyleId }: Props) {
       return {
         ok: true,
         dieline,
+        sets,
         sheetW,
         sheetH,
         blanks,
@@ -105,7 +127,24 @@ export default function BoxSizeCalculator({ initialStyleId }: Props) {
         error: e instanceof Error ? e.message : "Could not build this dieline.",
       } as const;
     }
-  }, [structure, board, text, sheetId, customW, customH, qtyText]);
+  }, [structure, board, conv, text, sheetId, customW, customH, qtyText]);
+
+  /** Show this inside size in the fields, in the chosen measure. */
+  function fillInside(inside: Dims, measure: Convention = conv) {
+    let shown = inside;
+    try {
+      shown = structureSizes(structure, inside, board)[measure];
+    } catch {
+      // keep the inside size
+    }
+    const r = (v: number) => String(Math.round(v * 100) / 100);
+    setText({ L: r(shown.L), W: r(shown.W), H: r(shown.H) });
+  }
+
+  function handleConvention(next: Convention) {
+    if (result.ok) fillInside(result.dieline.dims, next);
+    setConvention(next);
+  }
 
   const groups = (Object.keys(CATEGORY_LABELS) as CategoryId[])
     .map((cat) => ({
@@ -118,13 +157,18 @@ export default function BoxSizeCalculator({ initialStyleId }: Props) {
   function handleStyle(id: string) {
     const next = getStructure(id);
     if (!next) return;
+    const nextBoardId = next.materials.includes(boardId) ? boardId : next.materials[0];
     setStyleId(next.id);
-    if (!next.materials.includes(boardId)) setBoardId(next.materials[0]);
-    setText({
-      L: String(next.dims.L.default),
-      W: String(next.dims.W.default),
-      H: String(next.dims.H.default),
-    });
+    setBoardId(nextBoardId);
+    const defaults: Dims = { L: next.dims.L.default, W: next.dims.W.default, H: next.dims.H.default };
+    let shown = defaults;
+    try {
+      if (sizesApply(next)) shown = structureSizes(next, defaults, getBoard(nextBoardId))[convention];
+    } catch {
+      // show the inside defaults
+    }
+    const r = (v: number) => String(Math.round(v * 100) / 100);
+    setText({ L: r(shown.L), W: r(shown.W), H: r(shown.H) });
   }
 
   return (
@@ -147,7 +191,29 @@ export default function BoxSizeCalculator({ initialStyleId }: Props) {
           </select>
         </label>
 
-        <p className="mt-2 text-[11px] text-muted">Inside dimensions, millimetres.</p>
+        <label className="mt-4 block">
+          <span className="text-xs font-medium text-muted">Measure</span>
+          <select
+            value={conv}
+            disabled={!applies}
+            onChange={(e) => handleConvention(e.target.value as Convention)}
+            className={`${SELECT_CLASS} disabled:cursor-not-allowed disabled:bg-paper disabled:text-muted`}
+          >
+            {applies ? (
+              CONVENTIONS.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.label}
+                </option>
+              ))
+            ) : (
+              <option value="inside">As entered</option>
+            )}
+          </select>
+        </label>
+        <p className="mt-1.5 text-[11px] leading-relaxed text-muted">
+          {applies ? CONVENTIONS.find((c) => c.id === conv)?.hint : AS_ENTERED_HINT}
+        </p>
+        <p className="mt-2 text-[11px] text-muted">Sizes in millimetres.</p>
         <div className="mt-2 grid grid-cols-3 gap-3">
           {(["L", "W", "H"] as const).map((key) => (
             <label key={key} className="block">
@@ -166,7 +232,23 @@ export default function BoxSizeCalculator({ initialStyleId }: Props) {
 
         <label className="mt-4 block">
           <span className="text-xs font-medium text-muted">Board</span>
-          <select value={board.id} onChange={(e) => setBoardId(e.target.value)} className={SELECT_CLASS}>
+          <select
+            value={board.id}
+            onChange={(e) => {
+              setBoardId(e.target.value);
+              // Keep the inside size: the fields follow when they show another measure.
+              if (result.ok && conv !== "inside") {
+                try {
+                  const shown = structureSizes(structure, result.dieline.dims, getBoard(e.target.value))[conv];
+                  const r = (v: number) => String(Math.round(v * 100) / 100);
+                  setText({ L: r(shown.L), W: r(shown.W), H: r(shown.H) });
+                } catch {
+                  // leave the fields as typed
+                }
+              }
+            }}
+            className={SELECT_CLASS}
+          >
             {structure.materials.map((id) => {
               const b = getBoard(id);
               return (
@@ -177,6 +259,10 @@ export default function BoxSizeCalculator({ initialStyleId }: Props) {
             })}
           </select>
         </label>
+
+        <CardDeckHelper structure={structure} board={board} onApply={(inside) => fillInside(inside)} />
+
+        {result.ok && <ReferenceDims sets={result.sets} unit="mm" applies={applies} />}
 
         <div className="mt-4 grid grid-cols-2 gap-3">
           <label className="block">

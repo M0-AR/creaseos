@@ -66,19 +66,19 @@ function worldBBox(d: Dieline, include: (id: string) => boolean = () => true) {
 }
 
 describe("expanded catalog", () => {
-  it("ships 100 unique structures across 13 families", () => {
-    expect(STRUCTURES).toHaveLength(100);
-    expect(new Set(STRUCTURES.map((s) => s.id)).size).toBe(100);
-    expect(new Set(STRUCTURES.map((s) => s.code)).size).toBe(100);
+  it("ships 156 unique structures across 14 families", () => {
+    expect(STRUCTURES).toHaveLength(156);
+    expect(new Set(STRUCTURES.map((s) => s.id)).size).toBe(156);
+    expect(new Set(STRUCTURES.map((s) => s.code)).size).toBe(156);
     const families = new Set(STRUCTURES.map((s) => s.category));
-    expect(families.size).toBe(13);
+    expect(families.size).toBe(14);
     expect(families.has("custom")).toBe(false);
-    expect(Object.keys(CATEGORY_LABELS)).toHaveLength(14);
+    expect(Object.keys(CATEGORY_LABELS)).toHaveLength(15);
   });
 
-  it("ships 30 boards across carton, corrugated and rigid stock", () => {
-    expect(BOARDS).toHaveLength(30);
-    expect(new Set(BOARDS.map((b) => b.id)).size).toBe(30);
+  it("ships 32 boards across carton, corrugated and rigid stock", () => {
+    expect(BOARDS).toHaveLength(32);
+    expect(new Set(BOARDS.map((b) => b.id)).size).toBe(32);
     for (const kind of ["carton", "corrugated", "rigid"] as const) {
       expect(BOARDS.filter((b) => b.kind === kind).length).toBeGreaterThanOrEqual(3);
     }

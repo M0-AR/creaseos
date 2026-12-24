@@ -1,3 +1,3 @@
-:HL["/creaseos/app/_next/static/chunks/1_qcgiimif8-g.css","style"]
+:HL["/creaseos/app/_next/static/chunks/14pbdp-ipu70z.css","style"]
 1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"b4Hb8kQDHkhNGTUr9_UW3","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"lHt4hOI9nzlpBOtr7mfoU","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

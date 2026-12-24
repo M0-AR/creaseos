@@ -14,6 +14,9 @@ export const BOARDS: Board[] = [
   { id: "kraft-450", name: "Kraft 450 gsm", kind: "carton", caliper: 0.56, note: "Heavy natural kraft carton" },
   { id: "recycled-400", name: "Recycled 400 gsm", kind: "carton", caliper: 0.5, note: "Post-consumer recycled carton board" },
   { id: "metallized-350", name: "Metallized 350 gsm", kind: "carton", caliper: 0.38, note: "Metallized carton for foil-look packaging" },
+  // Liquid packaging board: Smurfit Westrock LiquiTech 315 gsm is 410 µm. Cupstock: Metsä Board FSB Cup 1PE 280 gsm is 369 µm.
+  { id: "lpb-315", name: "Liquid board 315 gsm", kind: "carton", caliper: 0.41, note: "PE-coated liquid packaging board for milk and juice cartons" },
+  { id: "cupstock-280", name: "Cupstock 280 gsm", kind: "carton", caliper: 0.37, note: "PE-coated cup board for paper cups and food service" },
   { id: "c1s-350", name: "C1S 350 gsm", kind: "carton", caliper: 0.46, note: "Coated one side SBS" },
   { id: "c2s-300", name: "C2S 300 gsm", kind: "carton", caliper: 0.38, note: "Coated two side SBS" },
   { id: "f-flute", name: "F-flute (micro)", kind: "corrugated", caliper: 0.8, note: "Micro-flute, small retail boxes" },

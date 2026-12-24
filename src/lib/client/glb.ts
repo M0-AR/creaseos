@@ -1,5 +1,7 @@
 import * as THREE from "three";
+import { panelShape } from "@/lib/client/panelShape";
 import { GLTFExporter } from "three/examples/jsm/exporters/GLTFExporter.js";
+import { buildContainerObject, containerBounds } from "@/lib/client/containerMesh";
 import { foldMatrices, transformPoint } from "@/lib/engine/fold";
 import type { Dieline } from "@/lib/engine/types";
 import { blankTint } from "./printSvg";
@@ -11,7 +13,13 @@ export async function exportDielineGlb(dieline: Dieline): Promise<Uint8Array> {
   let minY = Infinity;
   let maxY = -Infinity;
   let minZ = Infinity;
-  for (const p of dieline.panels) {
+  if (dieline.container) {
+    // labels and wraps: the container body with its labels wrapped round it
+    const b = containerBounds(dieline, 1);
+    [minX, minY, minZ] = b.min;
+    [maxX, maxY] = b.max;
+  }
+  for (const p of dieline.container ? [] : dieline.panels) {
     const m = matrices.get(p.id);
     if (!m) continue;
     for (const [x, y] of p.polygon) {
@@ -30,8 +38,13 @@ export async function exportDielineGlb(dieline: Dieline): Promise<Uint8Array> {
   const inner = new THREE.Group();
   inner.name = "Panels";
 
-  for (const p of dieline.panels) {
-    const shape = new THREE.Shape(p.polygon.map(([x, y]) => new THREE.Vector2(x, y)));
+  if (dieline.container) {
+    const obj = buildContainerObject(dieline, { t: 1, boardColor: `#${base.getHexString()}` });
+    obj.userData = {}; // the wrap plan is for animation only; keep it out of the file's extras
+    inner.add(obj);
+  }
+  for (const p of dieline.container ? [] : dieline.panels) {
+    const shape = panelShape(p);
     const geometry = new THREE.ShapeGeometry(shape);
     geometry.translate(0, 0, p.lift);
     const m = matrices.get(p.id);

@@ -1,6 +1,12 @@
 import { getBoard } from "./boards";
 import { clamp, defineStructure, r05, rect } from "./dieline";
 import { FAMILY_STRUCTURES } from "./families";
+import { CARTONS_STRUCTURES } from "./styles/cartons";
+import { SHAPES_STRUCTURES } from "./styles/shapes";
+import { FOOD_STRUCTURES } from "./styles/food";
+import { CORRUGATED_STRUCTURES } from "./styles/corrugated";
+import { RIGID_STRUCTURES } from "./styles/rigid";
+import { CONTAINER_STRUCTURES } from "./styles/containers";
 import type { CategoryId, StructureDef, Vec2 } from "./types";
 
 export const CATEGORY_LABELS: Record<CategoryId, string> = {
@@ -17,6 +23,7 @@ export const CATEGORY_LABELS: Record<CategoryId, string> = {
   carrier: "Carriers",
   merchandise: "Merchandise & hanging",
   folder: "Folders & wallets",
+  container: "Labels & containers",
   custom: "Custom & imported",
 };
 
@@ -1015,6 +1022,12 @@ export const STRUCTURES: StructureDef[] = [
   hangingBox,
   documentFolder,
   ...FAMILY_STRUCTURES,
+  ...CARTONS_STRUCTURES,
+  ...SHAPES_STRUCTURES,
+  ...FOOD_STRUCTURES,
+  ...CORRUGATED_STRUCTURES,
+  ...RIGID_STRUCTURES,
+  ...CONTAINER_STRUCTURES,
 ];
 
 const STRUCTURE_MAP = new Map(STRUCTURES.map((s) => [s.id, s]));

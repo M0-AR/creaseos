@@ -2,7 +2,10 @@
 
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
+import { panelShape } from "@/lib/client/panelShape";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import { buildContainerObject, containerBounds, containerLabelMaterials, updateContainerObject } from "@/lib/client/containerMesh";
 import { foldMatrices, foldedBounds } from "@/lib/engine/fold";
 import type { Dieline } from "@/lib/engine/types";
 import type { ArtworkLayer } from "@/lib/tools/layers";
@@ -68,15 +71,22 @@ export default function StudioPreview3D({ dieline, layers, boardColor, fold, spi
     controls.autoRotateSpeed = 1.6;
 
     const { bbox, dims } = dieline;
-    const size = Math.max(bbox.width, bbox.height, dims.H * 1.5, 60);
+    // Labels and wraps (dieline.container) are not folded: the label wraps round a container body, built unmirrored
+    // because the label's printed side already ends up outside.
+    const isContainer = !!dieline.container;
+    const wrapped = isContainer ? containerBounds(dieline, 1) : null;
+    const size = wrapped
+      ? Math.max(bbox.width * 0.6, bbox.height * 0.8, (wrapped.max[2] - wrapped.min[2]) * 1.25, 60)
+      : Math.max(bbox.width, bbox.height, dims.H * 1.5, 60);
     // Orbit around the centre of the geometry as it is now (flat blank or folded pack).
-    // The model is shown mirrored in engine y (see the group below), so engine (x, y, z) maps to three (x, z, y).
+    // The model is shown mirrored in engine y (see the group below), so engine (x, y, z) maps to three (x, z, y);
+    // a container is not mirrored, so there engine y maps to three −z.
     const centreAt = (t: number) => {
-      const b = foldedBounds(dieline, t);
+      const b = isContainer ? containerBounds(dieline, t) : foldedBounds(dieline, t);
       return new THREE.Vector3(
         (b.min[0] + b.max[0]) / 2,
         (b.min[2] + b.max[2]) / 2,
-        (b.min[1] + b.max[1]) / 2,
+        ((isContainer ? -1 : 1) * (b.min[1] + b.max[1])) / 2,
       );
     };
     const target = centreAt(foldRef.current);
@@ -96,6 +106,15 @@ export default function StudioPreview3D({ dieline, layers, boardColor, fold, spi
     const fill = new THREE.DirectionalLight(0xffffff, 0.45);
     fill.position.set(-size, size * 0.6, -size);
     scene.add(fill);
+    let envMap: THREE.Texture | null = null;
+    if (isContainer) {
+      // metal and glass need something to reflect
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      envMap = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+      pmrem.dispose();
+      scene.environment = envMap;
+      scene.environmentIntensity = 0.5;
+    }
 
     // Engine space is z-up; three.js is y-up. Map engine (x, y, z) → three (x, z, -y).
     // The artwork is drawn on the side of the blank seen in the 2D proof, but the engine folds panels towards
@@ -107,8 +126,17 @@ export default function StudioPreview3D({ dieline, layers, boardColor, fold, spi
 
     const materials: THREE.MeshStandardMaterial[] = [];
     const meshes: { id: string; mesh: THREE.Mesh }[] = [];
-    for (const p of dieline.panels) {
-      const shape = new THREE.Shape(p.polygon.map(([x, y]) => new THREE.Vector2(x, y)));
+    let containerObj: THREE.Group | null = null;
+    if (isContainer) {
+      const upright = new THREE.Group();
+      upright.rotation.x = -Math.PI / 2;
+      containerObj = buildContainerObject(dieline, { t: foldRef.current, boardColor });
+      upright.add(containerObj);
+      scene.add(upright);
+      materials.push(...containerLabelMaterials(containerObj));
+    }
+    for (const p of isContainer ? [] : dieline.panels) {
+      const shape = panelShape(p);
       const geometry = new THREE.ShapeGeometry(shape);
       geometry.translate(0, 0, p.lift);
       const material = new THREE.MeshStandardMaterial({
@@ -127,6 +155,7 @@ export default function StudioPreview3D({ dieline, layers, boardColor, fold, spi
 
     const apply = (value: number) => {
       const clamped = Math.min(1, Math.max(0, value));
+      if (containerObj) updateContainerObject(containerObj, clamped);
       const matrices = foldMatrices(dieline, clamped);
       for (const { id, mesh } of meshes) {
         const m = matrices.get(id);
@@ -178,6 +207,7 @@ export default function StudioPreview3D({ dieline, layers, boardColor, fold, spi
         observer.disconnect();
         controls.dispose();
         state.texture?.dispose();
+        envMap?.dispose();
         scene.traverse((obj) => {
           const mesh = obj as THREE.Mesh;
           if (mesh.geometry) mesh.geometry.dispose();

@@ -1,0 +1,280 @@
+# CreaseOS
+
+> CreaseOS is a free packaging dieline tool that runs in the browser. It draws true-scale dielines from inside dimensions and board caliper, folds them in 3D, lays out artwork, checks it for print and exports SVG, DXF, PDF, PNG and GLB. No account; files stay on the device. English and Arabic.
+
+App: https://m0-ar.github.io/creaseos/app/
+
+## Key facts
+
+- Structures: 156 across 14 families (16 carry an ECMA or FEFCO code)
+- Boards: 32 (17 carton, 12 corrugated, 3 rigid), caliper 0.3–15 mm
+- Tools: 9 (Barcode generator, Box size calculator, Dieline generator, Dieline to 3D, Packaging background maker, Packaging compliance & EPR check, Packaging cost calculator, Packaging mockup tool, QR code generator)
+- Industry guides: 8; glossary terms: 92
+- Units: millimetres. Cut lines red and solid, crease lines blue and dashed.
+
+## Main pages
+
+- [Dieline library](https://m0-ar.github.io/creaseos/app/dielines/): every structure with a flat blank, 3D fold and board list
+- [Studio](https://m0-ar.github.io/creaseos/app/studio/): artwork layers, print checks and a printer handoff pack
+- [Tools](https://m0-ar.github.io/creaseos/app/tools/): all free tools
+- [Learn](https://m0-ar.github.io/creaseos/app/learn/): short guides for dielines, artwork and print
+- [Packaging by industry](https://m0-ar.github.io/creaseos/app/industries/): what each trade packs, which structures and boards to use, and the rules for 2026–2027
+- [Glossary](https://m0-ar.github.io/creaseos/app/glossary/): packaging terms in plain words
+
+## Tools
+
+- [Barcode generator](https://m0-ar.github.io/creaseos/app/tools/barcode-generator/): Create retail and logistics barcodes (EAN-13, UPC-A, ITF-14, Code 128, Code 39, ITF) and export true-scale SVG, PDF or PNG.
+- [Box size calculator](https://m0-ar.github.io/creaseos/app/tools/box-size-calculator/): Work out blank size, board area, blanks per stock sheet and total board for a production run.
+- [Dieline generator](https://m0-ar.github.io/creaseos/app/tools/dieline-generator/): Generate a packaging dieline for your box size, preview it in 3D and export SVG, DXF or PDF.
+- [Dieline to 3D](https://m0-ar.github.io/creaseos/app/tools/dieline-to-3d/): Import a DXF, SVG or CF2 dieline, map layers to cut and crease lines, and fold it into an interactive 3D preview in the browser.
+- [Packaging background maker](https://m0-ar.github.io/creaseos/app/tools/packaging-background-maker/): Compose transparent product cut-outs on gradient backdrops at social and studio formats and download PNG.
+- [Packaging compliance & EPR check](https://m0-ar.github.io/creaseos/app/tools/packaging-compliance-check/): Estimate UK packaging EPR fees for 2026 to 2027, check PPWR empty-space limits and review the EU packaging compliance timeline.
+- [Packaging cost calculator](https://m0-ar.github.io/creaseos/app/tools/packaging-cost-calculator/): Estimate stock, setup, press and tooling costs per packaging run with press sheet nesting and blanks-per-sheet analysis.
+- [Packaging mockup tool](https://m0-ar.github.io/creaseos/app/tools/packaging-mockup-tool/): Turn any structure into a lit 3D packaging mockup: 24 scene presets with props, six motion presets, 1200 px PNG capture and MP4 or WebM video recorded in your browser.
+- [QR code generator](https://m0-ar.github.io/creaseos/app/tools/qr-code-generator/): Generate QR codes for links, text, Wi-Fi, contacts, email, phone numbers and GS1 Digital Links with logos, frames and vector exports.
+
+## Industry guides
+
+- [Cosmetics & skincare](https://m0-ar.github.io/creaseos/app/industries/cosmetics-skincare/): Cartons for bottles, jars and tubes that sell on a shelf and often travel in a parcel.
+- [Food & bakery](https://m0-ar.github.io/creaseos/app/industries/food-bakery/): Boxes and trays for cakes, pastries, take-away meals and snacks, where the board touches food.
+- [Coffee & tea](https://m0-ar.github.io/creaseos/app/industries/coffee-tea/): Cartons, dispensers and cup accessories for beans, capsules, tea bags and drinks to go.
+- [Beverages](https://m0-ar.github.io/creaseos/app/industries/beverages/): Carriers, gable-top cartons and bottle boxes for milk, juice, water, wine and soft drinks.
+- [E-commerce & shipping](https://m0-ar.github.io/creaseos/app/industries/ecommerce-shipping/): Mailers and corrugated cases that survive a parcel network and open well at the door.
+- [Gift & luxury](https://m0-ar.github.io/creaseos/app/industries/gift-luxury/): Rigid boxes, drawers, sleeves and bags for gifts, jewellery, watches and premium launches.
+- [Pharmacy & health](https://m0-ar.github.io/creaseos/app/industries/pharmacy-health/): Medicine cartons with Braille, a 2D code and tamper evidence, plus packs for supplements and health products.
+- [Candles & home](https://m0-ar.github.io/creaseos/app/industries/candles-home/): Boxes for candles, diffusers, tissues and household goods, often in glass and often shipped.
+
+## Boards
+
+- SBS 300 gsm (carton, 0.36 mm): White solid bleached sulphate carton
+- SBS 350 gsm (carton, 0.42 mm): Retail folding carton board
+- FBB 400 gsm (carton, 0.48 mm): Folding boxboard, GC1
+- Kraft 350 gsm (carton, 0.44 mm): Natural brown kraft carton
+- SBS 250 gsm (carton, 0.3 mm): Lightweight bleached carton for small boxes
+- SBS 400 gsm (carton, 0.48 mm): Heavy bleached carton for premium folding boxes
+- FBB 350 gsm (carton, 0.42 mm): Folding boxboard, GC2
+- FBB 450 gsm (carton, 0.54 mm): Stiff folding boxboard for luxury cartons
+- CUB 400 gsm (carton, 0.46 mm): Coated unbleached board
+- CKB 350 gsm (carton, 0.44 mm): Coated kraft back board
+- Kraft 450 gsm (carton, 0.56 mm): Heavy natural kraft carton
+- Recycled 400 gsm (carton, 0.5 mm): Post-consumer recycled carton board
+- Metallized 350 gsm (carton, 0.38 mm): Metallized carton for foil-look packaging
+- Liquid board 315 gsm (carton, 0.41 mm): PE-coated liquid packaging board for milk and juice cartons
+- Cupstock 280 gsm (carton, 0.37 mm): PE-coated cup board for paper cups and food service
+- C1S 350 gsm (carton, 0.46 mm): Coated one side SBS
+- C2S 300 gsm (carton, 0.38 mm): Coated two side SBS
+- F-flute (micro) (corrugated, 0.8 mm): Micro-flute, small retail boxes
+- F-flute kraft (corrugated, 0.8 mm): 0.8 mm micro-flute, kraft liner
+- E-flute white (corrugated, 1.6 mm): 1.6 mm E-flute, white liner
+- E-flute kraft (corrugated, 1.6 mm): 1.6 mm E-flute, kraft liner
+- D-flute (corrugated, 2.4 mm): 2.4 mm D-flute, double-face
+- B-flute (corrugated, 3 mm): 3 mm single wall, shipper boxes
+- C-flute (corrugated, 4 mm): 4 mm single wall, shipping cartons
+- EB-flute (corrugated, 4.6 mm): 4.6 mm E/B double wall
+- A-flute (corrugated, 4.8 mm): 4.8 mm A-flute, cushioned shipping
+- AB-flute (corrugated, 6.6 mm): 6.6 mm A/B double wall
+- BC double wall (corrugated, 7 mm): 7 mm double wall
+- Triple wall (corrugated, 15 mm): 15 mm heavy-duty export board
+- Rigid board 1200 micron (rigid, 1.2 mm): 1.2 mm rigid greyboard for luxury boxes
+- Rigid board 1500 micron (rigid, 1.5 mm): 1.5 mm rigid greyboard
+- Rigid board 2000 micron (rigid, 2 mm): 2.0 mm rigid greyboard for premium sets
+
+## Structures by family
+
+### Tuck-end cartons (21)
+
+- [Reverse tuck end](https://m0-ar.github.io/creaseos/app/dielines/reverse-tuck-end/) — ECMA A20.20.03.01
+- [Straight tuck end](https://m0-ar.github.io/creaseos/app/dielines/straight-tuck-end/) — ECMA A20.20.03.03
+- [Auto-lock bottom carton](https://m0-ar.github.io/creaseos/app/dielines/auto-lock-bottom/) — DM-AUTO-LOCK-01
+- [Full Tuck End Carton](https://m0-ar.github.io/creaseos/app/dielines/full-tuck-end/) — DM-TUCK-01
+- [Seal End Carton](https://m0-ar.github.io/creaseos/app/dielines/seal-end/) — DM-TUCK-02
+- [Tuck Top Carton](https://m0-ar.github.io/creaseos/app/dielines/tuck-top-carton/) — DM-TUCK-03
+- [Crash-lock bottom carton](https://m0-ar.github.io/creaseos/app/dielines/crash-lock-bottom/) — ECMA A60.20.00.03
+- [Snap-lock 1-2-3 bottom carton](https://m0-ar.github.io/creaseos/app/dielines/snap-lock-bottom/) — ECMA A55.20.01.03
+- [Hang-tab tuck carton](https://m0-ar.github.io/creaseos/app/dielines/hang-tab-carton/) — DM-CTN-01
+- [Window carton](https://m0-ar.github.io/creaseos/app/dielines/window-carton/) — DM-CTN-02
+- [Playing-card tuck box](https://m0-ar.github.io/creaseos/app/dielines/playing-card-box/) — DM-CTN-03
+- [Hinge-lid flip-top carton](https://m0-ar.github.io/creaseos/app/dielines/flip-top-carton/) — DM-CTN-04
+- [Tamper-evident pharma carton](https://m0-ar.github.io/creaseos/app/dielines/tamper-evident-carton/) — DM-CTN-05
+- [Hexagonal tuck carton](https://m0-ar.github.io/creaseos/app/dielines/hexagon-carton/) — DM-SHP-01
+- [Octagonal tuck carton](https://m0-ar.github.io/creaseos/app/dielines/octagon-carton/) — DM-SHP-02
+- [Triangular prism carton](https://m0-ar.github.io/creaseos/app/dielines/triangle-carton/) — DM-SHP-03
+- [Pillow box](https://m0-ar.github.io/creaseos/app/dielines/pillow-box/) — ECMA F70.01.00.00
+- [Perfume carton with neck insert](https://m0-ar.github.io/creaseos/app/dielines/perfume-carton/) — DM-SHP-05
+- [Wine carton with neck insert](https://m0-ar.github.io/creaseos/app/dielines/wine-carton/) — DM-SHP-06
+- [Tissue dispenser carton](https://m0-ar.github.io/creaseos/app/dielines/tissue-box/) — DM-SHP-07
+- [Tear-off dispenser carton](https://m0-ar.github.io/creaseos/app/dielines/dispenser-carton/) — DM-SHP-08
+
+### Sleeves & wraps (15)
+
+- [Paper sleeve](https://m0-ar.github.io/creaseos/app/dielines/paper-sleeve/) — DM-SLEEVE-01
+- [Belly band](https://m0-ar.github.io/creaseos/app/dielines/belly-band/) — DM-BAND-01
+- [Triangle Sleeve](https://m0-ar.github.io/creaseos/app/dielines/tri-sleeve/) — DM-SLV-01
+- [Square Sleeve](https://m0-ar.github.io/creaseos/app/dielines/square-sleeve/) — DM-SLV-02
+- [Pentagon Sleeve](https://m0-ar.github.io/creaseos/app/dielines/pent-sleeve/) — DM-SLV-03
+- [Hexagon Sleeve](https://m0-ar.github.io/creaseos/app/dielines/hex-sleeve/) — DM-SLV-04
+- [Heptagon Sleeve](https://m0-ar.github.io/creaseos/app/dielines/hept-sleeve/) — DM-SLV-05
+- [Octagon Sleeve](https://m0-ar.github.io/creaseos/app/dielines/oct-sleeve/) — DM-SLV-06
+- [Nonagon Sleeve](https://m0-ar.github.io/creaseos/app/dielines/nonagon-sleeve/) — DM-SLV-07
+- [Decagon Sleeve](https://m0-ar.github.io/creaseos/app/dielines/dec-sleeve/) — DM-SLV-08
+- [Cup Sleeve](https://m0-ar.github.io/creaseos/app/dielines/cup-sleeve/) — DM-SLV-09
+- [Jar Sleeve](https://m0-ar.github.io/creaseos/app/dielines/jar-sleeve/) — DM-SLV-10
+- [Bottle Band](https://m0-ar.github.io/creaseos/app/dielines/bottle-band/) — DM-SLV-11
+- [Drum Band](https://m0-ar.github.io/creaseos/app/dielines/drum-band/) — DM-SLV-12
+- [Slipcase](https://m0-ar.github.io/creaseos/app/dielines/slipcase/) — DM-SLV-13
+
+### Mailer boxes (6)
+
+- [Mailer box](https://m0-ar.github.io/creaseos/app/dielines/mailer-box/) — FEFCO 0427
+- [Straight Tuck Mailer](https://m0-ar.github.io/creaseos/app/dielines/straight-tuck-mailer/) — DM-TUCK-04
+- [E-commerce Mailer Box](https://m0-ar.github.io/creaseos/app/dielines/ecommerce-mailer/) — DM-TUCK-05
+- [Document Mailer](https://m0-ar.github.io/creaseos/app/dielines/document-mailer/) — DM-TUCK-06
+- [Wing Mailer](https://m0-ar.github.io/creaseos/app/dielines/wing-mailer/) — DM-HINGE-07
+- [Two Piece Mailer](https://m0-ar.github.io/creaseos/app/dielines/two-piece-mailer/) — DM-2PC-01
+
+### Shipping boxes (17)
+
+- [Shipping box (RSC)](https://m0-ar.github.io/creaseos/app/dielines/shipping-box/) — FEFCO 0201
+- [One Piece Shipper](https://m0-ar.github.io/creaseos/app/dielines/one-piece-shipper/) — DM-TUCK-07
+- [Hinged Lid Shipper](https://m0-ar.github.io/creaseos/app/dielines/hinged-lid-shipper/) — DM-HINGE-08
+- [Two Piece Shipper](https://m0-ar.github.io/creaseos/app/dielines/two-piece-shipper/) — DM-2PC-02
+- [Half Slotted Container](https://m0-ar.github.io/creaseos/app/dielines/half-slotted-container/) — DM-SHIP-01
+- [Full Overlap Container](https://m0-ar.github.io/creaseos/app/dielines/full-overlap-container/) — DM-SHIP-02
+- [Edge Protector](https://m0-ar.github.io/creaseos/app/dielines/edge-protector/) — DM-SHIP-03
+- [Centre special slotted container](https://m0-ar.github.io/creaseos/app/dielines/center-special-container/) — FEFCO 0204
+- [Crash-lock bottom box with flap top](https://m0-ar.github.io/creaseos/app/dielines/fefco-0711/) — FEFCO 0711
+- [Crash-lock bottom box with tuck lid](https://m0-ar.github.io/creaseos/app/dielines/fefco-0713/) — FEFCO 0713
+- [Wrap-around case](https://m0-ar.github.io/creaseos/app/dielines/wrap-around-blank/) — FEFCO 0406
+- [Five-panel wrap folder](https://m0-ar.github.io/creaseos/app/dielines/fefco-0409/) — FEFCO 0409
+- [Slotted partition set (12 cells)](https://m0-ar.github.io/creaseos/app/dielines/partition-set/) — DM-COR-01
+- [Corrugated pad](https://m0-ar.github.io/creaseos/app/dielines/corrugated-pad/) — FEFCO 0900
+- [Scored pad liner](https://m0-ar.github.io/creaseos/app/dielines/scored-pad/) — DM-COR-02
+- [Octabin bulk bin](https://m0-ar.github.io/creaseos/app/dielines/octabin/) — DM-COR-05
+- [End caps (pair)](https://m0-ar.github.io/creaseos/app/dielines/end-cap/) — DM-COR-06
+
+### Trays & two-piece (18)
+
+- [Telescope box](https://m0-ar.github.io/creaseos/app/dielines/telescope-box/) — FEFCO 0415
+- [Drawer box](https://m0-ar.github.io/creaseos/app/dielines/drawer-box/) — DM-DRAWER-01
+- [Open Top Tray](https://m0-ar.github.io/creaseos/app/dielines/open-tray/) — DM-TRAY-01
+- [Lipped Tray](https://m0-ar.github.io/creaseos/app/dielines/lipped-tray/) — DM-TRAY-02
+- [Nesting Tray](https://m0-ar.github.io/creaseos/app/dielines/nesting-tray/) — DM-TRAY-03
+- [Triangle Tray](https://m0-ar.github.io/creaseos/app/dielines/triangle-tray/) — DM-POLY-01
+- [Pentagon Tray](https://m0-ar.github.io/creaseos/app/dielines/pentagon-tray/) — DM-POLY-02
+- [Hexagon Tray](https://m0-ar.github.io/creaseos/app/dielines/hexagon-tray/) — DM-POLY-03
+- [Heptagon Tray](https://m0-ar.github.io/creaseos/app/dielines/heptagon-tray/) — DM-POLY-04
+- [Octagon Tray](https://m0-ar.github.io/creaseos/app/dielines/octagon-tray/) — DM-POLY-05
+- [Nonagon Tray](https://m0-ar.github.io/creaseos/app/dielines/nonagon-tray/) — DM-POLY-06
+- [Decagon Tray](https://m0-ar.github.io/creaseos/app/dielines/decagon-tray/) — DM-POLY-07
+- [Dodecagon Tray](https://m0-ar.github.io/creaseos/app/dielines/dodecagon-tray/) — DM-POLY-08
+- [Round Tray](https://m0-ar.github.io/creaseos/app/dielines/round-tray/) — DM-POLY-09
+- [Pyramid Box](https://m0-ar.github.io/creaseos/app/dielines/pyramid-box/) — DM-POLY-10
+- [Two Piece Tray](https://m0-ar.github.io/creaseos/app/dielines/two-piece-tray/) — DM-2PC-03
+- [Produce tray with corner posts](https://m0-ar.github.io/creaseos/app/dielines/produce-tray/) — DM-COR-04
+- [Matchbox drawer with ribbon pull](https://m0-ar.github.io/creaseos/app/dielines/matchbox-ribbon/) — DM-RGD-03
+
+### Display & retail (7)
+
+- [Counter display unit](https://m0-ar.github.io/creaseos/app/dielines/counter-display/) — DM-CDISP-01
+- [Shelf display tray](https://m0-ar.github.io/creaseos/app/dielines/shelf-tray/) — DM-SHELF-01
+- [Shelf Ready Tray](https://m0-ar.github.io/creaseos/app/dielines/shelf-ready-tray/) — DM-DISP-01
+- [Header Display](https://m0-ar.github.io/creaseos/app/dielines/header-display/) — DM-DISP-02
+- [Floor Display](https://m0-ar.github.io/creaseos/app/dielines/floor-display/) — DM-DISP-03
+- [Tent Card](https://m0-ar.github.io/creaseos/app/dielines/tent-card/) — DM-DISP-04
+- [Shelf-ready tear-off tray](https://m0-ar.github.io/creaseos/app/dielines/shelf-ready-tear-tray/) — DM-COR-03
+
+### Food & bakery (17)
+
+- [Cake box](https://m0-ar.github.io/creaseos/app/dielines/cake-box/) — DM-CAKE-01
+- [Pizza box](https://m0-ar.github.io/creaseos/app/dielines/pizza-box/) — DM-PIZZA-01
+- [Donut Box](https://m0-ar.github.io/creaseos/app/dielines/donut-box/) — DM-HINGE-01
+- [Takeaway Box](https://m0-ar.github.io/creaseos/app/dielines/takeaway-box/) — DM-HINGE-02
+- [Burger Clamshell](https://m0-ar.github.io/creaseos/app/dielines/burger-clamshell/) — DM-HINGE-03
+- [Bakery Box](https://m0-ar.github.io/creaseos/app/dielines/bakery-box/) — DM-HINGE-04
+- [Cookie Box](https://m0-ar.github.io/creaseos/app/dielines/cookie-box/) — DM-HINGE-05
+- [Pastry Box](https://m0-ar.github.io/creaseos/app/dielines/pastry-box/) — DM-HINGE-06
+- [Food Boat](https://m0-ar.github.io/creaseos/app/dielines/food-boat/) — DM-FOOD-01
+- [Tea Sachet](https://m0-ar.github.io/creaseos/app/dielines/tea-sachet/) — DM-FOOD-02
+- [Gable-top carton](https://m0-ar.github.io/creaseos/app/dielines/gable-top-carton/) — ECMA A10.75
+- [French-fries scoop](https://m0-ar.github.io/creaseos/app/dielines/fries-scoop/) — DM-FDS-01
+- [Take-out pail](https://m0-ar.github.io/creaseos/app/dielines/takeout-pail/) — DM-FDS-02
+- [Popcorn box](https://m0-ar.github.io/creaseos/app/dielines/popcorn-box/) — DM-FDS-03
+- [Sandwich wedge pack](https://m0-ar.github.io/creaseos/app/dielines/sandwich-wedge/) — DM-FDS-04
+- [Paper cup](https://m0-ar.github.io/creaseos/app/dielines/paper-cup/) — DM-FDS-05
+- [Cone sleeve](https://m0-ar.github.io/creaseos/app/dielines/cone-sleeve/) — DM-FDS-06
+
+### Bags (6)
+
+- [Paper bag](https://m0-ar.github.io/creaseos/app/dielines/paper-bag/) — DM-BAG-01
+- [Fold-over top bag](https://m0-ar.github.io/creaseos/app/dielines/fold-top-bag/) — DM-BAG-02
+- [Boutique Bag](https://m0-ar.github.io/creaseos/app/dielines/boutique-bag/) — DM-BAG-03
+- [Gift Bag](https://m0-ar.github.io/creaseos/app/dielines/gift-bag/) — DM-BAG-04
+- [Flat Bag](https://m0-ar.github.io/creaseos/app/dielines/flat-bag/) — DM-BAG-05
+- [Wine Bag](https://m0-ar.github.io/creaseos/app/dielines/wine-bag/) — DM-BAG-06
+
+### Cards & flat print (11)
+
+- [Greeting card](https://m0-ar.github.io/creaseos/app/dielines/greeting-card/) — DM-CARD-01
+- [Postcard](https://m0-ar.github.io/creaseos/app/dielines/postcard/) — DM-POST-01
+- [Tri-fold Card](https://m0-ar.github.io/creaseos/app/dielines/tri-fold-card/) — DM-CRD-01
+- [Gate-fold Card](https://m0-ar.github.io/creaseos/app/dielines/gate-fold-card/) — DM-CRD-02
+- [Concertina Card](https://m0-ar.github.io/creaseos/app/dielines/concertina-card/) — DM-CRD-03
+- [Book Jacket](https://m0-ar.github.io/creaseos/app/dielines/book-jacket/) — DM-CRD-04
+- [Swing Tag](https://m0-ar.github.io/creaseos/app/dielines/swing-tag/) — DM-CRD-05
+- [Bookmark](https://m0-ar.github.io/creaseos/app/dielines/bookmark/) — DM-CRD-06
+- [Coaster](https://m0-ar.github.io/creaseos/app/dielines/coaster/) — DM-CRD-07
+- [Envelope](https://m0-ar.github.io/creaseos/app/dielines/envelope/) — DM-CRD-08
+- [Blister card](https://m0-ar.github.io/creaseos/app/dielines/blister-card/) — ECMA F80
+
+### Rigid-style boxes (7)
+
+- [Rigid-style tray](https://m0-ar.github.io/creaseos/app/dielines/rigid-tray/) — DM-RIGID-01
+- [Magnetic Book Box](https://m0-ar.github.io/creaseos/app/dielines/magnetic-book-box/) — DM-HINGE-09
+- [Rigid Lid Box](https://m0-ar.github.io/creaseos/app/dielines/rigid-lid/) — DM-2PC-04
+- [Rigid Shoulder Box](https://m0-ar.github.io/creaseos/app/dielines/rigid-shoulder-box/) — DM-2PC-05
+- [Rigid Collar Box](https://m0-ar.github.io/creaseos/app/dielines/rigid-collar-box/) — DM-2PC-06
+- [Rigid set-up box (core + wrap files)](https://m0-ar.github.io/creaseos/app/dielines/rigid-setup-box/) — DM-RGD-01
+- [Rigid magnetic book box (boards + wrap)](https://m0-ar.github.io/creaseos/app/dielines/rigid-book-wrap/) — DM-RGD-02
+
+### Carriers (4)
+
+- [Bottle carrier](https://m0-ar.github.io/creaseos/app/dielines/bottle-carrier/) — DM-CARRIER-01
+- [Gable box](https://m0-ar.github.io/creaseos/app/dielines/gable-box/) — DM-GABLE-01
+- [Cup Carrier](https://m0-ar.github.io/creaseos/app/dielines/cup-carrier/) — DM-CARR-01
+- [Basket Carrier](https://m0-ar.github.io/creaseos/app/dielines/basket-carrier/) — DM-CARR-02
+
+### Merchandise & hanging (5)
+
+- [Hanging box](https://m0-ar.github.io/creaseos/app/dielines/hanging-box/) — DM-HANG-01
+- [Sock Hanger](https://m0-ar.github.io/creaseos/app/dielines/sock-hanger/) — DM-MERCH-01
+- [Earring Card](https://m0-ar.github.io/creaseos/app/dielines/earring-card/) — DM-MERCH-02
+- [Neck Tag](https://m0-ar.github.io/creaseos/app/dielines/neck-tag/) — DM-MERCH-03
+- [Round Tag](https://m0-ar.github.io/creaseos/app/dielines/round-tag/) — DM-MERCH-04
+
+### Folders & wallets (5)
+
+- [Document folder](https://m0-ar.github.io/creaseos/app/dielines/document-folder/) — DM-FOLDER-01
+- [Document Wallet](https://m0-ar.github.io/creaseos/app/dielines/document-wallet/) — DM-FOLD-02
+- [Presentation Folder](https://m0-ar.github.io/creaseos/app/dielines/presentation-folder/) — DM-FOLD-03
+- [Ring Binder](https://m0-ar.github.io/creaseos/app/dielines/ring-binder/) — DM-FOLD-04
+- [CD wallet](https://m0-ar.github.io/creaseos/app/dielines/cd-wallet/) — DM-RGD-04
+
+### Labels & containers (17)
+
+- [Drink can sleeve](https://m0-ar.github.io/creaseos/app/dielines/can-sleeve/) — DM-CON-01
+- [Bottle wrap-around label](https://m0-ar.github.io/creaseos/app/dielines/bottle-wrap-label/) — DM-CON-02
+- [Wine bottle labels](https://m0-ar.github.io/creaseos/app/dielines/wine-labels/) — DM-CON-03
+- [Jar label and lid label](https://m0-ar.github.io/creaseos/app/dielines/jar-labels/) — DM-CON-04
+- [Squeeze tube](https://m0-ar.github.io/creaseos/app/dielines/squeeze-tube/) — DM-CON-05
+- [Stand-up pouch](https://m0-ar.github.io/creaseos/app/dielines/stand-up-pouch/) — DM-CON-06
+- [Pillow pack flow wrap](https://m0-ar.github.io/creaseos/app/dielines/pillow-pack/) — DM-CON-07
+- [Lip balm label](https://m0-ar.github.io/creaseos/app/dielines/lip-balm-label/) — DM-CON-08
+- [Candle jar wrap](https://m0-ar.github.io/creaseos/app/dielines/candle-jar-wrap/) — DM-CON-09
+- [Perfume atomizer label](https://m0-ar.github.io/creaseos/app/dielines/perfume-atomizer-label/) — DM-CON-10
+- [Dropper bottle label](https://m0-ar.github.io/creaseos/app/dielines/dropper-bottle-label/) — DM-CON-11
+- [Square jar label](https://m0-ar.github.io/creaseos/app/dielines/square-jar-label/) — DM-CON-12
+- [Hexagonal jar label](https://m0-ar.github.io/creaseos/app/dielines/hex-jar-label/) — DM-CON-13
+- [Food tin label](https://m0-ar.github.io/creaseos/app/dielines/food-tin-label/) — DM-CON-14
+- [Vial label](https://m0-ar.github.io/creaseos/app/dielines/vial-label/) — DM-CON-15
+- [Condiment bottle labels](https://m0-ar.github.io/creaseos/app/dielines/condiment-bottle-labels/) — DM-CON-16
+- [Handled jug label](https://m0-ar.github.io/creaseos/app/dielines/handled-jug-label/) — DM-CON-17

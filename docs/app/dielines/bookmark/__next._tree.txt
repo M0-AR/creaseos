@@ -1,5 +1,6 @@
-:HL["/creaseos/app/_next/static/chunks/1_qcgiimif8-g.css","style"]
+:HL["/creaseos/app/_next/static/chunks/14pbdp-ipu70z.css","style"]
+:HL["/creaseos/app/packs/bookmark.webp","image"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"id","t":"d","k":"bookmark","s":[]},"h":131168,"c":"$Q3"}]]
 1:[["children",{"s":"dielines","h":262240,"c":"$Q2"}]]
-0:{"b":"b4Hb8kQDHkhNGTUr9_UW3","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
+0:{"b":"lHt4hOI9nzlpBOtr7mfoU","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}

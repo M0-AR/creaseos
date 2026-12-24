@@ -13,7 +13,7 @@ Status values: **Live** — usable in the browser on GitHub Pages. **Live (local
 | --- | --- | --- | --- | --- |
 | 1 | Bilingual landing showcase with 15 sections | `docs/preview.html`, `docs/assets/creaseos.js`, `docs/assets/creaseos.css` | Showcase home | Live |
 | 2 | Live 3D folded-box hero with orbit, zoom, pause and reduced-motion support; static SVG fallback without WebGL | `docs/assets/fold3d.js`, `docs/assets/creaseos.js` | Showcase home → hero canvas; button **Pause motion** | Live |
-| 3 | Real project numbers from generated data (100 structures, 13 families, 30 boards, 9 tools, 3 export formats, 14 categories) | `docs/assets/data.json`, `scripts/gen-showcase-data.ts` | Showcase home → numbers strip | Live |
+| 3 | Real project numbers from generated data (156 structures, 14 families, 32 boards, 9 tools, 3 export formats, 14 categories) | `docs/assets/data.json`, `scripts/gen-showcase-data.ts` | Showcase home → numbers strip | Live |
 | 4 | Live embedded demo tabs (library, generator, Studio, mockup tool, barcode generator) with ARIA tabs, keyboard arrows, lazy iframes and deep links | `docs/assets/creaseos.js` `renderDemoTabs`, `selectDemoTab`, `launchDemo` | Showcase → **Live demo** → choose tab → **Launch interactive demo** | Live |
 | 5 | Real screen-recording video and GIF with poster | `docs/assets/demo.mp4`, `docs/assets/demo.gif`, `docs/assets/demo-poster.jpg` | Showcase → **Video** | Live |
 | 6 | Folding game: 8 missions on the mailer-box dieline, retries, undo, reset, keyboard 1–4 / U, results table against engine angles, local progress | `docs/assets/creaseos.js` `initGame`, `answerGame`, `undoGame`; `docs/assets/fold3d.js` | Showcase → **Game** | Live (local) |
@@ -28,11 +28,11 @@ Status values: **Live** — usable in the browser on GitHub Pages. **Live (local
 | # | Feature | Code location | Online click path | Status |
 | --- | --- | --- | --- | --- |
 | 12 | Home page with search entry, featured structures, families and tools | `src/app/page.tsx` | App → **Home** | Live |
-| 13 | 100 parametric structures across 13 families and 14 categories | `src/lib/engine/structures.ts`, `src/lib/engine/families.ts` | App → **Dielines** | Live |
+| 13 | 156 parametric structures across 14 families and 15 categories, with ECMA and FEFCO codes where the style has one | `src/lib/engine/structures.ts`, `src/lib/engine/families.ts`, `src/lib/engine/styles/` | App → **Dielines** | Live |
 | 14 | Search, family/category filters and structure cards | `src/components/DielineLibrary.tsx`, `src/components/StructureCard.tsx` | App → **Dielines** → search or filter | Live |
 | 15 | Structure detail page: flat blank, dimensions, stats, boards, flat/folded 3D | `src/app/dielines/[id]/page.tsx`, `src/components/FoldPreview.tsx` | App → **Dielines** → any card, e.g. `/dielines/reverse-tuck-end/` | Live |
 | 16 | Interactive fold preview: click creases or play folding | `src/components/FoldPreview.tsx`, `src/lib/engine/fold.ts` | Any structure page → **3D fold** panel | Live |
-| 17 | 30 board stocks with caliper, use and notes | `src/lib/engine/boards.ts` | Any structure page → board list; generator → **Board** | Live |
+| 17 | 32 board stocks with caliper, use and notes, including liquid packaging board and cupstock | `src/lib/engine/boards.ts` | Any structure page → board list; generator → **Board** | Live |
 | 18 | One-click jump from a structure to the generator, calculator or Studio | `src/components/StructureCard.tsx`, `src/app/dielines/[id]/page.tsx` | Structure page → action buttons | Live |
 
 ## 3. Tools
@@ -100,8 +100,29 @@ Open the Studio at <https://m0-ar.github.io/creaseos/app/studio/>. The **Design*
 | 65 | Learn hub with practical packaging, prepress, tool and compliance guides | `src/app/learn/page.tsx` | App → **Learn** | Live |
 | 66 | Complete Arabic interface with RTL layout, sizes kept in written order, and translated catalog, panel names, tools and Studio | `src/lib/i18n/*`, `src/components/Localizer.tsx`, `src/app/globals.css` | App header → **العربية**; or append `?lang=ar` | Live (local) |
 | 67 | Static export with trailing slashes, `/creaseos/app` base path and offline reuse after load | `next.config.ts`, `docs/app/` | Open any app page; reload works from static files | Live |
-| 68 | Unit test suite (13 files, 825 tests) | `src/lib/**/__tests__` | Run `npm test` | Live |
+| 68 | Unit test suite (35 files, 2,034 tests) | `src/lib/**/__tests__` | Run `npm test` | Live |
 | 69 | Showcase game and quiz progress plus app language/projects in local storage | `docs/assets/creaseos.js`, `src/lib/i18n/language.ts`, `src/lib/tools/project.ts` | Use the features, then reload the page | Live (local) |
+
+## 6. Product images, presets, scenes and content
+
+| # | Feature | Code location | Online click path | Status |
+| --- | --- | --- | --- | --- |
+| 70 | 673 named size presets for real products (e.g. "Perfume 50 ml", "Pizza 12 in", "Milk 1 L") | `src/lib/engine/presets.ts` | Structure page → **Size presets**; generator → **Size preset** | Live |
+| 71 | Labels and containers: can sleeve, bottle and wine labels, jar labels, squeeze tube, stand-up pouch, pillow pack, lip balm and candle labels, wrapping round a 3D body | `src/lib/engine/styles/containers.ts`, `src/lib/client/containerMesh.ts` | App → **Dielines** → Labels & containers | Live |
+| 72 | 13 invented sample brands that dress any structure with original artwork (Studio layers) | `src/lib/art/` | Studio → **Sample brands**; mockup tool → **Sample artwork** | Live |
+| 73 | Product photo of every structure, rendered from the engine | `scripts/render-packs.mjs`, `public/packs/` | Dielines cards, structure pages, home page | Live |
+| 74 | 24 lit scene presets and 6 motion presets with MP4/WebM recording on the device | `src/lib/client/scenes.ts`, `motion.ts`, `recorder.ts` | `/tools/packaging-mockup-tool/` | Live |
+| 75 | Home page with a live 3D frame (flat, fold, photo, spin), a shelf of packs and a scene gallery | `src/components/home/HomeHero.tsx`, `src/app/page.tsx` | App → **Home** | Live |
+| 76 | "Choose what you're making" use-case groups in the library | `src/lib/content/usecases.ts` | App → **Dielines** | Live |
+| 77 | 8 industry guides and a 92-term glossary | `src/lib/content/`, `src/app/industries`, `src/app/glossary` | App → **Industries**, **Glossary** | Live |
+| 78 | `llms.txt` site summary for AI assistants | `scripts/gen-llms.ts`, `docs/llms.txt` | <https://m0-ar.github.io/creaseos/llms.txt> | Live |
+| 79 | Mockups library: every product photo in 14 families, with search and links to the mockup tool and Studio | `src/app/mockups`, `src/components/MockupLibrary.tsx`, `src/lib/content/mockupFamilies.ts` | App → **Mockups** | Live |
+| 80 | Library filters: standard, material, features, size, industry and sort, with live counts | `src/lib/engine/facets.ts`, `src/components/DielineLibrary.tsx` | App → **Dielines** | Live |
+| 81 | Inside, manufacturer's and outside sizes measured from each structure's real geometry | `src/lib/engine/sizes.ts` | Generator, box size calculator, structure pages | Live |
+| 82 | Generator with the flat blank and a branded 3D preview side by side; card-deck size helper | `src/components/DielineGenerator.tsx`, `src/lib/tools/cardDeck.ts` | `/tools/dieline-generator/` | Live |
+| 83 | 8 more containers: perfume atomizer, dropper bottle, square and hex jars, food tin, vial, condiment bottle, gallon jug | `src/lib/engine/styles/containers.ts`, `src/lib/client/containerMesh.ts` | App → **Dielines** → Labels & containers | Live |
+| 84 | CF2 die-maker export; XJDF 2.2 and JDF 1.8 job tickets (in the proof pack) | `src/lib/engine/exports.ts`, `src/lib/tools/jobTicket.ts` | Generator → **CF2**; Studio → **Outputs** | Live |
+| 85 | Packaging standards, seasonal bundles and launch showcases | `src/app/standards`, `src/app/seasonal`, `src/app/showcase`, `src/lib/content/` | Footer and Learn | Live |
 
 ## Not available online (and why)
 

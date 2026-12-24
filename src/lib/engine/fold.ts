@@ -94,12 +94,17 @@ function hingeMatrix(p: Panel, t: number): Mat4 {
 }
 
 export function rootMatrix(root: FoldRoot | undefined, p: Panel, t: number): Mat4 {
-  if (!root || (!root.target && !root.flip)) return IDENTITY;
+  if (!root || (!root.target && !root.flip && !root.rotate)) return IDENTITY;
   const [cx, cy] = centroid(p.polygon);
   const tx = root.target ? cx + (root.target[0] - cx) * t : cx;
   const ty = root.target ? cy + (root.target[1] - cy) * t : cy;
   const tz = root.target ? root.target[2] * t : 0;
-  const rot = root.flip ? rotationX(Math.PI * t) : IDENTITY;
+  let rot = root.flip ? rotationX(Math.PI * t) : IDENTITY;
+  if (root.rotate) {
+    // degrees about the engine x, y and z axes, applied in that order after the flip, about the piece's centre
+    const [rx, ry, rz] = root.rotate.map((deg) => (deg * Math.PI * t) / 180);
+    rot = multiply(rotationAxis(0, 0, 1, rz), multiply(rotationAxis(0, 1, 0, ry), multiply(rotationAxis(1, 0, 0, rx), rot)));
+  }
   return multiply(translation(tx, ty, tz), multiply(rot, translation(-cx, -cy, 0)));
 }
 

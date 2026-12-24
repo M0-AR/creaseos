@@ -2,7 +2,7 @@
 
 # CreaseOS
 
-**Packaging design in your browser: 100 structures, 9 tools, a full artwork studio, real 3D folding — in English and Arabic.**
+**Packaging design in your browser: 156 structures, 9 tools, a full artwork studio, real 3D folding — in English and Arabic.**
 
 [![Live app](https://img.shields.io/badge/live-app-6d3bf5)](https://m0-ar.github.io/creaseos/app/)
 [![Showcase](https://img.shields.io/badge/live-showcase-0f9d8a)](https://m0-ar.github.io/creaseos/preview.html)
@@ -19,11 +19,11 @@
 
 ## In one minute
 
-CreaseOS is a complete packaging workstation that runs entirely in the browser. A brand manager, designer, printer or student can pick one of **100 parametric structures across 13 families**, size it on one of **30 real boards**, generate a millimetre-accurate **dieline in SVG, DXF or PDF**, place artwork on it in the **Artwork Studio**, check it, fold it in **3D**, estimate its **cost**, check **UK EPR / PPWR** readiness, make a **mockup**, and hand a **proof pack** to the printer.
+CreaseOS is a complete packaging workstation that runs entirely in the browser. A brand manager, designer, printer or student can pick one of **156 parametric structures across 14 families** (or one of 673 named product sizes), size it on one of **32 real boards**, generate a millimetre-accurate **dieline in SVG, DXF or PDF**, place artwork on it in the **Artwork Studio**, check it, fold it in **3D**, estimate its **cost**, check **UK EPR / PPWR** readiness, make a **mockup**, and hand a **proof pack** to the printer.
 
 It is built for the whole workflow — not a toy calculator:
 
-- **15 screens** plus a 404 page, including a bilingual showcase, the catalog, nine tools, Studio and Learn.
+- **23 screens** plus a 404 page, including a bilingual showcase, the catalog, a mockups library, nine tools, Studio, Learn, industry guides, standards, seasonal bundles, launch showcases and a glossary.
 - **100% static.** No account, no server, no database. It loads from GitHub Pages and works offline after the first visit.
 - **English and Arabic** with true right-to-left layout, not a partial translation.
 - **Real output.** Files are generated from the same geometry engine the 3D preview uses, so the flat blank and the folded box always agree.
@@ -85,7 +85,7 @@ The complete, verifiable list — every feature with its code location, exact on
 
 | Area | What you get |
 | --- | --- |
-| **Catalog** | 100 structures, 13 families, 14 categories, 30 boards, search and filters, structure pages with flat blank, dimensions and folded 3D |
+| **Catalog** | 156 structures (ECMA and FEFCO styles, from milk cartons and perfume boxes to crash-lock shippers, rigid set-up boxes and can, bottle, jar, tube and pouch labels), 673 size presets, 14 families, 15 categories, 32 boards, product photos of every structure with invented sample brands, search and filters, structure pages with flat blank, dimensions and folded 3D |
 | **Dieline generator** | Inside / manufacturing / outside sizing, mm / cm / inch, structural options, flat + 3D preview, SVG / DXF / PDF |
 | **Box size calculator** | Convert between inside, manufacturing and outside sizes, blanks per sheet and shipped size |
 | **Barcode generator** | EAN-13, UPC-A, ITF-14, Code 128, Code 39, ITF; check digits, magnification, quiet zones, bearer bars, SVG / PDF / PNG |

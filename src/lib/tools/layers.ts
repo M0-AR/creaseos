@@ -96,6 +96,11 @@ export interface QrLayer extends ArtworkLayerBase {
 
 export type ArtworkLayer = ImageLayer | TextLayer | RectLayer | BarcodeLayer | QrLayer;
 
+/** SVG images are vector: they have no pixel resolution to check. */
+export function isVectorImage(src: string): boolean {
+  return /^data:image\/svg\+xml/i.test(src) || /\.svg(\?|#|$)/i.test(src);
+}
+
 let seq = 0;
 function layerId(prefix: string): string {
   seq = (seq + 1) % 0xffffff;
@@ -631,11 +636,15 @@ export function runPrintChecks(
       });
     }
 
+    // The footprint on the panel: layers are rotated about their centre, so a turned layer (vertical text on a
+    // side wall) covers its rotated bounding box, not its unrotated one.
+    const rad = ((layer.angle ?? 0) * Math.PI) / 180;
+    const halfW = (Math.abs(layer.w * Math.cos(rad)) + Math.abs(layer.h * Math.sin(rad))) / 2;
+    const halfH = (Math.abs(layer.w * Math.sin(rad)) + Math.abs(layer.h * Math.cos(rad))) / 2;
+    const cx = layer.x + layer.w / 2;
+    const cy = layer.y + layer.h / 2;
     const nearEdge = (m: number) =>
-      layer.x < m - 0.01 ||
-      layer.y < m - 0.01 ||
-      layer.x + layer.w > box.w - m + 0.01 ||
-      layer.y + layer.h > box.h - m + 0.01;
+      cx - halfW < m - 0.01 || cy - halfH < m - 0.01 || cx + halfW > box.w - m + 0.01 || cy + halfH > box.h - m + 0.01;
 
     if (layer.kind === "image") {
       if (!layer.src) {
@@ -647,9 +656,19 @@ export function runPrintChecks(
           layerId: layer.id,
           panelId: layer.panelId,
         });
+      } else if (isVectorImage(layer.src)) {
+        checks.push({
+          id: `vector-ok-${layer.id}`,
+          level: "pass",
+          title: "Vector image",
+          detail: `Layer ${layerLabel(layer)} is vector artwork and prints sharp at any size on ${where}.`,
+          layerId: layer.id,
+          panelId: layer.panelId,
+        });
       } else if (layer.naturalW > 0 && layer.naturalH > 0) {
         const dpi = effectiveDpi(layer.naturalW, layer.naturalH, layer.w, layer.h, layer.fit);
-        const rounded = Math.round(dpi.dpi);
+        // round down, so a 299.6 dpi warning never reads "300 dpi"
+        const rounded = Math.floor(dpi.dpi);
         if (dpi.dpi < minDpi) {
           checks.push({
             id: `raster-low-${layer.id}`,

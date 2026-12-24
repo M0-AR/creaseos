@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SEASONAL_UI } from "@/lib/content/seasonal";
+import { SHOWCASE_UI } from "@/lib/content/showcases";
+import { STANDARDS_UI } from "@/lib/content/standards";
 
 export const metadata: Metadata = {
   title: "Learn packaging dielines & prepress",
@@ -392,6 +395,27 @@ export default function LearnPage() {
         >
           Quick reference
         </a>
+        <Link
+          href="/industries"
+          className="rounded-full border border-line bg-paper px-3.5 py-1.5 text-xs font-medium text-ink transition hover:border-brand hover:text-brand-dark"
+        >
+          Packaging by industry
+        </Link>
+        <Link
+          href="/glossary"
+          className="rounded-full border border-line bg-paper px-3.5 py-1.5 text-xs font-medium text-ink transition hover:border-brand hover:text-brand-dark"
+        >
+          Glossary
+        </Link>
+        <Link href="/standards" className="rounded-full border border-line bg-paper px-3.5 py-1.5 text-xs font-medium text-ink transition hover:border-brand hover:text-brand-dark">
+          {STANDARDS_UI.navLabel}
+        </Link>
+        <Link href="/seasonal" className="rounded-full border border-line bg-paper px-3.5 py-1.5 text-xs font-medium text-ink transition hover:border-brand hover:text-brand-dark">
+          {SEASONAL_UI.navLabel}
+        </Link>
+        <Link href="/showcase" className="rounded-full border border-line bg-paper px-3.5 py-1.5 text-xs font-medium text-ink transition hover:border-brand hover:text-brand-dark">
+          {SHOWCASE_UI.navLabel}
+        </Link>
       </nav>
 
       <div className="mt-12 space-y-16">

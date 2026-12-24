@@ -18,6 +18,8 @@ import {
   getBoard,
   getStructure,
   toMm,
+  sharedEdges,
+  verifyDieline,
   transformPoint,
   validateDims,
   type Dieline,
@@ -47,21 +49,6 @@ function pointOnBoundary(point: Vec2, poly: Vec2[]): boolean {
     if (d < 1e-6) return true;
   }
   return false;
-}
-
-function isConvex(poly: Vec2[]): boolean {
-  let sign = 0;
-  for (let i = 0; i < poly.length; i++) {
-    const a = poly[i];
-    const b = poly[(i + 1) % poly.length];
-    const c = poly[(i + 2) % poly.length];
-    const cross = (b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0]);
-    if (Math.abs(cross) < 1e-9) continue;
-    const s = Math.sign(cross);
-    if (sign === 0) sign = s;
-    else if (s !== sign) return false;
-  }
-  return true;
 }
 
 function worldBBox(d: Dieline, panelIds?: string[]) {
@@ -126,6 +113,14 @@ const FLAT_LIMITS: Record<string, { minPanels: number; minCrease: number }> = {
   "neck-tag": { minPanels: 1, minCrease: 0 },
   "round-tag": { minPanels: 1, minCrease: 0 },
   "sock-hanger": { minPanels: 2, minCrease: 50 },
+  // flat pieces, or blanks whose folds are all V-grooves (partial cuts) rather than plain creases
+  "cone-sleeve": { minPanels: 1, minCrease: 0 },
+  "corrugated-pad": { minPanels: 1, minCrease: 0 },
+  "blister-card": { minPanels: 1, minCrease: 0 },
+  "partition-set": { minPanels: 4, minCrease: 0 },
+  "scored-pad": { minPanels: 3, minCrease: 50 },
+  "rigid-setup-box": { minPanels: 4, minCrease: 0 },
+  "rigid-book-wrap": { minPanels: 4, minCrease: 0 },
 };
 
 const LOW_PROFILE = new Set([
@@ -145,15 +140,21 @@ const LOW_PROFILE = new Set([
   "round-tag",
   "tea-sachet",
   "flat-bag",
+  // shown flat: the engine cannot bend board into a curve, so these are previewed as pressed-flat blanks
+  "pillow-box",
+  "paper-cup",
+  "cone-sleeve",
+  "corrugated-pad",
+  "blister-card",
 ]);
 
 describe("catalog", () => {
-  it("ships 100 unique, valid structures across 13 families", () => {
-    expect(STRUCTURES).toHaveLength(100);
-    expect(new Set(STRUCTURES.map((s) => s.id)).size).toBe(100);
+  it("ships 156 unique, valid structures across 14 families", () => {
+    expect(STRUCTURES).toHaveLength(156);
+    expect(new Set(STRUCTURES.map((s) => s.id)).size).toBe(156);
     const families = new Set(STRUCTURES.filter((s) => s.category !== "custom").map((s) => s.category));
-    expect(families.size).toBe(13);
-    expect(Object.keys(CATEGORY_LABELS)).toHaveLength(14);
+    expect(families.size).toBe(14);
+    expect(Object.keys(CATEGORY_LABELS)).toHaveLength(15);
     expect(new Set(Object.keys(CATEGORY_LABELS))).toEqual(new Set([...families, "custom"]));
     for (const family of families) {
       expect(STRUCTURES.some((s) => s.category === family)).toBe(true);
@@ -185,7 +186,8 @@ describe.each(STRUCTURES.map((s) => [s.id, s] as const))("structure %s", (_id, s
   const { L, W, H } = structure.dims;
 
   it("builds a sane flat blank at default dimensions", () => {
-    const limits = FLAT_LIMITS[_id] ?? { minPanels: 4, minCrease: 50 };
+    // labels and wraps are flat pieces: their 3D shape comes from the container they go on
+    const limits = FLAT_LIMITS[_id] ?? (d.container ? { minPanels: 1, minCrease: 0 } : { minPanels: 4, minCrease: 50 });
     expect(d.panels.length).toBeGreaterThanOrEqual(limits.minPanels);
     expect(d.outline.length).toBeGreaterThanOrEqual(1);
     expect(d.bbox.width).toBeGreaterThan(0);
@@ -197,24 +199,24 @@ describe.each(STRUCTURES.map((s) => [s.id, s] as const))("structure %s", (_id, s
     expect(d.dims).toEqual({ L: L.default, W: W.default, H: H.default });
   });
 
-  it("has a well-formed panel tree with convex CCW panels", () => {
+  // Panels may be concave (snap-lock tongues, cup sectors); verifyDieline checks they are simple shapes.
+  it("has a well-formed panel tree with simple panels", () => {
+    expect(verifyDieline(d)).toEqual([]);
     const byId = new Map(d.panels.map((p: Panel) => [p.id, p]));
     expect(byId.size).toBe(d.panels.length);
     for (const p of d.panels) {
       expect(p.polygon.length).toBeGreaterThanOrEqual(3);
-      expect(isConvex(p.polygon)).toBe(true);
-      expect(polygonArea(p.polygon)).toBeGreaterThan(0);
+      expect(Math.abs(polygonArea(p.polygon))).toBeGreaterThan(0);
       if (p.parent === null) {
         expect(p.hinge).toBeNull();
       } else {
         const parent = byId.get(p.parent);
         expect(parent).toBeDefined();
         expect(p.hinge).not.toBeNull();
-        expect(p.foldDeg).toBeGreaterThan(0);
-        expect(p.foldDeg).toBeLessThanOrEqual(180);
+        // 0 = a flap glued flat where it lies (crash-lock glue triangles); negative = folds the other way
+        expect(Math.abs(p.foldDeg)).toBeLessThanOrEqual(180);
         for (const end of p.hinge!) {
-          const onPanel = p.polygon.some(([x, y]) => Math.hypot(x - end[0], y - end[1]) < 1e-6);
-          expect(onPanel).toBe(true);
+          expect(pointOnBoundary(end, p.polygon)).toBe(true);
           expect(pointOnBoundary(end, parent!.polygon)).toBe(true);
         }
       }
@@ -225,13 +227,19 @@ describe.each(STRUCTURES.map((s) => [s.id, s] as const))("structure %s", (_id, s
       expect(p).toBeDefined();
       expect(p!.parent).toBeNull();
     }
-    expect(d.creases.length).toBe(d.panels.filter((p) => p.hinge).length);
+    const plain = d.panels.filter((p) => p.hinge && (!p.hingeKind || p.hingeKind === "crease"));
+    const loopCreases = sharedEdges(d.panels).filter((e) => e.kind === "crease").length;
+    expect(d.creases.length).toBe(plain.length + loopCreases);
   });
 
   it("unions panel polygons into a single blank without gaps or overlaps", () => {
-    const sum = d.panels.reduce((acc, p) => acc + polygonArea(p.polygon), 0);
+    const sum = d.panels.reduce(
+      (acc, p) => acc + Math.abs(polygonArea(p.polygon)) - (p.holes ?? []).reduce((h, ring) => h + Math.abs(polygonArea(ring)), 0),
+      0,
+    );
     expect(d.stats.blankAreaMm2).toBeCloseTo(sum, 3);
-    const outlineArea = d.outline.reduce((acc, ring) => acc + Math.abs(polygonArea(ring)), 0);
+    // outer rings run counter-clockwise (+), cut-out rings clockwise (−)
+    const outlineArea = d.outline.reduce((acc, ring) => acc + polygonArea(ring), 0);
     expect(d.stats.blankAreaMm2).toBeCloseTo(outlineArea, 3);
   });
 
@@ -260,7 +268,7 @@ describe.each(STRUCTURES.map((s) => [s.id, s] as const))("structure %s", (_id, s
     const z = worldBBox(d);
     expect(z.minZ).toBeGreaterThan(-0.6);
     expect(z.minZ).toBeLessThan(0.6);
-    if (!LOW_PROFILE.has(_id)) expect(z.maxZ).toBeGreaterThan(H.default * 0.5);
+    if (!LOW_PROFILE.has(_id) && !d.container) expect(z.maxZ).toBeGreaterThan(H.default * 0.5);
   });
 });
 
@@ -440,7 +448,7 @@ describe("exports", () => {
     expect(svg).toContain('stroke="#dc2626"');
     expect(svg).toContain('stroke="#2563eb"');
     expect(svg).toContain("Reverse tuck end");
-    expect(g.cutPath.split("M").length - 1).toBe(d.outline.length);
+    expect(g.cutPath.split("M").length - 1).toBe(d.outline.length + d.cuts.length);
     expect(g.creasePath.split("M").length - 1).toBe(d.creases.length);
   });
 
